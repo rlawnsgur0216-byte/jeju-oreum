@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제주 오름 소개</title>
+  <style>
+    :root {
+      --bg: #f5f3ee;
+      --card: #ffffff;
+      --text: #2b2b2b;
+      --muted: #6b6b6b;
+      --accent: #3d7a4f;
+      --line: #e3e0d8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Malgun Gothic", "맑은 고딕", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      padding: 48px 20px 24px;
+      text-align: center;
+      background: linear-gradient(180deg, #dfeee3, var(--bg));
+    }
+    header h1 { margin: 0 0 8px; font-size: 2rem; }
+    header p { margin: 0; color: var(--muted); }
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+      display: grid;
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px 22px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .card h2 { margin: 0; font-size: 1.35rem; }
+    .height {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 999px;
+      padding: 2px 12px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    dl {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 6px 12px;
+      margin: 12px 0 0;
+    }
+    dt { color: var(--muted); font-weight: 600; }
+    dd { margin: 0; }
+    .story {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #f7f9f4;
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 0 16px 32px;
+    }
+    @media (max-width: 560px) {
+      dl { grid-template-columns: 1fr; }
+      dt { margin-top: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>제주 오름 소개</h1>
+    <p>걷기 좋은 오름 여섯 곳을 소개합니다</p>
+  </header>
+
+  <main id="list"></main>
+
+  <footer>
+    <p id="note"></p>
+  </footer>
+
+  <script>
+    const DATA = {
+      "oreums": [
+        {
+          "id": 1,
+          "name": "성산일출봉",
+          "location": "제주특별자치도 서귀포시 성산읍 성산리",
+          "height_m": 182,
+          "walk_time": "분화구까지 왕복 약 40분 내외",
+          "recommended_season": ["봄", "가을"],
+          "season_note": "해돋이 감상은 사계절 모두 좋음",
+          "story": "진시황이 불로초를 구하러 왔다가 이곳의 해돋이를 보고 돌아갔다는 설화가 전해진다."
+        },
+        {
+          "id": 2,
+          "name": "새별오름",
+          "location": "제주특별자치도 제주시 애월읍 일대",
+          "height_m": 519,
+          "walk_time": "정상까지 왕복 약 40분 내외",
+          "recommended_season": ["가을"],
+          "season_note": "10월~11월 억새가 가장 아름다움",
+          "story": "새벽에 샛별(금성)이 가장 먼저 보이는 오름이라 이름이 붙었다고 전해진다."
+        },
+        {
+          "id": 3,
+          "name": "다랑쉬오름",
+          "location": "제주특별자치도 제주시 구좌읍 일대",
+          "height_m": 382,
+          "walk_time": "왕복 약 1시간 내외",
+          "recommended_season": ["가을", "겨울"],
+          "season_note": "억새 물결과 눈 덮인 능선이 아름다움",
+          "story": "4·3 사건 당시 마을 주민들이 피신했다가 희생된 다랑쉬굴이 이 오름 근처에 있어 아픈 역사를 함께 기억하게 되는 곳이다."
+        },
+        {
+          "id": 4,
+          "name": "용눈이오름",
+          "location": "제주특별자치도 제주시 구좌읍 일대",
+          "height_m": 198,
+          "walk_time": "왕복 약 40분 내외",
+          "recommended_season": ["봄", "가을"],
+          "season_note": "초록 능선과 가을 억새가 모두 아름다움",
+          "story": "용이 누워 있던 듯한 능선 모양에서 이름이 유래했다고 전해진다."
+        },
+        {
+          "id": 5,
+          "name": "따라비오름",
+          "location": "제주특별자치도 서귀포시 표선면 가시리 일대",
+          "height_m": 342,
+          "walk_time": "왕복 약 1시간 내외",
+          "recommended_season": ["가을"],
+          "season_note": "가시리 억새밭이 특히 아름다움",
+          "story": "예전부터 가시리 마을 사람들이 이 오름의 억새를 베어 지붕을 잇고 생활에 쓰며 함께 가꿔 왔다고 전해진다."
+        },
+        {
+          "id": 6,
+          "name": "아부오름",
+          "location": "제주특별자치도 제주시 구좌읍 일대",
+          "height_m": 218,
+          "walk_time": "왕복 약 40분 내외",
+          "recommended_season": ["가을", "겨울"],
+          "season_note": "분화구 둘레의 능선이 가장 차분하게 보이는 계절",
+          "story": "오름 모양이 마을을 감싸 안은 아버지의 품 같다고 해서 이름이 붙었다고 전해진다."
+        }
+      ],
+      "footnote": "높이와 걷는 시간은 일반적으로 알려진 수치이며, 방문 전 공식 안내를 확인하는 것을 권장합니다."
+    };
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    const list = document.getElementById("list");
+    list.innerHTML = DATA.oreums.map(o => `
+      <article class="card">
+        <div class="card-head">
+          <h2>${esc(o.id)}. ${esc(o.name)}</h2>
+          <span class="height">해발 약 ${esc(o.height_m)}m</span>
+        </div>
+        <dl>
+          <dt>위치</dt><dd>${esc(o.location)}</dd>
+          <dt>걷는 시간</dt><dd>${esc(o.walk_time)}</dd>
+          <dt>추천 계절</dt><dd>${esc(o.recommended_season.join(", "))} (${esc(o.season_note)})</dd>
+        </dl>
+        <p class="story">${esc(o.story)}</p>
+      </article>
+    `).join("");
+
+    document.getElementById("note").textContent = DATA.footnote;
+  </script>
+</body>
+</html>
