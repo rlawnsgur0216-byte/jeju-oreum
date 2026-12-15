@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>제주 여행자 불편 설문</title>
+<style>
+  :root {
+    --basalt: #3b3f45;
+    --basalt-soft: #5a5f67;
+    --ocean: #1f7a8c;
+    --ocean-deep: #155a68;
+    --sand: #f6efe0;
+    --card: #fffdf7;
+    --tangerine: #f28c28;
+    --tangerine-deep: #d9731a;
+    --halla-green: #5a8f5b;
+    --line: #e4d9c3;
+    --text: #2e3237;
+    --muted: #7a7f86;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(circle at 15% 8%, rgba(255,255,255,0.55) 0 2px, transparent 3px) 0 0 / 46px 46px,
+      linear-gradient(180deg, #bfe3e8 0%, #e8f4f2 38%, var(--sand) 70%, #efe3c8 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* 바람 (제주의 바람) 장식 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(115deg, transparent 0 60px, rgba(255,255,255,0.18) 60px 62px, transparent 62px 130px);
+    z-index: 0;
+  }
+
+  /* 돌담 바닥 장식 */
+  .stone-wall {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: 64px;
+    background:
+      linear-gradient(180deg, transparent 0, rgba(59,63,69,0.18) 100%),
+      repeating-linear-gradient(90deg, #6b6f76 0 38px, #5a5f67 38px 40px),
+      #6b6f76;
+    background-blend-mode: multiply;
+    -webkit-mask: linear-gradient(#000 0 0);
+    z-index: 0;
+    opacity: 0.85;
+  }
+  .stone-wall::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 18px, rgba(0,0,0,0.25) 18px 20px),
+      repeating-linear-gradient(90deg, transparent 0 40px, rgba(0,0,0,0.18) 40px 42px);
+  }
+
+  /* 한라산 실루엣 */
+  .hallasan {
+    position: fixed;
+    left: 0; right: 0; bottom: 56px;
+    height: 150px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  header, main, footer {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  header {
+    padding-top: calc(18px + env(safe-area-inset-top));
+    text-align: center;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ocean-deep);
+    letter-spacing: 0.02em;
+  }
+  .brand .dol {
+    width: 22px; height: 22px;
+    background: var(--basalt);
+    border-radius: 6px 6px 3px 3px;
+    box-shadow: inset 0 -4px 0 rgba(255,255,255,0.12);
+    position: relative;
+  }
+  .brand .dol::after {
+    content: "";
+    position: absolute;
+    left: 50%; top: -5px;
+    width: 8px; height: 8px;
+    margin-left: -4px;
+    background: var(--tangerine);
+    border-radius: 50%;
+  }
+
+  /* 진행 바 */
+  .progress-wrap {
+    margin-top: 12px;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 13px;
+    color: var(--basalt-soft);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .progress-track {
+    height: 12px;
+    border-radius: 999px;
+    background: rgba(59,63,69,0.12);
+    overflow: hidden;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--ocean), var(--halla-green) 60%, var(--tangerine));
+    transition: width 0.45s cubic-bezier(.3,.7,.3,1);
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 20px;
+    padding-bottom: 180px;
+  }
+
+  /* 문항 카드 */
+  .card {
+    background: var(--card);
+    border-radius: 22px;
+    padding: 26px 20px 22px;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.8) inset,
+      0 12px 28px -12px rgba(21,90,104,0.35),
+      0 0 0 1px var(--line);
+    position: relative;
+    overflow: hidden;
+    animation: rise 0.42s cubic-bezier(.2,.8,.2,1);
+  }
+  .card::before {
+    /* 감귤 포인트 */
+    content: "";
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 96px; height: 96px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(242,140,40,0.22), rgba(242,140,40,0) 70%);
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--ocean);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    letter-spacing: 0.04em;
+  }
+  .q-section {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--halla-green);
+    margin-left: 6px;
+  }
+  .q-title {
+    font-size: 19px;
+    line-height: 1.45;
+    font-weight: 800;
+    color: var(--basalt);
+    margin-bottom: 6px;
+    word-break: keep-all;
+  }
+  .q-hint {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  /* 선택지 */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    min-height: 54px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 16px;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color .15s, background .15s, transform .08s;
+    user-select: none;
+    word-break: keep-all;
+  }
+  .option:active { transform: scale(0.98); }
+  .option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .mark {
+    flex: 0 0 22px;
+    width: 22px; height: 22px;
+    border: 2px solid #c4b89e;
+    background: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: transparent;
+    font-weight: 900;
+  }
+  .option.radio .mark { border-radius: 50%; }
+  .option.check .mark { border-radius: 6px; }
+  .option.selected {
+    border-color: var(--ocean);
+    background: #eef8f8;
+  }
+  .option.selected .mark {
+    background: var(--ocean);
+    border-color: var(--ocean);
+    color: #fff;
+  }
+  .option.selected.radio .mark::after {
+    content: "";
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .option.selected.check .mark::before {
+    content: "✓";
+  }
+  .option.selected .mark { color: #fff; }
+
+  textarea {
+    width: 100%;
+    min-height: 170px;
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    resize: vertical;
+    outline: none;
+  }
+  textarea:focus { border-color: var(--ocean); box-shadow: 0 0 0 3px rgba(31,122,140,0.15); }
+  .count {
+    text-align: right;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .error {
+    min-height: 20px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #c2410c;
+    font-weight: 600;
+  }
+
+  /* 하단 버튼 */
+  footer {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 2;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(246,239,224,0), rgba(246,239,224,0.96) 30%);
+  }
+  .nav {
+    display: flex;
+    gap: 10px;
+  }
+  .btn {
+    flex: 1;
+    height: 54px;
+    border-radius: 16px;
+    border: none;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .08s, opacity .2s, background .2s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-prev {
+    flex: 0 0 96px;
+    background: #fff;
+    color: var(--basalt-soft);
+    box-shadow: inset 0 0 0 1.5px var(--line);
+  }
+  .btn-next {
+    background: var(--ocean);
+    color: #fff;
+    box-shadow: 0 6px 14px -6px rgba(21,90,104,0.6);
+  }
+  .btn-next.submit {
+    background: linear-gradient(135deg, var(--tangerine), var(--tangerine-deep));
+    box-shadow: 0 6px 14px -6px rgba(217,115,26,0.7);
+  }
+
+  /* 화면 전환 */
+  .screen { display: none; }
+  .screen.active { display: flex; flex-direction: column; justify-content: center; flex: 1; }
+
+  /* 감사 화면 */
+  #thanks .card { text-align: center; padding: 36px 22px 30px; }
+  .thanks-emoji {
+    font-size: 54px;
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+  .thanks-title {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--basalt);
+    margin-bottom: 10px;
+  }
+  .thanks-body {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--basalt-soft);
+  }
+  .thanks-tag {
+    margin-top: 18px;
+    display: inline-block;
+    font-size: 13px;
+    color: var(--ocean-deep);
+    background: #e3f2f3;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .restart {
+    margin-top: 22px;
+    width: 100%;
+    height: 50px;
+    border-radius: 14px;
+    border: 1.5px solid var(--ocean);
+    background: #fff;
+    color: var(--ocean-deep);
+    font: inherit;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  @media (min-width: 600px) {
+    .q-title { font-size: 21px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stone-wall" aria-hidden="true"></div>
+<svg class="hallasan" viewBox="0 0 800 150" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 150 L0 110 Q120 70 230 88 Q330 20 400 40 Q470 14 560 70 Q660 92 800 60 L800 150 Z" fill="#8fb9a0" opacity="0.55"/>
+  <path d="M0 150 L0 126 Q160 96 300 118 Q430 88 560 116 Q680 100 800 120 L800 150 Z" fill="#5a8f5b" opacity="0.7"/>
+</svg>
+
+<header>
+  <div class="brand"><span class="dol" aria-hidden="true"></span>제주 여행자 불편 설문</div>
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-meta">
+      <span id="progressLabel">1 / 10</span>
+      <span id="progressPct">10%</span>
+    </div>
+    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="screen active" id="survey" aria-live="polite">
+    <div class="card" id="card"></div>
+    <div class="error" id="error"></div>
+  </section>
+
+  <section class="screen" id="thanks">
+    <div class="card">
+      <div class="thanks-emoji" aria-hidden="true">🍊</div>
+      <div class="thanks-title">응답해 주셔서 감사합니다</div>
+      <div class="thanks-body">
+        여러분의 소중한 의견은 제주 여행자를 위한 앱을 만드는 데<br>
+        큰 도움이 됩니다. 좋은 여행이 되시길 바랍니다.
+      </div>
+      <div class="thanks-tag">제주의 바람처럼, 편안한 여행을</div>
+      <button class="restart" id="restartBtn" type="button">처음부터 다시 응답하기</button>
+    </div>
+  </section>
+</main>
+
+<footer id="footer">
+  <div class="nav">
+    <button class="btn btn-prev" id="prevBtn" type="button">이전</button>
+    <button class="btn btn-next" id="nextBtn" type="button">다음</button>
+  </div>
+</footer>
+
+<script>
+  // 설문 문항 (docs/설문지.md 기준)
+  // type: single(하나 선택) / multi(복수 선택) / text(주관식)
+  // 선택지 중 "없었음" 이 들어간 항목은 '배타 선택'으로 동작 (다른 항목 선택 시 해제)
+  const QUESTIONS = [
+    { section: "기본 정보", type: "single", title: "연령대는 어떻게 되십니까?",
+      options: ["10대", "20대", "30대", "40대", "50대", "60대 이상"] },
+    { section: "기본 정보", type: "single", title: "이번 제주 여행은 얼마나 머무셨나요?",
+      options: ["당일치기", "1박 2일", "2박 3일", "3박 4일 이상"] },
+    { section: "여행 중 불편 실태", type: "single", title: "제주 여행 중 전반적으로 얼마나 불편하셨나요?",
+      options: ["매우 불편했다", "약간 불편했다", "보통이다", "별로 불편하지 않았다", "전혀 불편하지 않았다"] },
+    { section: "여행 중 불편 실태", type: "multi", title: "이동할 때 가장 불편했던 점은 무엇입니까?", hint: "복수 선택 가능",
+      options: [
+        "대중교통 배차 간격이 길고 도착 시간을 알기 어려움",
+        "렌터카 주차 공간 부족",
+        "택시를 잡거나 호출하기 어려움",
+        "도로가 복잡하고 내비게이션 안내가 부정확함",
+        "버스 노선·환승 정보를 찾기 어려움",
+        "특별히 불편한 점은 없었음"
+      ] },
+    { section: "여행 중 불편 실태", type: "multi", title: "관광지에서 불편했던 점은 무엇입니까?", hint: "복수 선택 가능",
+      options: [
+        "주차 공간 부족 또는 주차 요금 부담",
+        "관광지가 너무 붐벼 관람이 어려움",
+        "운영시간·휴무일 정보가 실제와 다름",
+        "화장실 등 편의시설 부족",
+        "입장권 구매 및 예약 절차가 번거로움",
+        "특별히 불편한 점은 없었음"
+      ] },
+    { section: "여행 중 불편 실태", type: "multi", title: "식당·카페를 이용할 때 불편했던 점은 무엇입니까?", hint: "복수 선택 가능",
+      options: [
+        "대기 시간이 길고 웨이팅 상황을 미리 알 수 없음",
+        "검색한 영업시간과 실제 영업시간이 다름",
+        "메뉴 안내가 외국어로 되어 있지 않음",
+        "카드·간편결제가 안 되는 곳이 있음",
+        "특별히 불편한 점은 없었음"
+      ] },
+    { section: "여행 중 불편 실태", type: "multi", title: "여행 정보를 찾을 때 가장 어려웠던 점은 무엇입니까?", hint: "복수 선택 가능",
+      options: [
+        "여러 사이트·앱에 정보가 흩어져 있어 한 번에 찾기 어려움",
+        "정보가 오래되어 현재와 맞지 않음",
+        "여행 일정과 이동 동선을 짜기 어려움",
+        "날씨·기상 악화 정보를 실시간으로 받기 어려움",
+        "특별히 어려웠던 점은 없었음"
+      ] },
+    { section: "앱 니즈 확인", type: "multi", title: "제주 여행 앱에 있으면 좋겠다고 생각하는 기능은 무엇입니까?", hint: "복수 선택 가능",
+      options: [
+        "버스·택시 실시간 도착 정보",
+        "관광지·주차장 실시간 혼잡도",
+        "식당 웨이팅 및 영업시간 확인",
+        "외국어 안내 (다국어 지원)",
+        "날씨·기상 특보 알림",
+        "여행 일정·동선 자동 추천",
+        "오프라인에서도 쓸 수 있는 지도"
+      ] },
+    { section: "앱 니즈 확인", type: "single", title: "이런 기능을 담은 여행 앱이 있다면 사용해 보시겠습니까?",
+      options: ["적극적으로 사용하고 싶다", "필요하면 사용하겠다", "잘 모르겠다", "사용하지 않겠다"] },
+    { section: "자유 의견", type: "text",
+      title: "제주 여행 중 겪은 불편 가운데 가장 기억에 남는 경험을 하나 적어 주시고, 그 불편을 줄이기 위해 앱이 어떤 도움을 주면 좋을지 자유롭게 적어 주세요.",
+      hint: "선택 사항입니다. 비워 두셔도 제출할 수 있어요.", placeholder: "자유롭게 작성해 주세요" }
+  ];
+
+  const TOTAL = QUESTIONS.length;
+  const answers = new Array(TOTAL).fill(null);
+  let current = 0;
+
+  const $card = document.getElementById("card");
+  const $error = document.getElementById("error");
+  const $prev = document.getElementById("prevBtn");
+  const $next = document.getElementById("nextBtn");
+  const $fill = document.getElementById("progressFill");
+  const $label = document.getElementById("progressLabel");
+  const $pct = document.getElementById("progressPct");
+  const $bar = document.querySelector(".progress-track");
+  const $survey = document.getElementById("survey");
+  const $thanks = document.getElementById("thanks");
+  const $footer = document.getElementById("footer");
+  const $progressWrap = document.getElementById("progressWrap");
+
+  function isExclusive(opt) { return opt.includes("없었음"); }
+
+  function render() {
+    const q = QUESTIONS[current];
+    const num = current + 1;
+    let html = `
+      <span class="q-tag">Q${num}</span><span class="q-section">${q.section}</span>
+      <div class="q-title">${q.title}</div>
+      ${q.hint ? `<div class="q-hint">${q.hint}</div>` : `<div class="q-hint" style="margin-bottom:6px"></div>`}
+    `;
+
+    if (q.type === "text") {
+      const val = answers[current] || "";
+      html += `
+        <textarea id="freeText" maxlength="500" placeholder="${q.placeholder}">${escapeHtml(val)}</textarea>
+        <div class="count"><span id="charCount">${val.length}</span> / 500</div>`;
+    } else {
+      const cls = q.type === "single" ? "radio" : "check";
+      const selected = answers[current] || [];
+      html += `<div class="options" role="${q.type === "single" ? "radiogroup" : "group"}">`;
+      q.options.forEach((opt, i) => {
+        const on = selected.includes(opt);
+        html += `
+          <label class="option ${cls} ${on ? "selected" : ""}" data-idx="${i}">
+            <input type="${q.type === "single" ? "radio" : "checkbox"}" name="q${current}" value="${i}" ${on ? "checked" : ""}>
+            <span class="mark"></span>
+            <span>${opt}</span>
+          </label>`;
+      });
+      html += `</div>`;
+    }
+
+    $card.innerHTML = html;
+    $card.style.animation = "none";
+    void $card.offsetWidth;
+    $card.style.animation = "";
+
+    updateChrome();
+    bindEvents(q);
+  }
+
+  function bindEvents(q) {
+    if (q.type === "text") {
+      const ta = document.getElementById("freeText");
+      ta.addEventListener("input", () => {
+        answers[current] = ta.value.trim() ? ta.value : null;
+        document.getElementById("charCount").textContent = ta.value.length;
+      });
+      return;
+    }
+    $card.querySelectorAll(".option").forEach(label => {
+      label.addEventListener("click", (e) => {
+        e.preventDefault();
+        const idx = Number(label.dataset.idx);
+        const opt = q.options[idx];
+        toggle(q, opt);
+      });
+    });
+  }
+
+  function toggle(q, opt) {
+    $error.textContent = "";
+    if (q.type === "single") {
+      answers[current] = [opt];
+    } else {
+      let sel = answers[current] ? [...answers[current]] : [];
+      if (sel.includes(opt)) {
+        sel = sel.filter(x => x !== opt);
+      } else if (isExclusive(opt)) {
+        sel = [opt];
+      } else {
+        sel = sel.filter(x => !isExclusive(x));
+        sel.push(opt);
+      }
+      answers[current] = sel.length ? sel : null;
+    }
+    render();
+    if (q.type === "single") {
+      // 단일 선택은 잠깐 보여준 뒤 자동으로 다음 문항으로 이동
+      setTimeout(() => { if (answers[current] && current < TOTAL - 1) goNext(); }, 250);
+    }
+  }
+
+  function updateChrome() {
+    const done = current + 1;
+    const pct = Math.round((done / TOTAL) * 100);
+    $fill.style.width = pct + "%";
+    $label.textContent = `${done} / ${TOTAL}`;
+    $pct.textContent = pct + "%";
+    $bar.setAttribute("aria-valuenow", pct);
+
+    $prev.disabled = current === 0;
+    const isLast = current === TOTAL - 1;
+    $next.textContent = isLast ? "제출하기" : "다음";
+    $next.classList.toggle("submit", isLast);
+  }
+
+  function validate() {
+    const q = QUESTIONS[current];
+    if (q.type !== "text" && !answers[current]) {
+      $error.textContent = "답을 하나 이상 선택해 주세요.";
+      return false;
+    }
+    return true;
+  }
+
+  function goNext() {
+    if (!validate()) return;
+    if (current < TOTAL - 1) {
+      current++;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function goPrev() {
+    if (current > 0) {
+      current--;
+      $error.textContent = "";
+      render();
+    }
+  }
+
+  function submit() {
+    if (!validate()) return;
+    const payload = QUESTIONS.map((q, i) => ({
+      no: i + 1,
+      title: q.title,
+      answer: answers[i]
+    }));
+    // 서버가 없으므로 콘솔에만 기록합니다. 실제 수집에는 이 부분을 전송 코드로 바꾸세요.
+    console.log("설문 응답", payload);
+
+    $survey.classList.remove("active");
+    $footer.style.display = "none";
+    $progressWrap.style.display = "none";
+    $thanks.classList.add("active");
+    window.scrollTo({ top: 0 });
+  }
+
+  $next.addEventListener("click", () => {
+    if (current === TOTAL - 1) submit();
+    else goNext();
+  });
+  $prev.addEventListener("click", goPrev);
+
+  document.getElementById("restartBtn").addEventListener("click", () => {
+    answers.fill(null);
+    current = 0;
+    $thanks.classList.remove("active");
+    $survey.classList.add("active");
+    $footer.style.display = "";
+    $progressWrap.style.display = "";
+    render();
+  });
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  render();
+</script>
+</body>
+</html>
