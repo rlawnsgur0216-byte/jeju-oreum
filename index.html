@@ -13,7 +13,7 @@ body{background:#d9dfe0;font-family:"Pretendard","Noto Sans KR","Malgun Gothic",
 @media (max-width:430px){#phone{width:100%;height:100dvh;border-radius:0;box-shadow:none}}
 #status{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;background:#fff;border-bottom:1px solid var(--line);font-size:14px}
 #status b{color:var(--sea)}
-.sig{border:1px solid var(--line);background:var(--open-soft);color:var(--open);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;min-height:36px;cursor:pointer}
+.sig{border:1px solid var(--line);background:var(--open-soft);color:var(--open);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;font-weight:700;min-height:44px;cursor:pointer}
 .sig.off{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
 #view{flex:1;overflow-y:auto;position:relative}
 .pad{padding:16px}
@@ -53,23 +53,28 @@ button.card{min-height:64px}
 #tabs button.on .ic{filter:none}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
 .lang{border:1px solid var(--line);background:#fff;border-radius:999px;display:flex;overflow:hidden}
-.lang button{border:0;background:none;padding:8px 12px;min-height:40px;font-size:14px;font-weight:700;color:var(--sub)}
+.lang button{border:0;background:none;padding:8px 16px;min-height:44px;min-width:48px;font-size:14px;font-weight:700;color:var(--sub)}
 .lang button.on{background:var(--sea);color:#fff}
 .back{background:none;border:0;color:var(--sea);font-weight:700;font-size:16px;min-height:44px;padding:0 8px 0 0}
 .bar{height:10px;background:var(--sea-soft);border-radius:99px;overflow:hidden;margin:10px 0 4px}
 .bar i{display:block;height:100%;width:0;background:var(--sea);transition:width .2s}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
-.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--sub)}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;min-height:44px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--sub)}
 .chip.on{background:var(--sea);color:#fff;border-color:var(--sea)}
-.mapbox{position:relative;background:#CFE6EA;border-radius:14px;overflow:hidden;border:1px solid var(--line);height:290px}
+.mapbox{position:relative;background:#CFE6EA;border-radius:14px;overflow:hidden;border:1px solid var(--line);height:340px}
 .mapbox svg{width:100%;height:100%;display:block}
-.pin{position:absolute;transform:translate(-50%,-100%);min-width:44px;min-height:44px;border:0;background:none;padding:0;display:flex;align-items:flex-end;justify-content:center}
-.pin span{display:block;background:var(--sea);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 8px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);white-space:nowrap}
-.pin.food span{background:var(--open)}
-.pin.in span{background:#6B4E9B}
-.pin.sel span{outline:3px solid var(--ink)}
-.pin.dim span{background:var(--closed)}
-.mapnote{position:absolute;left:8px;bottom:6px;font-size:11px;color:var(--sub);background:rgba(255,255,255,.85);padding:2px 6px;border-radius:6px}
+.pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center}
+.pin i{display:block;width:20px;height:20px;border-radius:50%;background:var(--sea);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.pin.food i{background:var(--open)}
+.pin.in i{background:#6B4E9B}
+.pin.sel{z-index:3}
+.pin.sel i{width:26px;height:26px;outline:3px solid var(--ink)}
+.pin em{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-style:normal;font-size:13px;font-weight:700;border-radius:8px;padding:4px 10px;white-space:nowrap}
+.pin em.r{left:auto;right:-6px;transform:none}
+.pin em.l{left:-6px;transform:none}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin-top:8px}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.mapnote{position:absolute;left:8px;bottom:6px;font-size:12px;color:var(--sub);background:rgba(255,255,255,.85);padding:2px 6px;border-radius:6px}
 .sheet{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
 .facts{display:grid;grid-template-columns:96px 1fr;gap:8px 10px;font-size:15px;margin:12px 0}
 .facts dt{color:var(--sub);font-size:14px}
@@ -81,8 +86,9 @@ button.card{min-height:64px}
 .show .big{font-size:38px;font-weight:800;line-height:1.25}
 .show .small{font-size:17px;opacity:.85}
 .show .btn{background:#fff;color:var(--ink);margin-top:24px}
+.err{margin-bottom:12px}
 .toast{position:absolute;left:16px;right:16px;bottom:72px;background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;font-size:15px;z-index:30}
-.foot{font-size:12px;color:var(--sub);margin-top:16px}
+.foot{font-size:13px;color:var(--sub);margin-top:16px}
 </style>
 </head>
 <body>
@@ -169,12 +175,12 @@ const DATA = {
 
 /* 영어 번역과 지도 위치는 앱에서 덧붙인 값 (JSON에는 없음) */
 const EXTRA = {
- 1:{en:'Seongsan Ilchulbong',x:305,y:112,walk:'About 40 min round trip to the crater',note:'Sunrise is worth seeing in every season',story:"Legend says an envoy of China's first emperor came here looking for the herb of immortality, saw the sunrise, and went home."},
- 2:{en:'Saebyeol Oreum',x:92,y:88,walk:'About 40 min round trip to the summit',note:'Silver grass is at its best in Oct–Nov',story:'Named because the morning star (Venus) is said to appear first above it before dawn.'},
- 3:{en:'Darangswi Oreum',x:238,y:70,walk:'About 1 hour round trip',note:'Waves of silver grass and snow-covered ridges',story:'Darangswi Cave, where villagers hid and died during the Jeju 4·3 events, is nearby. A place to remember a painful history.'},
+ 1:{en:'Seongsan Ilchulbong',x:312,y:118,walk:'About 40 min round trip to the crater',note:'Sunrise is worth seeing in every season',story:"Legend says an envoy of China's first emperor came here looking for the herb of immortality, saw the sunrise, and went home."},
+ 2:{en:'Saebyeol Oreum',x:80,y:88,walk:'About 40 min round trip to the summit',note:'Silver grass is at its best in Oct–Nov',story:'Named because the morning star (Venus) is said to appear first above it before dawn.'},
+ 3:{en:'Darangswi Oreum',x:225,y:68,walk:'About 1 hour round trip',note:'Waves of silver grass and snow-covered ridges',story:'Darangswi Cave, where villagers hid and died during the Jeju 4·3 events, is nearby. A place to remember a painful history.'},
  4:{en:'Yongnuni Oreum',x:270,y:92,walk:'About 40 min round trip',note:'Green ridges, and silver grass in autumn',story:'Said to be named for its ridge, shaped like a dragon lying down.'},
- 5:{en:'Dararabi Oreum',x:228,y:140,walk:'About 1 hour round trip',note:"Gasiri's silver grass fields are especially beautiful",story:'Villagers of Gasiri are said to have cut its silver grass for thatch roofs and daily use, caring for it together over generations.'},
- 6:{en:'Abu Oreum',x:206,y:104,walk:'About 40 min round trip',note:'The crater rim looks calmest in this season',story:"Said to be named because its shape holds the village like a father's embrace."}
+ 5:{en:'Dararabi Oreum',x:232,y:142,walk:'About 1 hour round trip',note:"Gasiri's silver grass fields are especially beautiful",story:'Villagers of Gasiri are said to have cut its silver grass for thatch roofs and daily use, caring for it together over generations.'},
+ 6:{en:'Abu Oreum',x:196,y:100,walk:'About 40 min round trip',note:'The crater rim looks calmest in this season',story:"Said to be named because its shape holds the village like a father's embrace."}
 };
 const SEASON_EN={'봄':'Spring','여름':'Summer','가을':'Autumn','겨울':'Winter'};
 const ADDR={1:'제주특별자치도 서귀포시 성산읍 성산리',2:'제주특별자치도 제주시 애월읍',3:'제주특별자치도 제주시 구좌읍',4:'제주특별자치도 제주시 구좌읍',5:'제주특별자치도 서귀포시 표선면 가시리',6:'제주특별자치도 제주시 구좌읍'};
@@ -182,13 +188,13 @@ const ADDR={1:'제주특별자치도 서귀포시 성산읍 성산리',2:'제주
 /* 아래는 화면 체험용 가상 예시 값 (실제 정보 아님) */
 const SAMPLE_FOOD=[
  {id:'f1',ko:'흑돼지 거리 식당',en:'Black Pork Alley',st:'open',min:7,x:150,y:118,pay:'card',eng:true},
- {id:'f2',ko:'바다 국수집',en:'Sea Noodles',st:'closed',min:12,x:120,y:132,pay:'card',eng:false},
- {id:'f3',ko:'시장 분식',en:'Market Snacks',st:'unknown',min:0,x:176,y:128,pay:'cash',eng:false},
- {id:'f4',ko:'돌담 해물탕',en:'Stonewall Seafood Stew',st:'open',min:3,x:104,y:112,pay:'card',eng:false}
+ {id:'f2',ko:'바다 국수집',en:'Sea Noodles',st:'closed',min:12,x:128,y:136,pay:'card',eng:false},
+ {id:'f3',ko:'시장 분식',en:'Market Snacks',st:'unknown',min:0,x:174,y:134,pay:'cash',eng:false},
+ {id:'f4',ko:'돌담 해물탕',en:'Stonewall Seafood Stew',st:'open',min:3,x:112,y:108,pay:'card',eng:false}
 ];
 const SAMPLE_INDOOR=[
- {id:'i1',ko:'해녀 박물관',en:'Haenyeo Museum',x:262,y:60,st:'open',min:9},
- {id:'i2',ko:'항공우주박물관',en:'Aerospace Museum',x:130,y:150,st:'open',min:15}
+ {id:'i1',ko:'해녀 박물관',en:'Haenyeo Museum',x:285,y:58,st:'open',min:9},
+ {id:'i2',ko:'항공우주박물관',en:'Aerospace Museum',x:150,y:164,st:'open',min:15}
 ];
 
 /* ───── 상태 ───── */
@@ -198,7 +204,7 @@ const $=s=>document.querySelector(s);
 const view=$('#view');
 const oreum=id=>DATA.oreums.find(o=>o.id==id);
 const season=()=>{const m=new Date().getMonth()+1;return m>=3&&m<=5?'봄':m<=8&&m>=6?'여름':m>=9&&m<=11?'가을':'겨울'};
-const ago=m=>S.offline?L('마지막 확인 '+m+'분 전','Last checked '+m+' min ago'):(m===0?L('확인하지 못했어요','couldn\'t confirm'):L(m+'분 전 확인','checked '+m+' min ago'));
+const ago=m=>m===0?L('확인하지 못했어요','couldn\'t confirm'):S.offline?L('마지막 확인 '+m+'분 전','Last checked '+m+' min ago'):(false?L('확인하지 못했어요','couldn\'t confirm'):L(m+'분 전 확인','checked '+m+' min ago'));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* 장소 모음 (지도, 이동, 상세 공통) */
@@ -218,7 +224,7 @@ function go(name,param,noPush){
   S.cur=name;S.param=param;S.showDriver=false;render();view.scrollTop=0;
 }
 function back(){const p=S.stack.pop();if(p){S.cur=p[0];S.param=p[1];render()}else go('home',null,true)}
-function tab(name){S.stack=[];S.cur=name;S.param=null;S.sel=null;render();view.scrollTop=0}
+function tab(name){S.stack=[];S.cur=name;S.param=null;S.sel=null;if(name==='map')S.filter='all';render();view.scrollTop=0}
 function toast(msg){S.toast=msg;render(true);clearTimeout(toast.t);toast.t=setTimeout(()=>{S.toast=null;const e=$('.toast');if(e)e.remove()},2200)}
 
 /* ───── 화면 ───── */
@@ -230,10 +236,11 @@ function offBanner(){return S.offline?'<div class="banner"><b>'+L('신호가 없
 function vOnboard(){
   if(!S.lang)return '<div class="pad"><h1>Language<br>언어를 골라 주세요</h1><p class="sub">Choose a language. You can change it anytime.</p><div style="height:12px"></div><button class="btn p" data-act="pick" data-v="ko">한국어</button><div style="height:10px"></div><button class="btn p" data-act="pick" data-v="en">English</button></div>';
   const dl=S.dlPct>0&&S.dlPct<100;
+  const fail=S.dlFail?'<div class="banner err"><b>'+L('받지 못했어요.','The download didn\'t finish.')+'</b> '+L('연결을 확인하고 다시 해 보세요.','Check your connection and try again.')+'</div>':'';
   return '<div class="pad">'+topbar()+'<h1>'+L('길이 끊기지 않게,<br>지도부터 받아 둘게요','Let\'s get your map first, so you never lose the way')+'</h1>'
    +'<p>'+L('신호가 약한 산길에서도 지도가 열려요.','Your map works even on mountain roads with no signal.')+'</p>'
    +'<p class="sub">'+L('와이파이에서 받는 걸 권해요. 300MB가 필요해요.','We suggest using Wi-Fi. It needs 300 MB.')+'</p>'
-   +(dl||S.dlPct===100?'<div class="bar" role="progressbar" aria-valuenow="'+S.dlPct+'"><i style="width:'+S.dlPct+'%"></i></div><p class="sub">'+(S.dlPct===100?L('다 받았어요. 이제 신호가 없어도 괜찮아요.','All set. You\'re fine without a signal now.'):L('받는 중 ','Downloading ')+S.dlPct+'%')+'</p>':'')
+   +fail+(dl||S.dlPct===100?'<div class="bar" role="progressbar" aria-valuenow="'+S.dlPct+'"><i style="width:'+S.dlPct+'%"></i></div><p class="sub">'+(S.dlPct===100?L('다 받았어요. 이제 신호가 없어도 괜찮아요.','All set. You\'re fine without a signal now.'):L('받는 중 ','Downloading ')+S.dlPct+'%')+'</p>':'')
    +(S.dlPct===100?'<button class="btn p" data-go="home">'+L('홈으로 가기','Go to Home')+'</button>'
      :dl?'':'<button class="btn p" data-act="download">'+L('제주 지도 받기 (300MB)','Download Jeju map (300 MB)')+'</button>')
    +(S.dlPct<100&&!dl?'<button class="btn t" data-act="skip">'+L('나중에 받기','Maybe later')+'</button>':'')
@@ -248,7 +255,7 @@ function vHome(){
   +(!S.mapDl?'<div class="banner sea"><b>'+L('지도를 아직 받지 않았어요.','You haven\'t downloaded the map yet.')+'</b><br>'+L('지금 받아 둘까요?','Get it now?')+'<button class="btn p" data-go="onboard">'+L('제주 지도 받기','Download map')+'</button></div>':'')
   +'<button class="card" data-go="move"><div><div class="t">'+L('가까운 정류장 · 6분 뒤 도착','Nearest stop · arrives in 6 min')+'</div><div class="s">101 · '+ago(1)+'</div></div><div class="bus">6'+L('분','m')+'</div></button>'
   +'<button class="card" data-go="food"><div><div class="t">'+L('지금 열린 식당 '+open+'곳','Open now: '+open+' places')+'</div><div class="s">'+ago(7)+'</div></div><span class="tag open">'+L('보기','See')+'</span></button>'
-  +'<h2>'+L('이 계절에 좋은 오름 ('+ss+')','Oreums for this season ('+(SEASON_EN[ss])+')')+'</h2>'
+  +'<h2>'+L('맑은 날 가면 좋은 오름 ('+ss+')','Oreums for a clear day ('+(SEASON_EN[ss])+')')+'</h2>'
   +rec.map(o=>'<button class="card" data-go="detail" data-p="o'+o.id+'"><div><div class="t">'+(S.lang==='en'?EXTRA[o.id].en:o.name)+'</div><div class="s">'+(S.lang==='en'?EXTRA[o.id].walk:o.walk_time)+'</div></div><span class="tag sea">'+o.height_m+'m</span></button>').join('')
   +'<p class="sub">'+L('정보는 몇 분 전에 확인한 거예요.','This info was checked a few minutes ago.')+'</p></div>';
 }
@@ -258,7 +265,7 @@ function pinsHtml(){
   if(S.filter==='oreum')list=list.filter(p=>p.kind==='oreum');
   if(S.filter==='indoor')list=list.filter(p=>p.kind==='indoor');
   if(S.filter==='saved')list=list.filter(p=>S.saved.has(p.id));
-  return list.map(p=>'<button class="pin '+(p.kind==='food'?'food':p.kind==='indoor'?'in':'')+(S.sel===p.id?' sel':'')+'" style="left:'+(p.x/340*100)+'%;top:'+(p.y/220*100)+'%" data-act="pin" data-p="'+p.id+'" aria-label="'+esc(nm(p))+'"><span>'+esc(S.lang==='en'?p.en:p.ko)+'</span></button>').join('');
+  return list.map(p=>'<button class="pin '+(p.kind==='food'?'food':p.kind==='indoor'?'in':'')+(S.sel===p.id?' sel':'')+'" style="left:'+(p.x/340*100)+'%;top:'+(p.y/220*100)+'%" data-act="pin" data-p="'+p.id+'" aria-label="'+esc(nm(p))+'"><i></i>'+(S.sel===p.id?'<em class="'+(p.x>230?'r':p.x<80?'l':'')+'">'+esc(S.lang==='en'?p.en:p.ko)+'</em>':'')+'</button>').join('');
 }
 function sheetHtml(){
   const p=S.sel&&place(S.sel);
@@ -276,8 +283,9 @@ function vMap(){
   +(!S.mapDl&&S.offline?'<div class="banner"><b>'+L('이 지역 지도를 받지 않았어요.','This area isn\'t downloaded yet.')+'</b> '+L('신호가 있을 때 받아 둘 수 있어요.','You can get it when you have a signal.')+'</div>':'')
   +'<div class="chips" role="group">'+chips.map(c=>'<button class="chip '+(S.filter===c[0]?'on':'')+'" data-act="filter" data-v="'+c[0]+'">'+c[1]+'</button>').join('')+'</div>'
   +'<div class="mapbox"><svg viewBox="0 0 340 220" preserveAspectRatio="none" aria-hidden="true"><path d="M30 120 C40 70 90 50 150 55 C210 40 290 45 320 95 C335 125 310 150 270 160 C220 180 130 185 80 170 C45 160 28 145 30 120Z" fill="#EEF3E6" stroke="#9BB7A0" stroke-width="2"/><ellipse cx="170" cy="115" rx="26" ry="20" fill="#DCE8D2"/></svg>'+(none?'':pinsHtml())+'<span class="mapnote">'+L('개략도 · 실제 축척이 아니에요','Sketch map · not to scale')+'</span></div>'
+  +'<div class="legend"><span><b style="background:var(--sea)"></b>'+L('오름','Oreum')+'</span><span><b style="background:var(--open)"></b>'+L('식당','Food')+'</span><span><b style="background:#6B4E9B"></b>'+L('실내','Indoor')+'</span></div>'
   +(none?'<div class="empty"><b>'+L('저장한 장소가 없어요.','No saved places yet.')+'</b>'+L('핀을 누르고 \'저장해 두기\'를 눌러 보세요.','Tap a pin, then "Save this place".')+'</div>':sheetHtml())
-  +(S.saved.size?'<p class="sub" style="margin-top:12px">'+L('저장한 장소 '+S.saved.size+'곳. 신호가 없어도 볼 수 있어요.',S.saved.size+' saved places. You can see them without a signal.')+'</p>':'')
+  +(S.saved.size?'<p class="sub" style="margin-top:12px">'+L('저장한 장소 '+S.saved.size+'곳. 신호가 없어도 볼 수 있어요.',S.saved.size+(S.saved.size===1?' saved place':' saved places')+'. You can see '+(S.saved.size===1?'it':'them')+' without a signal.')+'</p>':'')
   +'<p class="foot">'+L('식당, 실내 장소, 정류장, 시간은 화면 체험용 가상 예시예요.','Restaurants, indoor places, stops and times are made-up samples for this demo.')+'</p></div>';
 }
 
@@ -370,10 +378,10 @@ function render(keep){
 let dlTimer;
 function startDl(after){
   clearInterval(dlTimer);
-  if(S.offline){toast(L('신호가 없어서 받을 수 없어요. 신호가 있을 때 다시 해 보세요.','No signal, so it can\'t download. Try again when you have one.'));return}
-  S.dlPct=1;render();
+  if(S.offline){S.dlFail=true;render();toast(L('신호가 없어서 받을 수 없어요.','No signal, so it can\'t download.'));return}
+  S.dlFail=false;S.dlPct=1;render();
   dlTimer=setInterval(()=>{
-    if(S.offline){clearInterval(dlTimer);S.dlPct=0;render();toast(L('받지 못했어요. 연결을 확인하고 다시 해 보세요.','The download didn\'t finish. Check your connection and try again.'));return}
+    if(S.offline){clearInterval(dlTimer);S.dlPct=0;S.dlFail=true;render();return}
     S.dlPct=Math.min(100,S.dlPct+9);
     if(S.dlPct>=100){clearInterval(dlTimer);S.mapDl=true;render();if(after)after()}else render(true);
   },180);
