@@ -5,89 +5,148 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>제주 여행 도우미 앱 메뉴 구조도</title>
 <style>
-  /* Airbnb DESIGN.md 적용: 흰 바탕, 먹색 글자(#222), 포인트는 Rausch(#ff385c) 하나, 그림자는 한 단계만 */
+  /* Apple DESIGN.md 적용: 파랑(#0066cc) 하나만 포인트, 알약 버튼, 카드에 그림자 없음,
+     흰색 · 회색 · 검은 타일을 번갈아 배치, 글자 굵기는 400 / 600만 사용 */
   :root {
-    --primary:#ff385c; --primary-soft:#ffd1da;
-    --ink:#222222; --body:#3f3f3f; --muted:#6a6a6a;
-    --hairline:#dddddd; --hairline-soft:#ebebeb; --border-strong:#c1c1c1;
-    --canvas:#ffffff; --surface-soft:#f7f7f7; --surface-strong:#f2f2f2;
-    --shadow: rgba(0,0,0,0.02) 0 0 0 1px, rgba(0,0,0,0.04) 0 2px 6px 0, rgba(0,0,0,0.1) 0 4px 8px 0;
+    --primary:#0066cc; --primary-focus:#0071e3; --primary-on-dark:#2997ff;
+    --ink:#1d1d1f; --ink-80:#333333; --ink-48:#7a7a7a;
+    --canvas:#ffffff; --parchment:#f5f5f7; --tile:#272729; --black:#000000;
+    --hairline:#e0e0e0; --chip:#d2d2d7; --body-muted:#cccccc;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
-  body { margin:0; font-family:"Airbnb Cereal VF", Circular, -apple-system, system-ui, Roboto, "Helvetica Neue", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; background:var(--canvas); color:var(--ink); }
+  html { scroll-behavior: smooth; }
+  body { margin:0; font-family:var(--font); color:var(--ink); background:var(--canvas); font-size:17px; line-height:1.47; letter-spacing:-0.374px; -webkit-font-smoothing:antialiased; }
+  a { color:var(--primary); text-decoration:none; }
+  a:hover { text-decoration:underline; }
 
-  header { border-bottom:1px solid var(--hairline); padding:24px 20px 18px; }
-  header .inner { max-width:1000px; margin:0 auto; }
-  header .brand { color:var(--primary); font-weight:700; font-size:16px; }
-  header h1 { margin:6px 0 4px; font-size:28px; font-weight:700; line-height:1.3; }
-  header p { margin:0; color:var(--muted); font-size:14px; }
+  /* 글로벌 내비: 얇은 검은 띠 */
+  .global-nav { background:var(--black); height:44px; }
+  .global-nav .in { max-width:980px; height:100%; margin:0 auto; padding:0 20px; display:flex; align-items:center; gap:28px; font-size:12px; letter-spacing:-0.12px; }
+  .global-nav .logo { color:#fff; font-weight:600; margin-right:auto; }
+  .global-nav a { color:#fff; opacity:.85; }
+  .global-nav a:hover { opacity:1; text-decoration:none; }
 
-  .wrap { max-width:1000px; margin:0 auto; padding:16px; }
-  .legend { display:flex; flex-wrap:wrap; gap:20px; font-size:14px; margin:8px 0 18px; align-items:center; color:var(--body); }
+  /* 서브 내비: 반투명 + 블러 */
+  .sub-nav { position:sticky; top:0; z-index:5; height:52px; background:rgba(245,245,247,.8); -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid rgba(0,0,0,.08); }
+  .sub-nav .in { max-width:980px; height:100%; margin:0 auto; padding:0 20px; display:flex; align-items:center; justify-content:space-between; }
+  .sub-nav .name { font-size:21px; font-weight:600; letter-spacing:0.231px; }
+
+  .pill { display:inline-block; border-radius:9999px; padding:11px 22px; font-size:17px; line-height:1.2; letter-spacing:-0.374px; cursor:pointer; transition:transform .12s; }
+  .pill:active { transform:scale(.95); }
+  .pill.solid { background:var(--primary); color:#fff; border:1px solid var(--primary); }
+  .pill.ghost { background:transparent; color:var(--primary); border:1px solid var(--primary); }
+  .pill.small { padding:6px 14px; font-size:14px; letter-spacing:-0.224px; }
+  .pill:hover { text-decoration:none; }
+  .pill:focus-visible { outline:2px solid var(--primary-focus); outline-offset:2px; }
+
+  /* 히어로 타일 (흰색) */
+  .hero { background:var(--canvas); text-align:center; padding:80px 20px 64px; }
+  .hero h1 { margin:0 auto; max-width:900px; font-size:clamp(30px,5.4vw,56px); font-weight:600; line-height:1.07; letter-spacing:-0.28px; }
+  .hero .lead { margin:14px auto 0; max-width:720px; font-size:clamp(19px,2.6vw,28px); font-weight:400; line-height:1.3; letter-spacing:0.196px; color:var(--ink-80); }
+  .hero .cta { margin-top:28px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+
+  /* 구조도 타일 (파치먼트) */
+  .diagram { background:var(--parchment); padding:72px 20px 80px; }
+  .diagram .in { max-width:1080px; margin:0 auto; }
+  .section-title { margin:0; text-align:center; font-size:clamp(26px,3.6vw,40px); font-weight:600; line-height:1.1; letter-spacing:0; }
+  .section-sub { margin:10px auto 0; text-align:center; font-size:17px; color:var(--ink-80); max-width:640px; }
+
+  .legend { display:flex; flex-wrap:wrap; justify-content:center; gap:22px; margin:28px 0 40px; font-size:14px; letter-spacing:-0.224px; color:var(--ink-80); }
   .legend span { display:inline-flex; align-items:center; gap:8px; }
   .sw { display:inline-block; width:34px; height:18px; border-radius:6px; }
-  .sw.solid { background:var(--canvas); border:1.5px solid var(--ink); }
-  .sw.dash { background:var(--surface-soft); border:1.5px dashed var(--muted); }
-  .sw.band { background:var(--primary); }
+  .sw.solid { background:var(--canvas); border:1px solid var(--hairline); }
+  .sw.dash { background:transparent; border:1.5px dashed var(--ink-48); }
+  .sw.band { background:var(--tile); }
 
-  .diagram { background:var(--canvas); border-radius:14px; padding:24px 20px 20px; box-shadow:var(--shadow); }
+  .root { text-align:center; }
+  .root span { display:inline-block; background:var(--ink); color:#fff; padding:10px 24px; border-radius:9999px; font-size:17px; font-weight:600; }
+  .stem { width:1px; height:22px; background:var(--chip); margin:0 auto; }
 
-  .appbar { text-align:center; margin-bottom:6px; }
-  .appname { display:inline-block; background:var(--ink); color:#fff; padding:10px 24px; border-radius:999px; font-weight:600; font-size:15px; }
-  .stem { width:1px; height:18px; background:var(--border-strong); margin:0 auto; }
-
-  .tabs { display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--hairline); }
-  .tab { text-align:center; padding:12px 6px 10px; font-weight:600; font-size:16px; color:var(--ink); border-bottom:2px solid var(--ink); }
-  .tab small { display:block; font-weight:400; font-size:13px; color:var(--muted); margin-top:2px; }
+  .tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .tab { background:var(--canvas); border:1px solid var(--hairline); border-radius:9999px; text-align:center; padding:12px 14px; font-size:17px; font-weight:600; line-height:1.24; }
+  .tab small { display:block; margin-top:2px; font-size:12px; font-weight:400; letter-spacing:-0.12px; color:var(--ink-80); }
 
   .cols { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
-  .col { display:flex; flex-direction:column; align-items:stretch; }
-  .col .stem { height:20px; }
-  .card { border-radius:14px; padding:12px 14px; font-size:14px; line-height:1.5; margin-bottom:14px; position:relative; color:var(--body); }
-  .card b { display:block; font-size:15px; font-weight:600; color:var(--ink); margin-bottom:2px; }
-  .card.solid { background:var(--canvas); border:1.5px solid var(--ink); }
-  .card.dashed { background:var(--surface-soft); border:1.5px dashed var(--muted); }
-  .tag { display:inline-block; font-size:12px; font-weight:600; border-radius:999px; padding:2px 10px; margin:6px 4px 0 0; }
-  .tag.feat { background:var(--primary-soft); color:var(--ink); }
-  .tag.opt { background:var(--surface-strong); color:var(--ink); }
-  .tag.p { background:var(--canvas); color:var(--muted); box-shadow:inset 0 0 0 1px var(--hairline); font-weight:500; }
-  .col .card:not(:last-child)::after { content:""; position:absolute; left:50%; bottom:-15px; width:1px; height:14px; background:var(--border-strong); }
+  .col { display:flex; flex-direction:column; }
+  .col .stem { height:22px; }
+  .card { position:relative; border-radius:18px; padding:18px 18px 16px; margin-bottom:22px; font-size:14px; line-height:1.43; letter-spacing:-0.224px; color:var(--ink-80); }
+  .card b { display:block; margin-bottom:4px; font-size:17px; font-weight:600; line-height:1.24; letter-spacing:-0.374px; color:var(--ink); }
+  .card.solid { background:var(--canvas); border:1px solid var(--hairline); }
+  .card.dashed { background:transparent; border:1.5px dashed var(--ink-48); }
+  .col .card:not(:last-child)::after { content:""; position:absolute; left:50%; bottom:-23px; width:1px; height:22px; background:var(--chip); }
+  .tag { display:inline-block; margin:8px 4px 0 0; padding:3px 10px; border-radius:9999px; font-size:12px; line-height:1.3; letter-spacing:-0.12px; }
+  .tag.feat { background:var(--ink); color:#fff; font-weight:600; }
+  .tag.opt { background:var(--chip); color:var(--ink); font-weight:600; }
+  .tag.p { background:var(--parchment); color:var(--ink-80); font-weight:400; }
 
-  .common { margin-top:8px; background:var(--primary); color:#fff; border-radius:14px; padding:14px 18px; text-align:center; font-size:15px; }
-  .common b { font-size:16px; font-weight:700; }
-  .common small { display:block; margin-top:4px; font-size:13px; opacity:.92; }
+  /* 공통 요소 타일 (검은 타일) */
+  .common { background:var(--tile); color:#fff; text-align:center; padding:72px 20px; }
+  .common h2 { margin:0; font-size:clamp(26px,3.6vw,40px); font-weight:600; line-height:1.1; letter-spacing:0; }
+  .common p { margin:12px auto 0; max-width:640px; font-size:clamp(17px,2vw,21px); line-height:1.4; color:var(--body-muted); }
+  .common small { display:block; margin-top:14px; font-size:14px; letter-spacing:-0.224px; color:var(--body-muted); }
+  .common a { color:var(--primary-on-dark); }
 
-  .why { margin-top:24px; padding:24px 4px 8px; border-top:1px solid var(--hairline); font-size:16px; line-height:1.6; }
-  .why h2 { margin:0 0 8px; font-size:21px; font-weight:700; }
-  .why p { margin:6px 0; color:var(--body); }
-  .note { font-size:13px; color:var(--muted); margin-top:14px; }
-  .note a { color:var(--ink); }
+  /* 설명 타일 (흰색) */
+  .why { background:var(--canvas); padding:80px 20px; }
+  .why .in { max-width:980px; margin:0 auto; }
+  .why h2 { margin:0 0 20px; font-size:clamp(26px,3.4vw,34px); font-weight:600; line-height:1.2; letter-spacing:-0.374px; scroll-margin-top:70px; }
+  .why p { margin:0 0 14px; font-size:17px; line-height:1.47; color:var(--ink); }
 
-  @media (max-width:720px) {
+  footer { background:var(--parchment); padding:40px 20px 48px; font-size:12px; line-height:1.5; letter-spacing:-0.12px; color:var(--ink-48); }
+  footer .in { max-width:980px; margin:0 auto; }
+  footer p { margin:0 0 8px; }
+
+  @media (max-width:833px) {
     .tabs, .cols { grid-template-columns:1fr 1fr; }
+    .global-nav .in { gap:16px; }
   }
-  @media (max-width:420px) {
+  @media (max-width:640px) {
+    .hero { padding:56px 20px 44px; }
+    .diagram { padding:56px 16px 56px; }
     .tabs, .cols { grid-template-columns:1fr; }
+    .global-nav .hide-m { display:none; }
   }
 </style>
 </head>
 <body>
-<header>
-  <div class="inner">
-    <div class="brand">제주길잡이</div>
-    <h1>제주 여행 도우미 앱 메뉴 구조도</h1>
-    <p>기능목록의 '꼭 필요' 4개로 만든 구성 (서비스 이름은 가칭)</p>
-  </div>
-</header>
-<div class="wrap">
-  <div class="legend">
-    <span><i class="sw solid"></i>꼭 필요한 기능</span>
-    <span><i class="sw dash"></i>있으면 좋음 (점선)</span>
-    <span><i class="sw band"></i>모든 화면에 공통으로 붙는 요소</span>
-  </div>
 
-  <div class="diagram">
-    <div class="appbar"><span class="appname">제주길잡이 (하단 탭 4개)</span></div>
+<nav class="global-nav" aria-label="사이트 메뉴">
+  <div class="in">
+    <span class="logo">제주길잡이</span>
+    <a href="docs/기능목록.md">기능목록</a>
+    <a class="hide-m" href="docs/페르소나.md">페르소나</a>
+    <a class="hide-m" href="report.html">설문 리포트</a>
+  </div>
+</nav>
+<div class="sub-nav">
+  <div class="in">
+    <span class="name">메뉴 구조도</span>
+    <a class="pill solid small" href="#why">왜 이렇게?</a>
+  </div>
+</div>
+
+<section class="hero">
+  <h1>제주 여행 도우미 앱 메뉴 구조도</h1>
+  <p class="lead">꼭 필요한 기능 4개로 만든 하단 탭 4개 구성입니다.</p>
+  <div class="cta">
+    <a class="pill solid" href="#why">왜 이렇게 구성했나</a>
+    <a class="pill ghost" href="docs/기능목록.md">기능목록 보기</a>
+  </div>
+</section>
+
+<section class="diagram">
+  <div class="in">
+    <h2 class="section-title">탭에서 화면으로</h2>
+    <p class="section-sub">서비스 이름은 가칭 '제주길잡이'입니다. 실선 카드가 꼭 필요한 기능, 점선 카드가 있으면 좋음입니다.</p>
+
+    <div class="legend">
+      <span><i class="sw solid"></i>꼭 필요한 기능</span>
+      <span><i class="sw dash"></i>있으면 좋음 (점선)</span>
+      <span><i class="sw band"></i>모든 화면에 공통으로 붙는 요소</span>
+    </div>
+
+    <div class="root"><span>제주길잡이 (하단 탭 4개)</span></div>
     <div class="stem"></div>
 
     <div class="tabs">
@@ -140,17 +199,30 @@
           <div><span class="tag opt">결제 수단 표시</span></div></div>
       </div>
     </div>
-
-    <div class="common"><b>정보 갱신 시각 표시</b> — 모든 화면의 모든 정보에 "몇 분 전 확인"을 붙입니다.<small>꼭 필요한 기능 4번. 화면이 아니라 공통 규칙이라서 탭 아래에 띠로 그렸습니다.</small></div>
   </div>
+</section>
 
-  <div class="why">
-    <h2>왜 이렇게 구성했나</h2>
+<section class="common">
+  <h2>정보 갱신 시각 표시</h2>
+  <p>모든 화면의 모든 정보에 "몇 분 전 확인"을 붙입니다.</p>
+  <small>꼭 필요한 기능 4번입니다. 화면이 아니라 공통 규칙이라서 모든 탭 아래에 띠로 그렸습니다.</small>
+</section>
+
+<section class="why">
+  <div class="in">
+    <h2 id="why">왜 이렇게 구성했나</h2>
     <p>핵심 페르소나 두 명(김도현, 한서윤)이 가장 자주 여는 지도, 이동, 식당을 하단 탭에 하나씩 두었고, 홈은 이 세 탭을 요약해서 앱을 열자마자 "지금 필요한 것"만 보이게 했습니다.</p>
     <p>점선(있으면 좋음)은 새 탭을 만들지 않고 이미 있는 화면 안에 붙여서, 나중에 추가해도 메뉴 구조가 바뀌지 않습니다.</p>
     <p>그림은 탭에서 화면으로 내려가는 나무 모양으로 그렸습니다. 앱을 실제로 쓰는 흐름(탭을 누르고 화면으로 들어감)과 같아서 한눈에 읽힙니다.</p>
-    <p class="note">서비스 이름과 기능 단계는 제안입니다. 설문은 AI를 사용한 가상의 응답 50건에 근거합니다. 기능 단계는 <a href="docs/기능목록.md">docs/기능목록.md</a>를 보세요. 디자인은 Airbnb의 <a href="design/DESIGN.md">DESIGN.md</a>를 따랐습니다.</p>
   </div>
-</div>
+</section>
+
+<footer>
+  <div class="in">
+    <p>서비스 이름과 기능 단계는 제안입니다. 설문은 AI를 사용한 가상의 응답 50건에 근거합니다. 기능 단계는 <a href="docs/기능목록.md">docs/기능목록.md</a>를 보세요.</p>
+    <p>디자인은 Apple의 <a href="design/apple/DESIGN.md">DESIGN.md</a>를 따랐습니다.</p>
+  </div>
+</footer>
+
 </body>
 </html>
