@@ -96,6 +96,24 @@ foreach ($g in $themeGroups) {
 }
 $freeAnalysis = '교통·대기 실시간 정보 요청이 34건 중 16건(47%)으로 가장 많습니다. 버스 시간표, 택시 호출, 식당 웨이팅을 한 화면에서 보여 주는 기능이 우선순위입니다.'
 
+$insights = @(
+  @{ title = '이동 불편은 택시 호출과 길 안내에 몰려 있습니다';
+     evidence = '택시 호출 어려움 44%(22명), 도로·내비 안내 부정확 38%(19명). "이동 불편 없음"은 5명(10%)뿐입니다.';
+     action = '택시·버스 실시간 도착 정보와 내비 안내를 한 화면의 "이동" 탭에 묶어 제공하세요.' },
+  @{ title = '식당은 영업시간과 결제 정보를 믿을 수 없다고 느낍니다';
+     evidence = '검색한 영업시간과 실제가 다름 56%(28명), 카드·간편결제 불가 52%(26명), 웨이팅 정보 부족 44%(22명).';
+     action = '식당 상세에 "영업 중 확인 시각", "결제 가능 수단", "웨이팅 현황"을 함께 표시하세요.' },
+  @{ title = '정보가 오래되었고, 날씨 변화를 실시간으로 알기 어렵습니다';
+     evidence = '오래된 정보 50%(25명), 날씨 악화 정보의 실시간성 부족 48%(24명). 그런데 날씨 알림을 원하는 기능으로 고른 사람은 28%(14명)입니다.';
+     action = '모든 정보에 갱신 시각을 붙이고, 날씨 특보는 기본 알림으로 켜 두세요. 기능 목록에서 고르게 하지 마세요.' },
+  @{ title = '통신이 약한 곳을 위한 오프라인 지도가 가장 많이 원하는 기능입니다';
+     evidence = '원하는 기능 1위가 오프라인 지도 42%(21명)이고, 주관식에서도 산간 도로에서 길을 잃었다는 의견이 1건 있었습니다.';
+     action = '제주 주요 도로와 관광지 지도를 앱에 미리 내려받는 방식으로 1차 버전에 넣으세요.' },
+  @{ title = '관광지는 예약 절차와 주차 정보가 가장 큰 불편입니다';
+     evidence = '입장권 예약 절차 44%(22명), 주차 공간·요금 44%(22명), 운영시간 정보 불일치 38%(19명). 관광지 불편 중 상위 3개가 모두 이 세 가지입니다.';
+     action = '관광지 상세에 예약 필요 여부, 주차 가능 여부와 요금, 운영시간 확인 시각을 나란히 보여 주세요.' }
+)
+
 $report = [ordered]@{
   total = $total
   freeCount = $texts.Count
@@ -103,6 +121,7 @@ $report = [ordered]@{
   questions = $questions
   themes = $themes
   freeAnalysis = $freeAnalysis
+  insights = $insights
 }
 $json = $report | ConvertTo-Json -Depth 8 -Compress
 
@@ -147,6 +166,13 @@ $template = @'
   .theme h3 span { color: var(--tang); }
   .theme ul { margin:0; padding-left: 18px; font-size:13px; line-height:1.7; }
   .theme li b { color: var(--basalt); }
+  .insight { border-top: 1px solid #ece8df; padding: 14px 0; }
+  .insight:first-of-type { border-top: none; }
+  .insight h3 { margin: 0 0 6px; font-size: 16px; }
+  .insight .num { display:inline-block; background: var(--tang); color:#fff; border-radius: 50%; width: 24px; height: 24px; line-height: 24px; text-align:center; font-size: 13px; margin-right: 8px; }
+  .insight .ev { font-size: 13px; color: var(--muted); margin: 4px 0; line-height: 1.6; }
+  .insight .act { font-size: 14px; color: var(--basalt); background: var(--sand); border-radius: 8px; padding: 8px 12px; margin-top: 6px; }
+  .insight .act b { color: var(--ocean); }
   @media (max-width:560px) { .hrow { grid-template-columns: 110px 1fr 46px; font-size:12px; } }
 </style>
 </head>
@@ -158,6 +184,11 @@ $template = @'
 <div class="wrap">
   <div class="note" id="note"></div>
   <div id="charts"></div>
+  <div class="card">
+    <h2>인사이트 5가지</h2>
+    <p class="sub">각 인사이트의 근거 숫자와, 앱에 반영하는 방법입니다.</p>
+    <div id="insights"></div>
+  </div>
   <div class="card">
     <h2>주관식 답변 묶음</h2>
     <p class="sub" id="freeSub"></p>
@@ -212,6 +243,14 @@ DATA.questions.forEach((q, i) => {
   charts.insertAdjacentHTML('beforeend',
     '<div class="card"><h2>' + (i + 1) + '. ' + esc(q.title) + '</h2><p class="sub">' + sub + '</p>' + body +
     '<div class="analysis"><b>분석</b> ' + esc(q.analysis) + '</div></div>');
+});
+
+const ins = document.getElementById('insights');
+DATA.insights.forEach((x, i) => {
+  ins.insertAdjacentHTML('beforeend',
+    '<div class="insight"><h3><span class="num">' + (i + 1) + '</span>' + esc(x.title) + '</h3>' +
+    '<div class="ev"><b>근거</b> ' + esc(x.evidence) + '</div>' +
+    '<div class="act"><b>앱 반영</b> ' + esc(x.action) + '</div></div>');
 });
 
 const th = document.getElementById('themes');
