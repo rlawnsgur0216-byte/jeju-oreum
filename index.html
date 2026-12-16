@@ -198,7 +198,7 @@ const SAMPLE_INDOOR=[
 ];
 
 /* ───── 상태 ───── */
-const S={lang:null,mapDl:false,dlPct:0,offline:false,saved:new Set(),dest:null,stack:[],cur:'onboard',param:null,filter:'all',sel:null,taxi:'slow',toast:null,showDriver:false};
+const S={lang:null,mapDl:false,dlPct:0,offline:false,saved:new Set(),dest:null,stack:[],cur:'onboard',param:null,filter:'all',sel:null,taxi:'slow',mode:'public',toast:null,showDriver:false};
 const L=(ko,en)=>S.lang==='en'?en:ko;
 const $=s=>document.querySelector(s);
 const view=$('#view');
@@ -302,7 +302,7 @@ function vDetail(){
   +'<p class="foot">'+L(DATA.footnote,'Height and walking time are commonly cited figures. Please check official guidance before you visit.')+'</p></div>';
 }
 
-function vMove(){
+function vMovePublic(){
   const d=S.dest&&place(S.dest);
   const taxi={ok:['open',L('지금 택시를 부를 수 있어요. 예상 대기 3분이에요.','You can call a taxi now. About a 3-minute wait.'),L('부를 수 있어요','Available')],
     slow:['warn',L('지금은 호출이 오래 걸려요. 기사님께 보여 주기를 써 보세요.','Taxis are slow to arrive. Try "Show to driver".'),L('오래 걸려요','Slow')],
@@ -310,6 +310,7 @@ function vMove(){
   return '<div class="pad">'+topbar()+'<h1>'+L('어떻게 갈지, 지금 알려 드릴게요','Here\'s how to get there right now')+'</h1>'+offBanner()
   +(d?'<div class="card" style="margin-bottom:12px"><div><div class="s">'+L('도착','To')+'</div><div class="t">'+esc(nm(d))+'</div></div><button class="btn sm s" data-go="map">'+L('바꾸기','Change')+'</button></div>'
      :'<div class="empty" style="padding:16px"><b>'+L('어디로 갈까요?','Where to?')+'</b>'+L('지도에서 장소를 골라 주세요.','Pick a place on the map.')+'<div style="height:12px"></div><button class="btn p" data-go="map">'+L('지도에서 고르기','Pick on map')+'</button></div>')
+  +modeChips()
   +'<h2>'+L('버스','Bus')+'</h2>'
   +'<div class="card"><div><div class="t">'+L('101번 · 6분 뒤 도착','Bus 101 · arrives in 6 min')+'</div><div class="s">'+L('정류장 2분 거리','Stop is 2 min away')+' · '+ago(1)+'</div></div><div class="bus">6'+L('분','m')+'</div></div>'
   +'<div class="card"><div><div class="t">'+L('202번 · 14분 뒤 도착','Bus 202 · arrives in 14 min')+'</div><div class="s">'+L('정류장 2분 거리','Stop is 2 min away')+' · '+ago(1)+'</div></div><div class="bus">14'+L('분','m')+'</div></div>'
@@ -321,6 +322,26 @@ function vMove(){
   +'<p class="foot">'+L('버스와 택시 정보는 화면 체험용 가상 예시예요.','Bus and taxi info are made-up samples for this demo.')+'</p></div>';
 }
 
+function modeChips(){
+  return '<div class="chips" role="group" aria-label="'+L('이동 방법','How to go')+'">'+[['public',L('버스·택시','Bus · Taxi')],['car',L('렌터카','Rental car')]].map(c=>'<button class="chip '+(S.mode===c[0]?'on':'')+'" data-act="mode" data-v="'+c[0]+'">'+c[1]+'</button>').join('')+'</div>';
+}
+function vMove(){
+  if(S.mode!=='car')return vMovePublic();
+  const d=S.dest&&place(S.dest);
+  return '<div class="pad">'+topbar()+'<h1>'+L('차로 가는 길이에요','Going by rental car')+'</h1>'+offBanner()
+  +(d?'<div class="card" style="margin-bottom:12px"><div><div class="s">'+L('도착','To')+'</div><div class="t">'+esc(nm(d))+'</div></div><button class="btn sm s" data-go="map">'+L('바꾸기','Change')+'</button></div>'
+     :'<div class="empty" style="padding:16px"><b>'+L('어디로 갈까요?','Where to?')+'</b>'+L('지도에서 장소를 골라 주세요.','Pick a place on the map.')+'<div style="height:12px"></div><button class="btn p" data-go="map">'+L('지도에서 고르기','Pick on map')+'</button></div>')
+  +modeChips()
+  +(d?(S.mapDl?'<div class="banner sea"><b>'+L('받아 둔 지도로 길을 볼 수 있어요.','You can see the way on your downloaded map.')+'</b> '+L('신호가 없어도 열려요.','It opens without a signal.')+'</div>'
+        :'<div class="banner"><b>'+L('지도를 아직 받지 않았어요.','You haven\'t downloaded the map yet.')+'</b> '+L('산길에서 신호가 끊기면 길이 안 보일 수 있어요.','You may lose the way if the signal drops on mountain roads.')+'<button class="btn p" data-go="onboard">'+L('제주 지도 받기','Download map')+'</button></div>')
+    +'<button class="btn p" data-act="viewmap" data-p="'+d.id+'">'+L('지도에서 길 보기','See the way on map')+'</button>'
+    +'<div style="height:8px"></div><button class="btn s" data-act="copy" data-p="'+d.id+'">'+L('한글 이름 복사하기','Copy Korean name')+'</button>'
+    +'<p class="sub" style="margin-top:12px">'+L('내비 앱에 한글 이름을 붙여 넣으면 길 안내를 받을 수 있어요.','Paste the Korean name into your navigation app to get directions.')+'</p>'
+    +'<h2>'+L('아직 몰라요','Not available yet')+'</h2>'
+    +'<div class="card"><div><div class="t">'+L('예상 운전 시간','Estimated drive time')+'</div><div class="s">'+L('이 앱은 아직 순서대로 길 안내를 하지 않아요.','This app doesn\'t give turn-by-turn directions yet.')+'</div></div><span class="tag closed">'+L('준비 중','Coming')+'</span></div>'
+    +'<div class="card"><div><div class="t">'+L('주차 정보','Parking info')+'</div><div class="s">'+L('주차 가능 여부와 요금은 아직 없어요. 가기 전에 확인해 주세요.','Parking and fees aren\'t shown yet. Please check before you go.')+'</div></div><span class="tag closed">'+L('준비 중','Coming')+'</span></div>':'')
+  +'<p class="foot">'+L('렌터카 안내는 1차에서 지도와 이름 복사까지만 해요.','For now, car help covers the map and copying the name.')+'</p></div>';
+}
 function vFood(){
   const list=[...SAMPLE_FOOD].sort((a,b)=>({open:0,unknown:1,closed:2}[a.st]-{open:0,unknown:1,closed:2}[b.st]));
   return '<div class="pad">'+topbar()+'<h1>'+L('지금 가도 되는 곳이에요','Places you can go right now')+'</h1>'+offBanner()
@@ -403,6 +424,8 @@ document.addEventListener('click',e=>{
   else if(a==='goto'){S.dest=p;S.stack=[];S.cur='move';render();view.scrollTop=0}
   else if(a==='save'){S.saved.has(p)?S.saved.delete(p):S.saved.add(p);render(true);toast(S.saved.has(p)?L('저장했어요. 신호가 없어도 볼 수 있어요.','Saved. You can see it without a signal.'):L('저장을 뺐어요.','Removed from saved.'))}
   else if(a==='viewmap'){S.sel=p;S.filter='all';go('map')}
+  else if(a==='mode'){S.mode=v;render(true)}
+  else if(a==='copy'){const pl=place(p);const nmk=pl.ko;try{navigator.clipboard.writeText(nmk).then(()=>toast(L('복사했어요: '+nmk,'Copied: '+nmk)),()=>toast(L('복사하지 못했어요. 이름을 길게 눌러 복사해 주세요: '+nmk,'Couldn\'t copy. Long-press the name instead: '+nmk)))}catch(x){toast(L('복사하지 못했어요: '+nmk,'Couldn\'t copy: '+nmk))}}
   else if(a==='driver'){S.showDriver=true;render(true)}
   else if(a==='closeDriver'){S.showDriver=false;render(true)}
   else if(a==='call')toast(L('데모라서 전화는 걸리지 않아요.','This is a demo, so no call is made.'));
