@@ -1,191 +1,406 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>제주 오름 소개</title>
-  <style>
-    :root {
-      --bg: #f5f3ee;
-      --card: #ffffff;
-      --text: #2b2b2b;
-      --muted: #6b6b6b;
-      --accent: #3d7a4f;
-      --line: #e3e0d8;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Malgun Gothic", "맑은 고딕", system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    header {
-      padding: 48px 20px 24px;
-      text-align: center;
-      background: linear-gradient(180deg, #dfeee3, var(--bg));
-    }
-    header h1 { margin: 0 0 8px; font-size: 2rem; }
-    header p { margin: 0; color: var(--muted); }
-    main {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 16px 16px 48px;
-      display: grid;
-      gap: 16px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 20px 22px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    }
-    .card-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .card h2 { margin: 0; font-size: 1.35rem; }
-    .height {
-      background: var(--accent);
-      color: #fff;
-      border-radius: 999px;
-      padding: 2px 12px;
-      font-size: 0.9rem;
-      white-space: nowrap;
-    }
-    dl {
-      display: grid;
-      grid-template-columns: 110px 1fr;
-      gap: 6px 12px;
-      margin: 12px 0 0;
-    }
-    dt { color: var(--muted); font-weight: 600; }
-    dd { margin: 0; }
-    .story {
-      margin-top: 12px;
-      padding: 10px 14px;
-      background: #f7f9f4;
-      border-left: 3px solid var(--accent);
-      border-radius: 6px;
-    }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      padding: 0 16px 32px;
-    }
-    @media (max-width: 560px) {
-      dl { grid-template-columns: 1fr; }
-      dt { margin-top: 6px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>제주길잡이</title>
+<style>
+:root{--sea:#0F6B73;--sea-soft:#E3F1F2;--open:#2E7D4F;--open-soft:#E6F3EB;--warn:#B85A12;--warn-soft:#FBEBDD;--closed:#5F6770;--closed-soft:#ECEEF0;--ink:#1B2529;--sub:#58656B;--line:#DCE3E5;--bg:#F5F7F7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#d9dfe0;font-family:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);line-height:1.5;display:flex;align-items:center;justify-content:center}
+#phone{position:relative;width:390px;height:min(844px,100dvh);background:var(--bg);overflow:hidden;display:flex;flex-direction:column;border-radius:28px;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+@media (max-width:430px){#phone{width:100%;height:100dvh;border-radius:0;box-shadow:none}}
+#status{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;background:#fff;border-bottom:1px solid var(--line);font-size:14px}
+#status b{color:var(--sea)}
+.sig{border:1px solid var(--line);background:var(--open-soft);color:var(--open);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;min-height:36px;cursor:pointer}
+.sig.off{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+#view{flex:1;overflow-y:auto;position:relative}
+.pad{padding:16px}
+h1{font-size:24px;line-height:1.3;margin:0 0 8px;letter-spacing:-.02em}
+h2{font-size:18px;margin:20px 0 10px}
+p{margin:0 0 8px}
+.sub{color:var(--sub);font-size:14px}
+button{font:inherit;cursor:pointer}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;border-radius:12px;border:2px solid transparent;font-weight:700;font-size:16px;padding:10px 16px}
+.btn.p{background:var(--sea);color:#fff}
+.btn.s{background:#fff;color:var(--sea);border-color:var(--sea)}
+.btn.t{background:none;color:var(--sub);text-decoration:underline;min-height:44px;font-weight:600}
+.btn.big{background:var(--ink);color:#fff;font-size:20px;min-height:60px}
+.btn.sm{width:auto;min-height:44px;font-size:14px;padding:8px 14px}
+button:focus-visible,a:focus-visible{outline:3px solid #7CC4CA;outline-offset:2px}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;color:inherit}
+button.card{min-height:64px}
+.card .t{font-weight:700;font-size:16px}
+.card .s{font-size:13px;color:var(--sub)}
+.tag{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.open{background:var(--open-soft);color:var(--open)}
+.tag.closed{background:var(--closed-soft);color:var(--closed)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.sea{background:var(--sea-soft);color:var(--sea)}
+.bus{font-size:22px;font-weight:800;color:var(--sea);white-space:nowrap}
+.banner{background:var(--warn-soft);border-left:5px solid var(--warn);border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:15px}
+.banner b{color:var(--warn)}
+.banner.sea{background:var(--sea-soft);border-color:var(--sea)}
+.banner.sea b{color:var(--sea)}
+.banner .btn{margin-top:8px}
+#tabs{display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#tabs button{flex:1;background:none;border:0;min-height:56px;font-size:13px;font-weight:600;color:var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#tabs button .ic{font-size:20px;line-height:1}
+#tabs button.on{color:var(--sea)}
+#tabs button.on .ic{filter:none}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.lang{border:1px solid var(--line);background:#fff;border-radius:999px;display:flex;overflow:hidden}
+.lang button{border:0;background:none;padding:8px 12px;min-height:40px;font-size:14px;font-weight:700;color:var(--sub)}
+.lang button.on{background:var(--sea);color:#fff}
+.back{background:none;border:0;color:var(--sea);font-weight:700;font-size:16px;min-height:44px;padding:0 8px 0 0}
+.bar{height:10px;background:var(--sea-soft);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--sea);transition:width .2s}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--sub)}
+.chip.on{background:var(--sea);color:#fff;border-color:var(--sea)}
+.mapbox{position:relative;background:#CFE6EA;border-radius:14px;overflow:hidden;border:1px solid var(--line);height:290px}
+.mapbox svg{width:100%;height:100%;display:block}
+.pin{position:absolute;transform:translate(-50%,-100%);min-width:44px;min-height:44px;border:0;background:none;padding:0;display:flex;align-items:flex-end;justify-content:center}
+.pin span{display:block;background:var(--sea);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 8px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);white-space:nowrap}
+.pin.food span{background:var(--open)}
+.pin.in span{background:#6B4E9B}
+.pin.sel span{outline:3px solid var(--ink)}
+.pin.dim span{background:var(--closed)}
+.mapnote{position:absolute;left:8px;bottom:6px;font-size:11px;color:var(--sub);background:rgba(255,255,255,.85);padding:2px 6px;border-radius:6px}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.facts{display:grid;grid-template-columns:96px 1fr;gap:8px 10px;font-size:15px;margin:12px 0}
+.facts dt{color:var(--sub);font-size:14px}
+.facts dd{margin:0}
+.story{background:var(--sea-soft);border-radius:12px;padding:12px 14px;font-size:15px;margin:12px 0}
+.empty{text-align:center;padding:32px 16px;color:var(--sub)}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.show{position:absolute;inset:0;background:var(--ink);color:#fff;z-index:20;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;gap:10px}
+.show .big{font-size:38px;font-weight:800;line-height:1.25}
+.show .small{font-size:17px;opacity:.85}
+.show .btn{background:#fff;color:var(--ink);margin-top:24px}
+.toast{position:absolute;left:16px;right:16px;bottom:72px;background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;font-size:15px;z-index:30}
+.foot{font-size:12px;color:var(--sub);margin-top:16px}
+</style>
 </head>
 <body>
-  <header>
-    <h1>제주 오름 소개</h1>
-    <p>걷기 좋은 오름 여섯 곳을 소개합니다</p>
-  </header>
+<div id="phone">
+  <div id="status"><b>제주길잡이</b><button class="sig" id="sig" aria-pressed="false"></button></div>
+  <div id="view" tabindex="-1"></div>
+  <nav id="tabs" aria-label="menu"></nav>
+</div>
 
-  <main id="list"></main>
-
-  <footer>
-    <p id="note"></p>
-  </footer>
-
-  <script>
-    const DATA = {
-      "oreums": [
-        {
-          "id": 1,
-          "name": "성산일출봉",
-          "location": "제주특별자치도 서귀포시 성산읍 성산리",
-          "height_m": 182,
-          "walk_time": "분화구까지 왕복 약 40분 내외",
-          "recommended_season": ["봄", "가을"],
-          "season_note": "해돋이 감상은 사계절 모두 좋음",
-          "story": "진시황이 불로초를 구하러 왔다가 이곳의 해돋이를 보고 돌아갔다는 설화가 전해진다."
-        },
-        {
-          "id": 2,
-          "name": "새별오름",
-          "location": "제주특별자치도 제주시 애월읍 일대",
-          "height_m": 519,
-          "walk_time": "정상까지 왕복 약 40분 내외",
-          "recommended_season": ["가을"],
-          "season_note": "10월~11월 억새가 가장 아름다움",
-          "story": "새벽에 샛별(금성)이 가장 먼저 보이는 오름이라 이름이 붙었다고 전해진다."
-        },
-        {
-          "id": 3,
-          "name": "다랑쉬오름",
-          "location": "제주특별자치도 제주시 구좌읍 일대",
-          "height_m": 382,
-          "walk_time": "왕복 약 1시간 내외",
-          "recommended_season": ["가을", "겨울"],
-          "season_note": "억새 물결과 눈 덮인 능선이 아름다움",
-          "story": "4·3 사건 당시 마을 주민들이 피신했다가 희생된 다랑쉬굴이 이 오름 근처에 있어 아픈 역사를 함께 기억하게 되는 곳이다."
-        },
-        {
-          "id": 4,
-          "name": "용눈이오름",
-          "location": "제주특별자치도 제주시 구좌읍 일대",
-          "height_m": 198,
-          "walk_time": "왕복 약 40분 내외",
-          "recommended_season": ["봄", "가을"],
-          "season_note": "초록 능선과 가을 억새가 모두 아름다움",
-          "story": "용이 누워 있던 듯한 능선 모양에서 이름이 유래했다고 전해진다."
-        },
-        {
-          "id": 5,
-          "name": "따라비오름",
-          "location": "제주특별자치도 서귀포시 표선면 가시리 일대",
-          "height_m": 342,
-          "walk_time": "왕복 약 1시간 내외",
-          "recommended_season": ["가을"],
-          "season_note": "가시리 억새밭이 특히 아름다움",
-          "story": "예전부터 가시리 마을 사람들이 이 오름의 억새를 베어 지붕을 잇고 생활에 쓰며 함께 가꿔 왔다고 전해진다."
-        },
-        {
-          "id": 6,
-          "name": "아부오름",
-          "location": "제주특별자치도 제주시 구좌읍 일대",
-          "height_m": 218,
-          "walk_time": "왕복 약 40분 내외",
-          "recommended_season": ["가을", "겨울"],
-          "season_note": "분화구 둘레의 능선이 가장 차분하게 보이는 계절",
-          "story": "오름 모양이 마을을 감싸 안은 아버지의 품 같다고 해서 이름이 붙었다고 전해진다."
-        }
-      ],
-      "footnote": "높이와 걷는 시간은 일반적으로 알려진 수치이며, 방문 전 공식 안내를 확인하는 것을 권장합니다."
-    };
-
-    function esc(s) {
-      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+<script>
+/* 오름 데이터: oreums.json 내용 그대로 (build 시 삽입) */
+const DATA = {
+  "title": "제주 오름 소개",
+  "oreums": [
+    {
+      "id": 1,
+      "name": "성산일출봉",
+      "location": "제주특별자치도 서귀포시 성산읍 성산리",
+      "height_m": 182,
+      "height_note": "해발 약",
+      "walk_time": "분화구까지 왕복 약 40분 내외",
+      "recommended_season": ["봄", "가을"],
+      "season_note": "해돋이 감상은 사계절 모두 좋음",
+      "story": "진시황이 불로초를 구하러 왔다가 이곳의 해돋이를 보고 돌아갔다는 설화가 전해진다."
+    },
+    {
+      "id": 2,
+      "name": "새별오름",
+      "location": "제주특별자치도 제주시 애월읍 일대",
+      "height_m": 519,
+      "height_note": "해발 약",
+      "walk_time": "정상까지 왕복 약 40분 내외",
+      "recommended_season": ["가을"],
+      "season_note": "10월~11월 억새가 가장 아름다움",
+      "story": "새벽에 샛별(금성)이 가장 먼저 보이는 오름이라 이름이 붙었다고 전해진다."
+    },
+    {
+      "id": 3,
+      "name": "다랑쉬오름",
+      "location": "제주특별자치도 제주시 구좌읍 일대",
+      "height_m": 382,
+      "height_note": "해발 약",
+      "walk_time": "왕복 약 1시간 내외",
+      "recommended_season": ["가을", "겨울"],
+      "season_note": "억새 물결과 눈 덮인 능선이 아름다움",
+      "story": "4·3 사건 당시 마을 주민들이 피신했다가 희생된 다랑쉬굴이 이 오름 근처에 있어 아픈 역사를 함께 기억하게 되는 곳이다."
+    },
+    {
+      "id": 4,
+      "name": "용눈이오름",
+      "location": "제주특별자치도 제주시 구좌읍 일대",
+      "height_m": 198,
+      "height_note": "해발 약",
+      "walk_time": "왕복 약 40분 내외",
+      "recommended_season": ["봄", "가을"],
+      "season_note": "초록 능선과 가을 억새가 모두 아름다움",
+      "story": "용이 누워 있던 듯한 능선 모양에서 이름이 유래했다고 전해진다."
+    },
+    {
+      "id": 5,
+      "name": "따라비오름",
+      "location": "제주특별자치도 서귀포시 표선면 가시리 일대",
+      "height_m": 342,
+      "height_note": "해발 약",
+      "walk_time": "왕복 약 1시간 내외",
+      "recommended_season": ["가을"],
+      "season_note": "가시리 억새밭이 특히 아름다움",
+      "story": "예전부터 가시리 마을 사람들이 이 오름의 억새를 베어 지붕을 잇고 생활에 쓰며 함께 가꿔 왔다고 전해진다."
+    },
+    {
+      "id": 6,
+      "name": "아부오름",
+      "location": "제주특별자치도 제주시 구좌읍 일대",
+      "height_m": 218,
+      "height_note": "해발 약",
+      "walk_time": "왕복 약 40분 내외",
+      "recommended_season": ["가을", "겨울"],
+      "season_note": "분화구 둘레의 능선이 가장 차분하게 보이는 계절",
+      "story": "오름 모양이 마을을 감싸 안은 아버지의 품 같다고 해서 이름이 붙었다고 전해진다."
     }
+  ],
+  "footnote": "높이와 걷는 시간은 일반적으로 알려진 수치이며, 방문 전 공식 안내를 확인하는 것을 권장합니다."
+};
 
-    const list = document.getElementById("list");
-    list.innerHTML = DATA.oreums.map(o => `
-      <article class="card">
-        <div class="card-head">
-          <h2>${esc(o.id)}. ${esc(o.name)}</h2>
-          <span class="height">해발 약 ${esc(o.height_m)}m</span>
-        </div>
-        <dl>
-          <dt>위치</dt><dd>${esc(o.location)}</dd>
-          <dt>걷는 시간</dt><dd>${esc(o.walk_time)}</dd>
-          <dt>추천 계절</dt><dd>${esc(o.recommended_season.join(", "))} (${esc(o.season_note)})</dd>
-        </dl>
-        <p class="story">${esc(o.story)}</p>
-      </article>
-    `).join("");
+/* 영어 번역과 지도 위치는 앱에서 덧붙인 값 (JSON에는 없음) */
+const EXTRA = {
+ 1:{en:'Seongsan Ilchulbong',x:305,y:112,walk:'About 40 min round trip to the crater',note:'Sunrise is worth seeing in every season',story:"Legend says an envoy of China's first emperor came here looking for the herb of immortality, saw the sunrise, and went home."},
+ 2:{en:'Saebyeol Oreum',x:92,y:88,walk:'About 40 min round trip to the summit',note:'Silver grass is at its best in Oct–Nov',story:'Named because the morning star (Venus) is said to appear first above it before dawn.'},
+ 3:{en:'Darangswi Oreum',x:238,y:70,walk:'About 1 hour round trip',note:'Waves of silver grass and snow-covered ridges',story:'Darangswi Cave, where villagers hid and died during the Jeju 4·3 events, is nearby. A place to remember a painful history.'},
+ 4:{en:'Yongnuni Oreum',x:270,y:92,walk:'About 40 min round trip',note:'Green ridges, and silver grass in autumn',story:'Said to be named for its ridge, shaped like a dragon lying down.'},
+ 5:{en:'Dararabi Oreum',x:228,y:140,walk:'About 1 hour round trip',note:"Gasiri's silver grass fields are especially beautiful",story:'Villagers of Gasiri are said to have cut its silver grass for thatch roofs and daily use, caring for it together over generations.'},
+ 6:{en:'Abu Oreum',x:206,y:104,walk:'About 40 min round trip',note:'The crater rim looks calmest in this season',story:"Said to be named because its shape holds the village like a father's embrace."}
+};
+const SEASON_EN={'봄':'Spring','여름':'Summer','가을':'Autumn','겨울':'Winter'};
+const ADDR={1:'제주특별자치도 서귀포시 성산읍 성산리',2:'제주특별자치도 제주시 애월읍',3:'제주특별자치도 제주시 구좌읍',4:'제주특별자치도 제주시 구좌읍',5:'제주특별자치도 서귀포시 표선면 가시리',6:'제주특별자치도 제주시 구좌읍'};
 
-    document.getElementById("note").textContent = DATA.footnote;
-  </script>
+/* 아래는 화면 체험용 가상 예시 값 (실제 정보 아님) */
+const SAMPLE_FOOD=[
+ {id:'f1',ko:'흑돼지 거리 식당',en:'Black Pork Alley',st:'open',min:7,x:150,y:118,pay:'card',eng:true},
+ {id:'f2',ko:'바다 국수집',en:'Sea Noodles',st:'closed',min:12,x:120,y:132,pay:'card',eng:false},
+ {id:'f3',ko:'시장 분식',en:'Market Snacks',st:'unknown',min:0,x:176,y:128,pay:'cash',eng:false},
+ {id:'f4',ko:'돌담 해물탕',en:'Stonewall Seafood Stew',st:'open',min:3,x:104,y:112,pay:'card',eng:false}
+];
+const SAMPLE_INDOOR=[
+ {id:'i1',ko:'해녀 박물관',en:'Haenyeo Museum',x:262,y:60,st:'open',min:9},
+ {id:'i2',ko:'항공우주박물관',en:'Aerospace Museum',x:130,y:150,st:'open',min:15}
+];
+
+/* ───── 상태 ───── */
+const S={lang:null,mapDl:false,dlPct:0,offline:false,saved:new Set(),dest:null,stack:[],cur:'onboard',param:null,filter:'all',sel:null,taxi:'slow',toast:null,showDriver:false};
+const L=(ko,en)=>S.lang==='en'?en:ko;
+const $=s=>document.querySelector(s);
+const view=$('#view');
+const oreum=id=>DATA.oreums.find(o=>o.id==id);
+const season=()=>{const m=new Date().getMonth()+1;return m>=3&&m<=5?'봄':m<=8&&m>=6?'여름':m>=9&&m<=11?'가을':'겨울'};
+const ago=m=>S.offline?L('마지막 확인 '+m+'분 전','Last checked '+m+' min ago'):(m===0?L('확인하지 못했어요','couldn\'t confirm'):L(m+'분 전 확인','checked '+m+' min ago'));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* 장소 모음 (지도, 이동, 상세 공통) */
+function places(){
+  const a=DATA.oreums.map(o=>({id:'o'+o.id,kind:'oreum',ko:o.name,en:EXTRA[o.id].en,x:EXTRA[o.id].x,y:EXTRA[o.id].y,raw:o,st:'open',min:5}));
+  const b=SAMPLE_FOOD.map(f=>({...f,kind:'food'}));
+  const c=SAMPLE_INDOOR.map(i=>({...i,kind:'indoor'}));
+  return [...a,...b,...c];
+}
+const place=id=>places().find(p=>p.id===id);
+const nm=p=>S.lang==='en'?p.en+' · '+p.ko:p.ko+' · '+p.en;
+const stTag=p=>p.kind==='oreum'?'':'<span class="tag '+(p.st==='open'?'open':p.st==='closed'?'closed':'warn')+'">'+(p.st==='open'?L('열려 있어요','Open now'):p.st==='closed'?L('오늘은 쉬어요','Closed today'):L('확인 필요','Unconfirmed'))+'</span>';
+
+/* ───── 이동 ───── */
+function go(name,param,noPush){
+  if(!noPush&&S.cur&&name!==S.cur)S.stack.push([S.cur,S.param]);
+  S.cur=name;S.param=param;S.showDriver=false;render();view.scrollTop=0;
+}
+function back(){const p=S.stack.pop();if(p){S.cur=p[0];S.param=p[1];render()}else go('home',null,true)}
+function tab(name){S.stack=[];S.cur=name;S.param=null;S.sel=null;render();view.scrollTop=0}
+function toast(msg){S.toast=msg;render(true);clearTimeout(toast.t);toast.t=setTimeout(()=>{S.toast=null;const e=$('.toast');if(e)e.remove()},2200)}
+
+/* ───── 화면 ───── */
+function topbar(title){
+  return '<div class="top"><div class="lang" role="group" aria-label="language"><button data-act="lang" data-v="ko" class="'+(S.lang==='ko'?'on':'')+'">한국어</button><button data-act="lang" data-v="en" class="'+(S.lang==='en'?'on':'')+'">EN</button></div></div>';
+}
+function offBanner(){return S.offline?'<div class="banner"><b>'+L('신호가 없어요.','No signal.')+'</b> '+L('마지막으로 확인한 정보를 보여 드려요.','Showing the last info we checked.')+'</div>':''}
+
+function vOnboard(){
+  if(!S.lang)return '<div class="pad"><h1>Language<br>언어를 골라 주세요</h1><p class="sub">Choose a language. You can change it anytime.</p><div style="height:12px"></div><button class="btn p" data-act="pick" data-v="ko">한국어</button><div style="height:10px"></div><button class="btn p" data-act="pick" data-v="en">English</button></div>';
+  const dl=S.dlPct>0&&S.dlPct<100;
+  return '<div class="pad">'+topbar()+'<h1>'+L('길이 끊기지 않게,<br>지도부터 받아 둘게요','Let\'s get your map first, so you never lose the way')+'</h1>'
+   +'<p>'+L('신호가 약한 산길에서도 지도가 열려요.','Your map works even on mountain roads with no signal.')+'</p>'
+   +'<p class="sub">'+L('와이파이에서 받는 걸 권해요. 300MB가 필요해요.','We suggest using Wi-Fi. It needs 300 MB.')+'</p>'
+   +(dl||S.dlPct===100?'<div class="bar" role="progressbar" aria-valuenow="'+S.dlPct+'"><i style="width:'+S.dlPct+'%"></i></div><p class="sub">'+(S.dlPct===100?L('다 받았어요. 이제 신호가 없어도 괜찮아요.','All set. You\'re fine without a signal now.'):L('받는 중 ','Downloading ')+S.dlPct+'%')+'</p>':'')
+   +(S.dlPct===100?'<button class="btn p" data-go="home">'+L('홈으로 가기','Go to Home')+'</button>'
+     :dl?'':'<button class="btn p" data-act="download">'+L('제주 지도 받기 (300MB)','Download Jeju map (300 MB)')+'</button>')
+   +(S.dlPct<100&&!dl?'<button class="btn t" data-act="skip">'+L('나중에 받기','Maybe later')+'</button>':'')
+   +'</div>';
+}
+
+function vHome(){
+  const ss=season(), rec=DATA.oreums.filter(o=>o.recommended_season.includes(ss)).slice(0,3);
+  const open=SAMPLE_FOOD.filter(f=>f.st==='open').length;
+  return '<div class="pad">'+topbar()+'<h1>'+L('지금 필요한 것만 모았어요','Just what you need right now')+'</h1>'+offBanner()
+  +'<div class="banner"><b>'+L('오후부터 비가 와요.','Rain from the afternoon.')+'</b><br>'+L('실내 장소를 먼저 보여 드릴까요?','Show indoor places first?')+'<button class="btn s" data-act="indoor">'+L('실내 장소 보기','Show indoor places')+'</button></div>'
+  +(!S.mapDl?'<div class="banner sea"><b>'+L('지도를 아직 받지 않았어요.','You haven\'t downloaded the map yet.')+'</b><br>'+L('지금 받아 둘까요?','Get it now?')+'<button class="btn p" data-go="onboard">'+L('제주 지도 받기','Download map')+'</button></div>':'')
+  +'<button class="card" data-go="move"><div><div class="t">'+L('가까운 정류장 · 6분 뒤 도착','Nearest stop · arrives in 6 min')+'</div><div class="s">101 · '+ago(1)+'</div></div><div class="bus">6'+L('분','m')+'</div></button>'
+  +'<button class="card" data-go="food"><div><div class="t">'+L('지금 열린 식당 '+open+'곳','Open now: '+open+' places')+'</div><div class="s">'+ago(7)+'</div></div><span class="tag open">'+L('보기','See')+'</span></button>'
+  +'<h2>'+L('이 계절에 좋은 오름 ('+ss+')','Oreums for this season ('+(SEASON_EN[ss])+')')+'</h2>'
+  +rec.map(o=>'<button class="card" data-go="detail" data-p="o'+o.id+'"><div><div class="t">'+(S.lang==='en'?EXTRA[o.id].en:o.name)+'</div><div class="s">'+(S.lang==='en'?EXTRA[o.id].walk:o.walk_time)+'</div></div><span class="tag sea">'+o.height_m+'m</span></button>').join('')
+  +'<p class="sub">'+L('정보는 몇 분 전에 확인한 거예요.','This info was checked a few minutes ago.')+'</p></div>';
+}
+
+function pinsHtml(){
+  let list=places();
+  if(S.filter==='oreum')list=list.filter(p=>p.kind==='oreum');
+  if(S.filter==='indoor')list=list.filter(p=>p.kind==='indoor');
+  if(S.filter==='saved')list=list.filter(p=>S.saved.has(p.id));
+  return list.map(p=>'<button class="pin '+(p.kind==='food'?'food':p.kind==='indoor'?'in':'')+(S.sel===p.id?' sel':'')+'" style="left:'+(p.x/340*100)+'%;top:'+(p.y/220*100)+'%" data-act="pin" data-p="'+p.id+'" aria-label="'+esc(nm(p))+'"><span>'+esc(S.lang==='en'?p.en:p.ko)+'</span></button>').join('');
+}
+function sheetHtml(){
+  const p=S.sel&&place(S.sel);
+  if(!p)return '<p class="sub" style="margin-top:12px">'+L('핀을 눌러 장소를 골라 보세요.','Tap a pin to pick a place.')+'</p>';
+  const sv=S.saved.has(p.id);
+  return '<div class="sheet"><div class="top" style="margin:0"><div><div class="t" style="font-weight:800;font-size:18px">'+esc(nm(p))+'</div><div class="sub">'+(p.kind==='oreum'?L('오름 · 해발 약 ','Oreum · about ')+p.raw.height_m+'m':p.kind==='indoor'?L('실내 장소 · 비가 와도 괜찮아요.','Indoor place · fine in the rain.'):L('식당','Restaurant'))+(p.kind!=='oreum'?' · '+ago(p.min):'')+'</div></div>'+stTag(p)+'</div>'
+   +'<div class="row" style="margin-top:12px"><button class="btn p" data-act="goto" data-p="'+p.id+'">'+L('이 장소로 가기','Go here')+'</button><button class="btn s" data-act="save" data-p="'+p.id+'">'+(sv?L('저장했어요','Saved'):L('저장해 두기','Save this place'))+'</button></div>'
+   +(p.kind==='oreum'?'<button class="btn t" data-go="detail" data-p="'+p.id+'">'+L('자세히 보기','Details')+'</button>':p.kind==='food'?'<button class="btn t" data-go="fdetail" data-p="'+p.id+'">'+L('자세히 보기','Details')+'</button>':'')+'</div>';
+}
+function vMap(){
+  const chips=[['all',L('전체','All')],['oreum',L('오름','Oreums')],['indoor',L('실내','Indoor')],['saved',L('저장 ('+S.saved.size+')','Saved ('+S.saved.size+')')]];
+  const none=S.filter==='saved'&&S.saved.size===0;
+  return '<div class="pad">'+topbar()+'<h1>'+L('신호가 없어도 길은 보여요','The map stays open, signal or not')+'</h1>'+offBanner()
+  +(!S.mapDl&&!S.offline?'<div class="banner sea"><b>'+L('이 지역 지도를 받지 않았어요.','This area isn\'t downloaded yet.')+'</b> '+L('신호가 있을 때 받아 둘 수 있어요.','You can get it when you have a signal.')+'<button class="btn p" data-act="download2">'+L('제주 지도 받기 (300MB)','Download Jeju map (300 MB)')+'</button></div>':'')
+  +(!S.mapDl&&S.offline?'<div class="banner"><b>'+L('이 지역 지도를 받지 않았어요.','This area isn\'t downloaded yet.')+'</b> '+L('신호가 있을 때 받아 둘 수 있어요.','You can get it when you have a signal.')+'</div>':'')
+  +'<div class="chips" role="group">'+chips.map(c=>'<button class="chip '+(S.filter===c[0]?'on':'')+'" data-act="filter" data-v="'+c[0]+'">'+c[1]+'</button>').join('')+'</div>'
+  +'<div class="mapbox"><svg viewBox="0 0 340 220" preserveAspectRatio="none" aria-hidden="true"><path d="M30 120 C40 70 90 50 150 55 C210 40 290 45 320 95 C335 125 310 150 270 160 C220 180 130 185 80 170 C45 160 28 145 30 120Z" fill="#EEF3E6" stroke="#9BB7A0" stroke-width="2"/><ellipse cx="170" cy="115" rx="26" ry="20" fill="#DCE8D2"/></svg>'+(none?'':pinsHtml())+'<span class="mapnote">'+L('개략도 · 실제 축척이 아니에요','Sketch map · not to scale')+'</span></div>'
+  +(none?'<div class="empty"><b>'+L('저장한 장소가 없어요.','No saved places yet.')+'</b>'+L('핀을 누르고 \'저장해 두기\'를 눌러 보세요.','Tap a pin, then "Save this place".')+'</div>':sheetHtml())
+  +(S.saved.size?'<p class="sub" style="margin-top:12px">'+L('저장한 장소 '+S.saved.size+'곳. 신호가 없어도 볼 수 있어요.',S.saved.size+' saved places. You can see them without a signal.')+'</p>':'')
+  +'<p class="foot">'+L('식당, 실내 장소, 정류장, 시간은 화면 체험용 가상 예시예요.','Restaurants, indoor places, stops and times are made-up samples for this demo.')+'</p></div>';
+}
+
+function vDetail(){
+  const p=place(S.param), o=p.raw, e=EXTRA[o.id], en=S.lang==='en';
+  return '<div class="pad"><button class="back" data-act="back">← '+L('뒤로','Back')+'</button><h1>'+(en?e.en+' · '+o.name:o.name+' · '+e.en)+'</h1>'
+  +'<dl class="facts"><dt>'+L('위치','Location')+'</dt><dd>'+(en?'':o.location)+(en?esc(o.location):'')+'</dd>'
+  +'<dt>'+L('높이','Height')+'</dt><dd>'+L(o.height_note+' '+o.height_m+'m','About '+o.height_m+' m above sea level')+'</dd>'
+  +'<dt>'+L('걷는 시간','Walking')+'</dt><dd>'+(en?e.walk:o.walk_time)+'</dd>'
+  +'<dt>'+L('추천 계절','Best season')+'</dt><dd>'+o.recommended_season.map(s=>en?SEASON_EN[s]:s).join(', ')+'<br><span class="sub">'+(en?e.note:o.season_note)+'</span></dd></dl>'
+  +'<div class="story"><b>'+L('이야기','The story')+'</b><br>'+(en?e.story:o.story)+'</div>'
+  +'<div class="row"><button class="btn p" data-act="goto" data-p="'+p.id+'">'+L('이 장소로 가기','Go here')+'</button><button class="btn s" data-act="save" data-p="'+p.id+'">'+(S.saved.has(p.id)?L('저장했어요','Saved'):L('저장해 두기','Save this place'))+'</button></div>'
+  +'<button class="btn t" data-act="viewmap" data-p="'+p.id+'">'+L('지도에서 보기','See on map')+'</button>'
+  +'<p class="foot">'+L(DATA.footnote,'Height and walking time are commonly cited figures. Please check official guidance before you visit.')+'</p></div>';
+}
+
+function vMove(){
+  const d=S.dest&&place(S.dest);
+  const taxi={ok:['open',L('지금 택시를 부를 수 있어요. 예상 대기 3분이에요.','You can call a taxi now. About a 3-minute wait.'),L('부를 수 있어요','Available')],
+    slow:['warn',L('지금은 호출이 오래 걸려요. 기사님께 보여 주기를 써 보세요.','Taxis are slow to arrive. Try "Show to driver".'),L('오래 걸려요','Slow')],
+    unk:['warn',L('택시 상황을 확인하지 못했어요. 버스 시간을 먼저 봐 주세요.','We couldn\'t check taxi availability. Take a look at the bus times first.'),L('확인 못 함','Unconfirmed')]}[S.offline?'unk':S.taxi];
+  return '<div class="pad">'+topbar()+'<h1>'+L('어떻게 갈지, 지금 알려 드릴게요','Here\'s how to get there right now')+'</h1>'+offBanner()
+  +(d?'<div class="card" style="margin-bottom:12px"><div><div class="s">'+L('도착','To')+'</div><div class="t">'+esc(nm(d))+'</div></div><button class="btn sm s" data-go="map">'+L('바꾸기','Change')+'</button></div>'
+     :'<div class="empty" style="padding:16px"><b>'+L('어디로 갈까요?','Where to?')+'</b>'+L('지도에서 장소를 골라 주세요.','Pick a place on the map.')+'<div style="height:12px"></div><button class="btn p" data-go="map">'+L('지도에서 고르기','Pick on map')+'</button></div>')
+  +'<h2>'+L('버스','Bus')+'</h2>'
+  +'<div class="card"><div><div class="t">'+L('101번 · 6분 뒤 도착','Bus 101 · arrives in 6 min')+'</div><div class="s">'+L('정류장 2분 거리','Stop is 2 min away')+' · '+ago(1)+'</div></div><div class="bus">6'+L('분','m')+'</div></div>'
+  +'<div class="card"><div><div class="t">'+L('202번 · 14분 뒤 도착','Bus 202 · arrives in 14 min')+'</div><div class="s">'+L('정류장 2분 거리','Stop is 2 min away')+' · '+ago(1)+'</div></div><div class="bus">14'+L('분','m')+'</div></div>'
+  +'<h2>'+L('택시','Taxi')+'</h2>'
+  +'<div class="card"><div><div class="t">'+taxi[1]+'</div><div class="s">'+(S.offline?ago(3):ago(3))+'</div></div><span class="tag '+taxi[0]+'">'+taxi[2]+'</span></div>'
+  +'<button class="btn big" data-act="driver">'+L('기사님께 보여 주기','Show to driver')+'</button>'
+  +'<div style="height:8px"></div><button class="btn s" data-go="map">'+L('정류장을 지도로 보기','See stop on map')+'</button>'
+  +'<button class="btn t" data-go="home">'+L('홈으로','Back to Home')+'</button>'
+  +'<p class="foot">'+L('버스와 택시 정보는 화면 체험용 가상 예시예요.','Bus and taxi info are made-up samples for this demo.')+'</p></div>';
+}
+
+function vFood(){
+  const list=[...SAMPLE_FOOD].sort((a,b)=>({open:0,unknown:1,closed:2}[a.st]-{open:0,unknown:1,closed:2}[b.st]));
+  return '<div class="pad">'+topbar()+'<h1>'+L('지금 가도 되는 곳이에요','Places you can go right now')+'</h1>'+offBanner()
+  +'<p class="sub">'+L('지금 열린 곳이 위에 있어요.','Places open now are at the top.')+'</p>'
+  +list.map(f=>'<button class="card" data-go="fdetail" data-p="'+f.id+'"><div><div class="t">'+esc(S.lang==='en'?f.en:f.ko)+'</div><div class="s">'+esc(S.lang==='en'?f.ko:f.en)+' · '+ago(f.min)+'</div></div>'+stTag(f)+'</button>').join('')
+  +'<p class="foot">'+L('식당 정보는 화면 체험용 가상 예시예요.','Restaurant info is a made-up sample for this demo.')+'</p></div>';
+}
+function vFdetail(){
+  const f=place(S.param);
+  const stLine=f.st==='open'?L('지금 열려 있어요. '+f.min+'분 전에 확인했어요.','Open now. Checked '+f.min+' minutes ago.')
+   :f.st==='closed'?L('오늘은 쉬어요. '+f.min+'분 전에 확인했어요.','Closed today. Checked '+f.min+' minutes ago.')
+   :L('영업시간을 확인하지 못했어요. 가기 전에 전화로 확인해 보세요.','We couldn\'t confirm the hours. Call ahead to be sure.');
+  return '<div class="pad"><button class="back" data-act="back">← '+L('뒤로','Back')+'</button><h1>'+esc(nm(f))+'</h1>'+stTag(f)
+  +'<p style="margin-top:10px;font-size:17px;font-weight:600">'+stLine+'</p>'
+  +'<dl class="facts"><dt>'+L('결제','Payment')+'</dt><dd>'+(f.pay==='card'?L('카드, 간편결제 가능해요.','Cards and mobile pay accepted.'):L('현금만 받아요. 미리 준비해 주세요.','Cash only. Please bring some.'))+'</dd>'
+  +'<dt>'+L('메뉴','Menu')+'</dt><dd>'+(f.eng?L('영어 메뉴가 있어요.','English menu available.'):L('영어 메뉴는 없어요.','No English menu.'))+'</dd>'
+  +'<dt>'+L('해외 카드','Foreign cards')+'</dt><dd>'+(f.pay==='card'?L('해외 카드를 쓸 수 있어요.','Foreign cards accepted.'):L('쓸 수 없어요.','Not accepted.'))+'</dd></dl>'
+  +'<div class="row"><button class="btn p" data-act="goto" data-p="'+f.id+'">'+L('이 식당으로 가기','Go to this place')+'</button><button class="btn s" data-act="viewmap" data-p="'+f.id+'">'+L('지도에서 보기','See on map')+'</button></div>'
+  +'<button class="btn t" data-act="save" data-p="'+f.id+'">'+(S.saved.has(f.id)?L('저장했어요','Saved'):L('저장해 두기','Save this place'))+'</button>'
+  +(f.st==='unknown'?'<button class="btn s" data-act="call">'+L('전화로 확인하기','Call to confirm')+'</button>':'')
+  +'</div>';
+}
+
+function driverOverlay(){
+  const d=S.dest&&place(S.dest);
+  const ko=d?d.ko:'';
+  const addr=d&&d.kind==='oreum'?ADDR[d.raw.id]:'';
+  return '<div class="show" role="dialog" aria-modal="true"><div class="small">'+L('이곳으로 가 주세요','Please take me here')+' / Please take me here</div>'
+   +(d?'<div class="big">'+esc(ko)+'</div>'+(addr?'<div class="small">'+esc(addr)+'</div>':'')
+      :'<div class="big">'+L('목적지를 아직 안 골랐어요','No destination yet')+'</div><div class="small">'+L('지도에서 장소를 먼저 골라 주세요.','Pick a place on the map first.')+'</div>')
+   +'<button class="btn" data-act="closeDriver">'+L('닫기','Close')+'</button></div>';
+}
+
+function render(keep){
+  const v={onboard:vOnboard,home:vHome,map:vMap,move:vMove,food:vFood,detail:vDetail,fdetail:vFdetail}[S.cur];
+  const sc=view.scrollTop;
+  view.innerHTML=v()+(S.showDriver?driverOverlay():'')+(S.toast?'<div class="toast" role="status">'+esc(S.toast)+'</div>':'');
+  if(keep)view.scrollTop=sc;
+  const sig=$('#sig');
+  sig.className='sig'+(S.offline?' off':'');
+  sig.textContent=S.offline?L('신호 없음','No signal'):L('신호 있음','Signal on');
+  sig.setAttribute('aria-pressed',S.offline);
+  sig.setAttribute('aria-label',L('신호 켜고 끄기 (체험용)','Toggle signal (demo)'));
+  const tabs=$('#tabs');
+  if(S.cur==='onboard'){tabs.style.display='none'}else{
+    tabs.style.display='flex';
+    const cur={detail:'map',fdetail:'food'}[S.cur]||S.cur;
+    const T=[['home','⌂',L('홈','Home')],['map','◎',L('지도','Map')],['move','➜',L('이동','Transport')],['food','🍴',L('식당','Food')]];
+    tabs.innerHTML=T.map(t=>'<button data-tab="'+t[0]+'" class="'+(cur===t[0]?'on':'')+'"'+(cur===t[0]?' aria-current="page"':'')+'><span class="ic">'+t[1]+'</span>'+t[2]+'</button>').join('');
+  }
+  document.documentElement.lang=S.lang||'ko';
+}
+
+/* ───── 이벤트 ───── */
+let dlTimer;
+function startDl(after){
+  clearInterval(dlTimer);
+  if(S.offline){toast(L('신호가 없어서 받을 수 없어요. 신호가 있을 때 다시 해 보세요.','No signal, so it can\'t download. Try again when you have one.'));return}
+  S.dlPct=1;render();
+  dlTimer=setInterval(()=>{
+    if(S.offline){clearInterval(dlTimer);S.dlPct=0;render();toast(L('받지 못했어요. 연결을 확인하고 다시 해 보세요.','The download didn\'t finish. Check your connection and try again.'));return}
+    S.dlPct=Math.min(100,S.dlPct+9);
+    if(S.dlPct>=100){clearInterval(dlTimer);S.mapDl=true;render();if(after)after()}else render(true);
+  },180);
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-go],[data-act],[data-tab]');if(!t)return;
+  if(t.dataset.tab){tab(t.dataset.tab);return}
+  if(t.dataset.go){const n=t.dataset.go;if(t.dataset.p&&n==='detail'||n==='fdetail')S.sel=t.dataset.p;go(n,t.dataset.p||null);return}
+  const a=t.dataset.act,p=t.dataset.p,v=t.dataset.v;
+  if(a==='pick'){S.lang=v;render()}
+  else if(a==='lang'){S.lang=v;render(true)}
+  else if(a==='download')startDl();
+  else if(a==='download2')startDl();
+  else if(a==='skip')go('home');
+  else if(a==='back')back();
+  else if(a==='indoor'){S.filter='indoor';S.sel=null;go('map')}
+  else if(a==='filter'){S.filter=v;S.sel=null;render(true)}
+  else if(a==='pin'){S.sel=p;render(true)}
+  else if(a==='goto'){S.dest=p;S.stack=[];S.cur='move';render();view.scrollTop=0}
+  else if(a==='save'){S.saved.has(p)?S.saved.delete(p):S.saved.add(p);render(true);toast(S.saved.has(p)?L('저장했어요. 신호가 없어도 볼 수 있어요.','Saved. You can see it without a signal.'):L('저장을 뺐어요.','Removed from saved.'))}
+  else if(a==='viewmap'){S.sel=p;S.filter='all';go('map')}
+  else if(a==='driver'){S.showDriver=true;render(true)}
+  else if(a==='closeDriver'){S.showDriver=false;render(true)}
+  else if(a==='call')toast(L('데모라서 전화는 걸리지 않아요.','This is a demo, so no call is made.'));
+});
+$('#sig').addEventListener('click',()=>{S.offline=!S.offline;render(true);toast(S.offline?L('신호를 껐어요 (체험용).','Signal turned off (demo).'):L('신호를 켰어요 (체험용).','Signal turned on (demo).'))});
+render();
+</script>
 </body>
 </html>
