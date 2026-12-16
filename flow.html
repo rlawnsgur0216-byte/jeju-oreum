@@ -97,6 +97,106 @@
   footer .in { max-width:980px; margin:0 auto; }
   footer p { margin:0 0 8px; }
 
+  /* 두 구성 나란히 비교 (흰색 타일) */
+  .compare { background:var(--canvas); padding:80px 20px; }
+  .compare .in { max-width:1120px; margin:0 auto; }
+  .panels { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:40px; }
+  .panel { background:var(--parchment); border-radius:18px; padding:24px; }
+  .panel h3 { margin:0; font-size:21px; font-weight:600; line-height:1.19; letter-spacing:0.231px; }
+  .panel .meta { margin:6px 0 20px; font-size:14px; letter-spacing:-0.224px; color:var(--ink-80); }
+  .chip { display:inline-block; margin-right:6px; padding:2px 10px; border-radius:9999px; background:var(--ink); color:#fff; font-size:12px; font-weight:600; letter-spacing:-0.12px; }
+
+  /* 구성 A 요약: 나무 */
+  .mini-root { text-align:center; }
+  .mini-root span { display:inline-block; background:var(--ink); color:#fff; padding:7px 18px; border-radius:9999px; font-size:14px; font-weight:600; letter-spacing:-0.224px; }
+  .mini-stem { width:1px; height:16px; background:var(--chip); margin:0 auto; }
+  .groups { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .group .tabpill { display:block; text-align:center; background:var(--canvas); border:1px solid var(--hairline); border-radius:9999px; padding:6px 10px; font-size:14px; font-weight:600; letter-spacing:-0.224px; }
+  .group .mi { margin-top:8px; border-radius:8px; padding:8px 10px; font-size:13px; line-height:1.3; letter-spacing:-0.12px; color:var(--ink); }
+  .group .mi.solid { background:var(--canvas); border:1px solid var(--hairline); }
+  .group .mi.dashed { background:transparent; border:1.5px dashed var(--ink-48); }
+
+  /* 구성 B 요약: 마인드맵 */
+  .hub { position:relative; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); gap:30px 24px; min-height:640px; }
+  .hub svg { position:absolute; inset:0; width:100%; height:100%; z-index:0; }
+  .hub svg line { stroke:var(--chip); stroke-width:1.5; }
+  .hub svg line.d { stroke:var(--ink-48); stroke-dasharray:4 4; }
+  .node { position:relative; z-index:1; border-radius:11px; padding:10px 11px; font-size:12px; line-height:1.35; letter-spacing:-0.12px; color:var(--ink-80); display:flex; flex-direction:column; justify-content:center; }
+  .node b { display:block; margin-bottom:3px; font-size:14px; font-weight:600; line-height:1.24; letter-spacing:-0.224px; color:var(--ink); }
+  .node.solid { background:var(--canvas); border:1px solid var(--hairline); }
+  .node.dashed { background:var(--parchment); border:1.5px dashed var(--ink-48); }
+  .node.center { background:var(--ink); border:none; color:var(--body-muted); text-align:center; border-radius:18px; }
+  .node.center b { color:#fff; font-size:17px; letter-spacing:-0.374px; }
+  .node .tag { margin:6px 3px 0 0; padding:2px 8px; font-size:11px; }
+  .nw{grid-area:1/1} .nn{grid-area:1/2} .ne{grid-area:1/3}
+  .nwest{grid-area:2/1} .nc{grid-area:2/2} .neast{grid-area:2/3}
+  .sw2{grid-area:3/1} .ns{grid-area:3/2} .se{grid-area:3/3}
+  .rule { margin-top:14px; background:var(--tile); color:#fff; border-radius:11px; padding:10px 14px; text-align:center; font-size:13px; letter-spacing:-0.12px; }
+  .rule b { font-weight:600; }
+
+  /* 장단점 비교 (파치먼트 타일) */
+  .procon { background:var(--parchment); padding:80px 20px; }
+  .procon .in { max-width:1080px; margin:0 auto; }
+  .pc-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:40px; }
+  .pc { background:var(--canvas); border:1px solid var(--hairline); border-radius:18px; padding:24px; }
+  .pc h3 { margin:0 0 4px; font-size:21px; font-weight:600; line-height:1.19; letter-spacing:0.231px; }
+  .pc .fit { margin:0 0 16px; font-size:14px; letter-spacing:-0.224px; color:var(--ink-80); }
+  .pc h4 { margin:16px 0 6px; font-size:14px; font-weight:600; letter-spacing:-0.224px; }
+  .pc ul { margin:0; padding-left:18px; font-size:15px; line-height:1.5; letter-spacing:-0.2px; }
+  .pc li { margin-bottom:6px; }
+  .pick { margin:28px auto 0; max-width:760px; text-align:center; font-size:17px; line-height:1.47; }
+  .pick b { font-weight:600; }
+  .pick small { display:block; margin-top:8px; font-size:12px; letter-spacing:-0.12px; color:var(--ink-48); }
+
+  /* 이용 흐름도 (파치먼트 타일) */
+  :root { --red:#d70015; --red-bg:#fff1f0; --red-line:#ffc9c4; }
+  .usage { background:var(--parchment); padding:80px 20px; }
+  .usage .in { max-width:980px; margin:0 auto; }
+  .flowbox { max-width:760px; margin:40px auto 0; }
+  .fnode { position:relative; background:var(--canvas); border:1px solid var(--hairline); border-radius:18px; padding:18px 20px; font-size:15px; line-height:1.47; letter-spacing:-0.2px; color:var(--ink-80); }
+  .fnode .scr { display:inline-block; margin-bottom:8px; padding:2px 10px; border-radius:9999px; background:var(--ink); color:#fff; font-size:12px; font-weight:600; letter-spacing:-0.12px; }
+  .fnode .scr.dec { background:transparent; color:var(--ink); border:1px solid var(--ink); }
+  .fnode b { display:block; margin-bottom:2px; font-size:17px; font-weight:600; line-height:1.24; letter-spacing:-0.374px; color:var(--ink); }
+  .fnode.start { background:var(--ink); border:none; color:var(--body-muted); text-align:center; }
+  .fnode.start b { color:#fff; }
+  .fnode.end { background:var(--tile); border:none; color:var(--body-muted); text-align:center; }
+  .fnode.end b { color:#fff; }
+  .fnode.decide { background:var(--parchment); border:1.5px solid var(--ink); }
+  .fnode.hasPain { border:2px solid var(--red); }
+  .farrow { position:relative; width:1px; height:26px; background:var(--chip); margin:0 auto; }
+  .farrow::after { content:""; position:absolute; left:-4px; bottom:-1px; border:4px solid transparent; border-top:6px solid var(--chip); border-bottom:0; }
+  .fbranch { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:12px; }
+  .fbranch .opt { background:var(--canvas); border:1px solid var(--hairline); border-radius:11px; padding:12px 14px; font-size:14px; line-height:1.43; letter-spacing:-0.224px; color:var(--ink-80); }
+  .fbranch .opt.hasPain { border:2px solid var(--red); }
+  .fbranch .opt b { font-size:15px; margin-bottom:2px; }
+  .pain { margin-top:12px; background:var(--red-bg); border:1px solid var(--red-line); border-radius:11px; padding:10px 12px; font-size:14px; line-height:1.43; letter-spacing:-0.224px; color:var(--red); }
+  .pain b { display:inline; font-size:14px; font-weight:600; letter-spacing:-0.224px; color:var(--red); }
+  .pn { display:inline-block; width:20px; height:20px; margin-right:6px; border-radius:50%; background:var(--red); color:#fff; font-size:12px; font-weight:600; line-height:20px; text-align:center; vertical-align:1px; }
+  .sw.red { background:var(--red-bg); border:1.5px solid var(--red); }
+  .sw.dec { background:var(--parchment); border:1.5px solid var(--ink); }
+
+  /* 외국인 여행자 점검 (흰색 타일) */
+  .foreign { background:var(--canvas); padding:80px 20px; }
+  .foreign .in { max-width:1080px; margin:0 auto; }
+  .persona { margin:36px 0 28px; background:var(--parchment); border-radius:18px; padding:24px; }
+  .persona h3 { margin:0 0 6px; font-size:21px; font-weight:600; letter-spacing:0.231px; }
+  .persona p { margin:0 0 8px; font-size:15px; line-height:1.47; letter-spacing:-0.2px; color:var(--ink-80); }
+  .persona p:last-child { margin-bottom:0; }
+  .tbl { overflow-x:auto; }
+  .tbl table { width:100%; min-width:720px; border-collapse:collapse; font-size:14px; line-height:1.5; letter-spacing:-0.224px; }
+  .tbl th { text-align:left; padding:10px 12px; border-bottom:1px solid var(--ink); font-size:14px; font-weight:600; }
+  .tbl td { padding:12px; border-bottom:1px solid var(--hairline); vertical-align:top; color:var(--ink-80); }
+  .tbl td:first-child { white-space:nowrap; font-weight:600; color:var(--ink); }
+  .tbl td.blk { color:var(--red); }
+  .tag.new { background:transparent; border:1px solid var(--ink); color:var(--ink); font-weight:600; }
+
+  @media (max-width:1000px) {
+    .panels, .pc-grid { grid-template-columns:1fr; }
+  }
+  @media (max-width:640px) {
+    .usage, .foreign { padding-top:56px; padding-bottom:56px; }
+    .fbranch { grid-template-columns:1fr; }
+  }
   @media (max-width:833px) {
     .tabs, .cols { grid-template-columns:1fr 1fr; }
     .global-nav .in { gap:16px; }
@@ -106,6 +206,12 @@
     .diagram { padding:56px 16px 56px; }
     .tabs, .cols { grid-template-columns:1fr; }
     .global-nav .hide-m { display:none; }
+    .compare, .procon, .why { padding-top:56px; padding-bottom:56px; }
+    .groups { grid-template-columns:1fr; }
+    .hub { grid-template-columns:1fr; grid-template-rows:none; min-height:0; }
+    .hub svg { display:none; }
+    .hub .node { grid-area:auto; }
+    .hub .nc { order:-1; }
   }
 </style>
 </head>
@@ -128,17 +234,18 @@
 
 <section class="hero">
   <h1>제주 여행 도우미 앱 메뉴 구조도</h1>
-  <p class="lead">꼭 필요한 기능 4개로 만든 하단 탭 4개 구성입니다.</p>
+  <p class="lead">꼭 필요한 기능 4개로 만든 구성 두 가지와, 비 오는 날의 이용 흐름을 보여 드립니다.</p>
   <div class="cta">
-    <a class="pill solid" href="#why">왜 이렇게 구성했나</a>
-    <a class="pill ghost" href="docs/기능목록.md">기능목록 보기</a>
+    <a class="pill solid" href="#compare">두 구성 비교</a>
+    <a class="pill ghost" href="#usage">이용 흐름도</a>
+    <a class="pill ghost" href="#foreign">외국인 여행자 점검</a>
   </div>
 </section>
 
 <section class="diagram">
   <div class="in">
-    <h2 class="section-title">탭에서 화면으로</h2>
-    <p class="section-sub">서비스 이름은 가칭 '제주길잡이'입니다. 실선 카드가 꼭 필요한 기능, 점선 카드가 있으면 좋음입니다.</p>
+    <h2 class="section-title">구성 A · 탭에서 화면으로</h2>
+    <p class="section-sub">서비스 이름은 가칭 '제주길잡이'입니다. 실선 카드가 꼭 필요한 기능, 점선 카드가 있으면 좋음입니다. '외국인 추가' 표시는 외국인 여행자 점검에서 새로 넣은 메뉴입니다.</p>
 
     <div class="legend">
       <span><i class="sw solid"></i>꼭 필요한 기능</span>
@@ -166,6 +273,8 @@
           <div><span class="tag feat">오프라인 지도</span><span class="tag p">김도현</span></div></div>
         <div class="card dashed"><b>날씨 특보 배너</b>날씨가 나빠지면 홈 위쪽에 자동으로 나타납니다.
           <div><span class="tag opt">날씨 기본 알림</span></div></div>
+        <div class="card dashed"><b>언어 선택</b>첫 실행 때 한 번 고르고, 홈 위쪽 '언어' 버튼으로 언제든 바꿉니다.
+          <div><span class="tag new">외국인 추가</span></div></div>
       </div>
 
       <!-- 지도 -->
@@ -177,6 +286,8 @@
           <div><span class="tag feat">오프라인 지도</span></div></div>
         <div class="card dashed"><b>관광지 상세</b>예약 필요 여부, 주차 가능 여부와 요금, 운영시간을 보여 줍니다.
           <div><span class="tag opt">관광지 상세</span></div></div>
+        <div class="card dashed"><b>한글·영어 이름 함께 표시</b>장소 이름을 두 언어로 보여 주고, 영어로도 검색됩니다.
+          <div><span class="tag new">외국인 추가</span></div></div>
       </div>
 
       <!-- 이동 -->
@@ -186,6 +297,8 @@
           <div><span class="tag feat">버스·택시 실시간</span><span class="tag p">한서윤</span></div></div>
         <div class="card solid"><b>택시 호출 현황</b>지금 부를 수 있는지와 예상 대기 시간을 보여 줍니다.
           <div><span class="tag feat">버스·택시 실시간</span><span class="tag p">한서윤</span></div></div>
+        <div class="card dashed"><b>기사님께 보여 주기</b>한글 목적지와 주소를 큰 글씨로 보여 줍니다.
+          <div><span class="tag new">외국인 추가</span></div></div>
       </div>
 
       <!-- 식당 -->
@@ -197,6 +310,8 @@
           <div><span class="tag feat">식당 영업 상태</span><span class="tag p">김도현</span><span class="tag p">한서윤</span></div></div>
         <div class="card dashed"><b>결제 수단 표시</b>카드, 간편결제, 현금만 받는지 상세에 함께 보여 줍니다.
           <div><span class="tag opt">결제 수단 표시</span></div></div>
+        <div class="card dashed"><b>영어 메뉴·해외 카드 표시</b>식당 상세에서 영어 메뉴가 있는지, 해외 카드가 되는지 보여 줍니다.
+          <div><span class="tag new">외국인 추가</span></div></div>
       </div>
     </div>
   </div>
@@ -208,12 +323,197 @@
   <small>꼭 필요한 기능 4번입니다. 화면이 아니라 공통 규칙이라서 모든 탭 아래에 띠로 그렸습니다.</small>
 </section>
 
+<section class="compare" id="compare">
+  <div class="in">
+    <h2 class="section-title">두 구성 나란히</h2>
+    <p class="section-sub">같은 '꼭 필요' 기능 4개를 다른 방식으로 묶었습니다. 왼쪽이 구성 A, 오른쪽이 새로 추천하는 구성 B입니다.</p>
+
+    <div class="panels">
+      <!-- 구성 A 요약: 나무 -->
+      <div class="panel">
+        <h3>구성 A · 하단 탭 4개</h3>
+        <p class="meta"><span class="chip">모양: 나무</span><span class="chip">첫 화면: 홈</span><br>목적별로 화면이 나뉩니다. 위의 자세한 구조도를 줄여 놓은 것입니다.</p>
+        <div class="mini-root"><span>제주길잡이</span></div>
+        <div class="mini-stem"></div>
+        <div class="groups">
+          <div class="group"><span class="tabpill">홈</span>
+            <div class="mi solid">지금 필요한 것 한눈에</div>
+            <div class="mi solid">지도 내려받기 안내</div>
+            <div class="mi dashed">날씨 특보 배너</div></div>
+          <div class="group"><span class="tabpill">지도</span>
+            <div class="mi solid">오프라인 지도 내려받기</div>
+            <div class="mi solid">지도 보기</div>
+            <div class="mi dashed">관광지 상세</div></div>
+          <div class="group"><span class="tabpill">이동</span>
+            <div class="mi solid">버스 도착 정보</div>
+            <div class="mi solid">택시 호출 현황</div></div>
+          <div class="group"><span class="tabpill">식당</span>
+            <div class="mi solid">근처 식당 목록</div>
+            <div class="mi solid">식당 상세</div>
+            <div class="mi dashed">결제 수단 표시</div></div>
+        </div>
+        <div class="rule"><b>정보 갱신 시각 표시</b> — 모든 화면에 공통</div>
+      </div>
+
+      <!-- 구성 B 요약: 마인드맵 -->
+      <div class="panel">
+        <h3>구성 B · 지도 한 화면 중심</h3>
+        <p class="meta"><span class="chip">모양: 마인드맵</span><span class="chip">첫 화면: 지도</span><br>앱을 열면 바로 지도가 보이고, 기능이 지도 둘레에 붙습니다.</p>
+        <div class="hub">
+          <svg aria-hidden="true" preserveAspectRatio="none">
+            <line x1="50%" y1="50%" x2="16.7%" y2="16.7%"/>
+            <line x1="50%" y1="50%" x2="50%" y2="16.7%"/>
+            <line class="d" x1="50%" y1="50%" x2="83.3%" y2="16.7%"/>
+            <line x1="50%" y1="50%" x2="16.7%" y2="50%"/>
+            <line x1="50%" y1="50%" x2="83.3%" y2="50%"/>
+            <line class="d" x1="50%" y1="50%" x2="16.7%" y2="83.3%"/>
+            <line x1="50%" y1="50%" x2="50%" y2="83.3%"/>
+            <line class="d" x1="50%" y1="50%" x2="83.3%" y2="83.3%"/>
+          </svg>
+          <div class="node solid nw"><b>지도 내려받기</b>첫 실행 때 안내, 설정에서 지역별로 받기<div><span class="tag feat">오프라인 지도</span></div></div>
+          <div class="node solid nn"><b>내 주변 요약 띠</b>영업 중인 식당 수, 가장 가까운 버스<div><span class="tag p">한서윤</span></div></div>
+          <div class="node dashed ne"><b>날씨 특보 배너</b>지도 위쪽에 자동으로 뜸<div><span class="tag opt">날씨 기본 알림</span></div></div>
+          <div class="node solid nwest"><b>식당 칩</b>누르면 영업 중인 식당이 지도에 표시<div><span class="tag feat">식당 영업 상태</span></div></div>
+          <div class="node center nc"><b>지도 한 화면</b>앱을 열면 바로 보이는 화면. 신호가 없어도 열립니다.</div>
+          <div class="node solid neast"><b>이동 칩</b>정류장과 택시 호출 현황이 지도에 표시<div><span class="tag feat">버스·택시 실시간</span></div></div>
+          <div class="node dashed sw2"><b>관광지 상세</b>핀을 누르면 시트 안에 예약·주차·운영시간<div><span class="tag opt">관광지 상세</span></div></div>
+          <div class="node solid ns"><b>장소 시트</b>아래에서 올라옴. 영업 상태와 마지막 확인 시각이 맨 위<div><span class="tag feat">식당 영업 상태</span></div></div>
+          <div class="node dashed se"><b>결제 수단 표시</b>식당 시트 안에 함께 표시<div><span class="tag opt">결제 수단 표시</span></div></div>
+        </div>
+        <div class="rule"><b>정보 갱신 시각 표시</b> — 모든 시트와 띠에 공통</div>
+      </div>
+    </div>
+    <p class="section-sub" style="margin-top:24px;font-size:14px;letter-spacing:-0.224px">'외국인 추가' 메뉴는 위의 구성 A 구조도에만 반영했습니다.</p>
+  </div>
+</section>
+
+<section class="procon">
+  <div class="in">
+    <h2 class="section-title">장점과 단점</h2>
+    <p class="section-sub">화면 구조를 보고 제가 판단한 것입니다. 실제 사용자에게 보여 주고 확인한 것은 아닙니다.</p>
+    <div class="pc-grid">
+      <div class="pc">
+        <h3>구성 A · 하단 탭 4개</h3>
+        <p class="fit">잘 맞는 사람: 목적별로 찾아 쓰는 사람, 버스·택시를 많이 타는 한서윤</p>
+        <h4>장점</h4>
+        <ul>
+          <li>처음 보는 사람도 어디에 무엇이 있는지 탭 이름으로 바로 안다.</li>
+          <li>기능이 늘면 탭 안에 화면을 더하면 되어 구조가 흔들리지 않는다.</li>
+          <li>화면이 나뉘어 있어 개발과 테스트를 나눠서 하기 쉽다.</li>
+        </ul>
+        <h4>단점</h4>
+        <ul>
+          <li>지도에서 고른 장소를 이동 탭에서 다시 찾아야 한다 (이용 흐름도 ③).</li>
+          <li>홈이 다른 탭의 요약이라 같은 정보가 두 곳에 나온다.</li>
+          <li>운전 중에는 지도에 가려면 탭을 한 번 더 눌러야 한다.</li>
+        </ul>
+      </div>
+      <div class="pc">
+        <h3>구성 B · 지도 한 화면 중심</h3>
+        <p class="fit">잘 맞는 사람: 운전하면서 지도로 판단하는 사람, 김도현</p>
+        <h4>장점</h4>
+        <ul>
+          <li>앱을 열면 바로 지도라서 운전 중에도 손이 덜 간다.</li>
+          <li>식당, 버스, 택시를 같은 지도에 겹쳐 보고 위치로 고를 수 있다.</li>
+          <li>오프라인 지도가 앱의 중심이라 가장 큰 불편(길 안내 끊김)에 바로 답한다.</li>
+          <li>장소를 누르면 그 자리에서 시트가 올라와 화면을 오가지 않는다.</li>
+        </ul>
+        <h4>단점</h4>
+        <ul>
+          <li>기능이 늘면 칩과 표시가 쌓여 지도가 복잡해진다.</li>
+          <li>버스 시간표처럼 목록으로 보고 싶은 사람에게는 지도 위 시트가 불편하다.</li>
+          <li>한 화면에 기능이 몰려 개발이 어렵고, 지도가 늦게 뜨면 첫 화면이 비어 보인다.</li>
+          <li>처음 쓰는 사람에게는 기능이 어디 있는지 덜 드러난다.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="pick"><b>1차 버전은 구성 A를 추천합니다.</b> 한서윤에게는 목적별 탭이 맞고, 김도현의 운전 중 불편은 구성 A의 지도 탭 첫 화면을 '지도 + 식당·이동 칩'으로 만들면 구성 B의 장점을 일부 가져올 수 있습니다.<small>운전하는 사용자가 훨씬 많다고 확인되면 구성 B를 다시 검토하세요. 설문에는 이동 수단 문항이 없어서 이 비율은 아직 모릅니다.</small></p>
+  </div>
+</section>
+
 <section class="why">
   <div class="in">
-    <h2 id="why">왜 이렇게 구성했나</h2>
+    <h2 id="why">왜 구성 A를 먼저 추천하나</h2>
     <p>핵심 페르소나 두 명(김도현, 한서윤)이 가장 자주 여는 지도, 이동, 식당을 하단 탭에 하나씩 두었고, 홈은 이 세 탭을 요약해서 앱을 열자마자 "지금 필요한 것"만 보이게 했습니다.</p>
     <p>점선(있으면 좋음)은 새 탭을 만들지 않고 이미 있는 화면 안에 붙여서, 나중에 추가해도 메뉴 구조가 바뀌지 않습니다.</p>
     <p>그림은 탭에서 화면으로 내려가는 나무 모양으로 그렸습니다. 앱을 실제로 쓰는 흐름(탭을 누르고 화면으로 들어감)과 같아서 한눈에 읽힙니다.</p>
+  </div>
+</section>
+
+<section class="usage" id="usage">
+  <div class="in">
+    <h2 class="section-title">이용 흐름도 · 둘째 날 아침, 비</h2>
+    <p class="section-sub">핵심 페르소나 한서윤(17세, 버스·택시 이용)이 비 오는 둘째 날 아침에 앱을 열어 오늘 일정을 정할 때까지입니다. 구성 A 기준이고, 빨간 표시가 헤맬 만한 지점입니다.</p>
+
+    <div class="legend">
+      <span><i class="sw solid"></i>화면</span>
+      <span><i class="sw dec"></i>선택 지점</span>
+      <span><i class="sw red"></i>헤맬 만한 지점</span>
+    </div>
+
+    <div class="flowbox">
+      <div class="fnode start"><b>둘째 날 아침, 비가 옵니다</b>한서윤은 오늘 무엇을 할지 정해야 합니다.</div>
+      <div class="farrow"></div>
+
+      <div class="fnode hasPain"><span class="scr">화면 · 홈</span><b>앱을 열면 지금 필요한 것이 보입니다</b>가까운 버스 도착과 영업 중인 식당이 보입니다.
+        <div class="pain"><span class="pn">1</span><b>헤맬 지점</b> 비 소식이 홈에 보이지 않습니다. 날씨 특보 배너는 '있으면 좋음'이라 1차에 없으면, 비가 오는지 앱 밖에서 확인해야 합니다.</div></div>
+      <div class="farrow"></div>
+
+      <div class="fnode decide"><span class="scr dec">선택 지점</span><b>오늘 어디서 보낼까?</b>비 때문에 야외 일정을 바꿀지 정합니다.
+        <div class="fbranch">
+          <div class="opt"><b>야외 일정 그대로</b>지도 탭에서 가려던 관광지를 열고, 관광지 상세(점선)에서 운영시간과 예약을 봅니다.</div>
+          <div class="opt hasPain"><b>실내로 바꾸기</b>지도 탭에서 갈 만한 실내 장소를 찾습니다.
+            <div class="pain"><span class="pn">2</span><b>헤맬 지점</b> 지도에 실내·야외 구분이 없어 장소를 하나씩 눌러 봐야 합니다.</div></div>
+        </div></div>
+      <div class="farrow"></div>
+
+      <div class="fnode hasPain"><span class="scr">화면 · 이동 탭</span><b>정한 곳까지 가는 법을 봅니다</b>버스 도착 정보와 택시 호출 현황이 있습니다.
+        <div class="pain"><span class="pn">3</span><b>헤맬 지점</b> 지도에서 고른 장소가 이동 탭으로 넘어오지 않아, 목적지를 다시 찾아야 합니다.</div></div>
+      <div class="farrow"></div>
+
+      <div class="fnode decide"><span class="scr dec">선택 지점</span><b>버스로 갈까, 택시로 갈까?</b>
+        <div class="fbranch">
+          <div class="opt"><b>버스</b>버스 도착 정보에서 몇 분 뒤에 오는지 봅니다.</div>
+          <div class="opt hasPain"><b>택시</b>택시 호출 현황에서 지금 부를 수 있는지, 예상 대기 시간을 봅니다.
+            <div class="pain"><span class="pn">4</span><b>헤맬 지점</b> 비 오는 날 호출이 길게 밀리면 다른 방법을 알려 주는 곳이 없습니다. 대안 안내는 '나중에'로 미뤄 두었습니다.</div></div>
+        </div></div>
+      <div class="farrow"></div>
+
+      <div class="fnode"><span class="scr">화면 · 식당 탭</span><b>점심 식당을 고릅니다</b>근처 식당 목록에서 식당 상세로 들어가 영업 상태와 마지막 확인 시각을 봅니다.</div>
+      <div class="farrow"></div>
+
+      <div class="fnode end hasPain"><b>오늘 일정을 정했습니다</b>갈 곳, 이동 방법, 점심 식당이 정해졌습니다.
+        <div class="pain" style="text-align:left"><span class="pn">5</span><b>헤맬 지점</b> 정한 일정을 저장할 곳이 없어서, 화면을 캡처하거나 따로 메모해야 합니다.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="foreign" id="foreign">
+  <div class="in">
+    <h2 class="section-title">외국인 여행자 점검</h2>
+    <p class="section-sub">같은 흐름을 외국인 여행자가 따라가면 어디서 막히는지 짚고, 필요한 메뉴를 구성 A에 추가했습니다.</p>
+
+    <div class="persona">
+      <h3>엠마 (가상 인물)</h3>
+      <p>29세, 호주에서 온 회사원. 한국어를 읽지 못하고 영어를 씁니다. 3박 4일 여행 중이고, 한서윤처럼 버스와 택시로 다니며, 해외 카드를 씁니다. 이름과 설정은 제가 지어 낸 것입니다.</p>
+      <p>설문에는 외국인 응답자가 없습니다. 근거로 쓸 수 있는 것은 "메뉴 안내가 외국어로 되어 있지 않음" 19명(38%), 외국어 안내 기능을 원한 13명(26%), 주관식 1건뿐입니다. 이 점검은 설문 결과가 아니라 흐름을 따라가며 제가 추정한 것입니다.</p>
+    </div>
+
+    <div class="tbl">
+      <table>
+        <thead><tr><th>단계</th><th>어디서 막히나</th><th>추가한 메뉴</th></tr></thead>
+        <tbody>
+          <tr><td>F1 첫 실행·홈</td><td class="blk">언어를 고르는 곳이 없어 한글 화면이 그대로 나옵니다. 어디를 눌러야 하는지 알 수 없습니다.</td><td>언어 선택 (첫 실행 때 한 번, 홈 위쪽 '언어' 버튼)</td></tr>
+          <tr><td>F2 홈 날씨</td><td class="blk">비가 온다는 것은 알아도, 특보 문구(호우주의보 같은 말)가 한글이라 무엇을 조심해야 하는지 모릅니다.</td><td>날씨 배너도 고른 언어로 표시 (언어 선택에 포함)</td></tr>
+          <tr><td>F3 지도</td><td class="blk">장소 이름이 한글뿐이라 눈으로 찾기 어렵고, 영어로 검색하면 나오지 않습니다.</td><td>한글·영어 이름 함께 표시, 영어 검색</td></tr>
+          <tr><td>F4 이동</td><td class="blk">정류장과 노선 이름이 한글입니다. 택시를 타도 기사님께 목적지를 말로 전하지 못합니다.</td><td>기사님께 보여 주기 (한글 목적지와 주소를 큰 글씨로)</td></tr>
+          <tr><td>F5 식당</td><td class="blk">메뉴가 한글뿐이고, 해외 카드가 되는지 알 수 없어 계산할 때 곤란합니다.</td><td>영어 메뉴·해외 카드 표시 (결제 수단 표시를 넓힘)</td></tr>
+          <tr><td>F6 일정 정하기</td><td class="blk">한서윤과 같은 문제입니다. 정한 일정을 저장할 곳이 없습니다.</td><td>이번에는 추가하지 않음 (1차 범위 밖으로 두었고, 필요하면 별도로 논의)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="pick"><b>추가한 메뉴 4개는 모두 점선(있으면 좋음)으로 그렸습니다.</b> 외국인 여행자를 1차 대상으로 삼는다면 '언어 선택'은 점선이 아니라 꼭 필요로 올려야 합니다. 언어를 고르지 못하면 F2부터 F5까지가 모두 막히기 때문입니다.<small>이 판단은 기능목록의 '꼭 필요 4개' 규칙과 부딪히므로, 외국인을 1차 대상으로 할지 먼저 정하셔야 합니다.</small></p>
   </div>
 </section>
 
