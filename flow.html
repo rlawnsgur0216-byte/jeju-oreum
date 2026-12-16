@@ -5,51 +5,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>제주 여행 도우미 앱 메뉴 구조도</title>
 <style>
-  :root { --basalt:#3b3f45; --ocean:#1f7a8c; --sand:#f6efe0; --tang:#f28c28; --muted:#7a7f86; --line:#c9c3b3; }
+  /* Airbnb DESIGN.md 적용: 흰 바탕, 먹색 글자(#222), 포인트는 Rausch(#ff385c) 하나, 그림자는 한 단계만 */
+  :root {
+    --primary:#ff385c; --primary-soft:#ffd1da;
+    --ink:#222222; --body:#3f3f3f; --muted:#6a6a6a;
+    --hairline:#dddddd; --hairline-soft:#ebebeb; --border-strong:#c1c1c1;
+    --canvas:#ffffff; --surface-soft:#f7f7f7; --surface-strong:#f2f2f2;
+    --shadow: rgba(0,0,0,0.02) 0 0 0 1px, rgba(0,0,0,0.04) 0 2px 6px 0, rgba(0,0,0,0.1) 0 4px 8px 0;
+  }
   * { box-sizing: border-box; }
-  body { margin:0; font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; background:var(--sand); color:var(--basalt); }
-  header { background:var(--basalt); color:#fff; padding:26px 20px 20px; }
-  header h1 { margin:0 0 6px; font-size:24px; }
-  header p { margin:0; color:#d9dde2; font-size:14px; }
+  body { margin:0; font-family:"Airbnb Cereal VF", Circular, -apple-system, system-ui, Roboto, "Helvetica Neue", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; background:var(--canvas); color:var(--ink); }
+
+  header { border-bottom:1px solid var(--hairline); padding:24px 20px 18px; }
+  header .inner { max-width:1000px; margin:0 auto; }
+  header .brand { color:var(--primary); font-weight:700; font-size:16px; }
+  header h1 { margin:6px 0 4px; font-size:28px; font-weight:700; line-height:1.3; }
+  header p { margin:0; color:var(--muted); font-size:14px; }
+
   .wrap { max-width:1000px; margin:0 auto; padding:16px; }
-  .legend { display:flex; flex-wrap:wrap; gap:16px; font-size:13px; margin:12px 0 18px; align-items:center; }
+  .legend { display:flex; flex-wrap:wrap; gap:20px; font-size:14px; margin:8px 0 18px; align-items:center; color:var(--body); }
   .legend span { display:inline-flex; align-items:center; gap:8px; }
   .sw { display:inline-block; width:34px; height:18px; border-radius:6px; }
-  .sw.solid { background:#fff; border:2px solid var(--ocean); }
-  .sw.dash { background:transparent; border:2px dashed var(--tang); }
-  .sw.band { background:var(--ocean); }
-  .diagram { background:#fff; border-radius:18px; padding:22px 18px 18px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+  .sw.solid { background:var(--canvas); border:1.5px solid var(--ink); }
+  .sw.dash { background:var(--surface-soft); border:1.5px dashed var(--muted); }
+  .sw.band { background:var(--primary); }
+
+  .diagram { background:var(--canvas); border-radius:14px; padding:24px 20px 20px; box-shadow:var(--shadow); }
 
   .appbar { text-align:center; margin-bottom:6px; }
-  .appname { display:inline-block; background:var(--basalt); color:#fff; padding:8px 22px; border-radius:12px; font-weight:700; }
-  .stem { width:2px; height:18px; background:var(--line); margin:0 auto; }
+  .appname { display:inline-block; background:var(--ink); color:#fff; padding:10px 24px; border-radius:999px; font-weight:600; font-size:15px; }
+  .stem { width:1px; height:18px; background:var(--border-strong); margin:0 auto; }
 
-  .tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; background:var(--basalt); border-radius:16px; padding:10px; }
-  .tab { background:#4a4f56; color:#fff; border-radius:10px; padding:12px 6px; text-align:center; font-weight:700; font-size:16px; }
-  .tab small { display:block; font-weight:400; font-size:11px; color:#cfd3d8; margin-top:3px; }
-  .tab.main { background:var(--ocean); }
+  .tabs { display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--hairline); }
+  .tab { text-align:center; padding:12px 6px 10px; font-weight:600; font-size:16px; color:var(--ink); border-bottom:2px solid var(--ink); }
+  .tab small { display:block; font-weight:400; font-size:13px; color:var(--muted); margin-top:2px; }
 
-  .cols { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:0; }
+  .cols { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
   .col { display:flex; flex-direction:column; align-items:stretch; }
   .col .stem { height:20px; }
-  .card { border-radius:12px; padding:10px 12px; font-size:13px; line-height:1.5; margin-bottom:12px; position:relative; }
-  .card b { display:block; font-size:14px; margin-bottom:2px; }
-  .card.solid { background:#fff; border:2px solid var(--ocean); }
-  .card.dashed { background:#fffaf0; border:2px dashed var(--tang); }
-  .tag { display:inline-block; font-size:11px; border-radius:999px; padding:1px 8px; margin:5px 4px 0 0; }
-  .tag.feat { background:#e3f1f4; color:var(--ocean); }
-  .tag.opt { background:#fde9d2; color:#b3610f; }
-  .tag.p { background:#ece8df; color:var(--basalt); }
-  .col .card:not(:last-child)::after { content:""; position:absolute; left:50%; bottom:-13px; width:2px; height:12px; background:var(--line); }
+  .card { border-radius:14px; padding:12px 14px; font-size:14px; line-height:1.5; margin-bottom:14px; position:relative; color:var(--body); }
+  .card b { display:block; font-size:15px; font-weight:600; color:var(--ink); margin-bottom:2px; }
+  .card.solid { background:var(--canvas); border:1.5px solid var(--ink); }
+  .card.dashed { background:var(--surface-soft); border:1.5px dashed var(--muted); }
+  .tag { display:inline-block; font-size:12px; font-weight:600; border-radius:999px; padding:2px 10px; margin:6px 4px 0 0; }
+  .tag.feat { background:var(--primary-soft); color:var(--ink); }
+  .tag.opt { background:var(--surface-strong); color:var(--ink); }
+  .tag.p { background:var(--canvas); color:var(--muted); box-shadow:inset 0 0 0 1px var(--hairline); font-weight:500; }
+  .col .card:not(:last-child)::after { content:""; position:absolute; left:50%; bottom:-15px; width:1px; height:14px; background:var(--border-strong); }
 
-  .common { margin-top:6px; background:var(--ocean); color:#fff; border-radius:12px; padding:12px 16px; text-align:center; font-size:14px; }
-  .common b { font-size:15px; }
-  .common small { display:block; margin-top:3px; opacity:.9; font-size:12px; }
+  .common { margin-top:8px; background:var(--primary); color:#fff; border-radius:14px; padding:14px 18px; text-align:center; font-size:15px; }
+  .common b { font-size:16px; font-weight:700; }
+  .common small { display:block; margin-top:4px; font-size:13px; opacity:.92; }
 
-  .why { margin-top:18px; background:#fff; border-radius:14px; padding:18px 20px; box-shadow:0 1px 4px rgba(0,0,0,.08); font-size:14px; line-height:1.7; }
-  .why h2 { margin:0 0 6px; font-size:16px; color:var(--ocean); }
-  .why p { margin:4px 0; }
-  .note { font-size:12px; color:var(--muted); margin-top:12px; }
+  .why { margin-top:24px; padding:24px 4px 8px; border-top:1px solid var(--hairline); font-size:16px; line-height:1.6; }
+  .why h2 { margin:0 0 8px; font-size:21px; font-weight:700; }
+  .why p { margin:6px 0; color:var(--body); }
+  .note { font-size:13px; color:var(--muted); margin-top:14px; }
+  .note a { color:var(--ink); }
+
   @media (max-width:720px) {
     .tabs, .cols { grid-template-columns:1fr 1fr; }
   }
@@ -60,8 +73,11 @@
 </head>
 <body>
 <header>
-  <h1>제주 여행 도우미 앱 메뉴 구조도</h1>
-  <p>기능목록의 '꼭 필요' 4개로 만든 구성 (서비스 이름은 가칭 '제주길잡이')</p>
+  <div class="inner">
+    <div class="brand">제주길잡이</div>
+    <h1>제주 여행 도우미 앱 메뉴 구조도</h1>
+    <p>기능목록의 '꼭 필요' 4개로 만든 구성 (서비스 이름은 가칭)</p>
+  </div>
 </header>
 <div class="wrap">
   <div class="legend">
@@ -76,9 +92,9 @@
 
     <div class="tabs">
       <div class="tab">홈<small>지금 필요한 것</small></div>
-      <div class="tab main">지도<small>오프라인 지도</small></div>
-      <div class="tab main">이동<small>버스·택시</small></div>
-      <div class="tab main">식당<small>영업 상태</small></div>
+      <div class="tab">지도<small>오프라인 지도</small></div>
+      <div class="tab">이동<small>버스·택시</small></div>
+      <div class="tab">식당<small>영업 상태</small></div>
     </div>
 
     <div class="cols">
@@ -133,7 +149,7 @@
     <p>핵심 페르소나 두 명(김도현, 한서윤)이 가장 자주 여는 지도, 이동, 식당을 하단 탭에 하나씩 두었고, 홈은 이 세 탭을 요약해서 앱을 열자마자 "지금 필요한 것"만 보이게 했습니다.</p>
     <p>점선(있으면 좋음)은 새 탭을 만들지 않고 이미 있는 화면 안에 붙여서, 나중에 추가해도 메뉴 구조가 바뀌지 않습니다.</p>
     <p>그림은 탭에서 화면으로 내려가는 나무 모양으로 그렸습니다. 앱을 실제로 쓰는 흐름(탭을 누르고 화면으로 들어감)과 같아서 한눈에 읽힙니다.</p>
-    <p class="note">서비스 이름과 기능 단계는 제안입니다. 설문은 AI를 사용한 가상의 응답 50건에 근거합니다. 기능 단계는 <a href="docs/기능목록.md">docs/기능목록.md</a>를 보세요.</p>
+    <p class="note">서비스 이름과 기능 단계는 제안입니다. 설문은 AI를 사용한 가상의 응답 50건에 근거합니다. 기능 단계는 <a href="docs/기능목록.md">docs/기능목록.md</a>를 보세요. 디자인은 Airbnb의 <a href="design/DESIGN.md">DESIGN.md</a>를 따랐습니다.</p>
   </div>
 </div>
 </body>

@@ -5,19 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>제주 여행자 불편 설문</title>
 <style>
+  /* Airbnb DESIGN.md 적용: 흰 바탕, 먹색 글자(#222), 포인트는 Rausch(#ff385c) 하나 */
   :root {
-    --basalt: #3b3f45;
-    --basalt-soft: #5a5f67;
-    --ocean: #1f7a8c;
-    --ocean-deep: #155a68;
-    --sand: #f6efe0;
-    --card: #fffdf7;
-    --tangerine: #f28c28;
-    --tangerine-deep: #d9731a;
-    --halla-green: #5a8f5b;
-    --line: #e4d9c3;
-    --text: #2e3237;
-    --muted: #7a7f86;
+    --primary: #ff385c;
+    --primary-active: #e00b41;
+    --primary-disabled: #ffd1da;
+    --ink: #222222;
+    --body: #3f3f3f;
+    --muted: #6a6a6a;
+    --hairline: #dddddd;
+    --hairline-soft: #ebebeb;
+    --border-strong: #c1c1c1;
+    --canvas: #ffffff;
+    --surface-soft: #f7f7f7;
+    --surface-strong: #f2f2f2;
+    --error: #c13515;
+    --shadow: rgba(0,0,0,0.02) 0 0 0 1px, rgba(0,0,0,0.04) 0 2px 6px 0, rgba(0,0,0,0.1) 0 4px 8px 0;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -25,59 +28,13 @@
   html, body { height: 100%; }
 
   body {
-    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
-    color: var(--text);
-    background:
-      radial-gradient(circle at 15% 8%, rgba(255,255,255,0.55) 0 2px, transparent 3px) 0 0 / 46px 46px,
-      linear-gradient(180deg, #bfe3e8 0%, #e8f4f2 38%, var(--sand) 70%, #efe3c8 100%);
-    background-attachment: fixed;
+    font-family: "Airbnb Cereal VF", Circular, -apple-system, system-ui, Roboto, "Helvetica Neue", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    color: var(--ink);
+    background: var(--canvas);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     overflow-x: hidden;
-  }
-
-  /* 바람 (제주의 바람) 장식 */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background:
-      repeating-linear-gradient(115deg, transparent 0 60px, rgba(255,255,255,0.18) 60px 62px, transparent 62px 130px);
-    z-index: 0;
-  }
-
-  /* 돌담 바닥 장식 */
-  .stone-wall {
-    position: fixed;
-    left: 0; right: 0; bottom: 0;
-    height: 64px;
-    background:
-      linear-gradient(180deg, transparent 0, rgba(59,63,69,0.18) 100%),
-      repeating-linear-gradient(90deg, #6b6f76 0 38px, #5a5f67 38px 40px),
-      #6b6f76;
-    background-blend-mode: multiply;
-    -webkit-mask: linear-gradient(#000 0 0);
-    z-index: 0;
-    opacity: 0.85;
-  }
-  .stone-wall::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      repeating-linear-gradient(0deg, transparent 0 18px, rgba(0,0,0,0.25) 18px 20px),
-      repeating-linear-gradient(90deg, transparent 0 40px, rgba(0,0,0,0.18) 40px 42px);
-  }
-
-  /* 한라산 실루엣 */
-  .hallasan {
-    position: fixed;
-    left: 0; right: 0; bottom: 56px;
-    height: 150px;
-    z-index: 0;
-    pointer-events: none;
   }
 
   header, main, footer {
@@ -92,59 +49,46 @@
 
   header {
     padding-top: calc(18px + env(safe-area-inset-top));
-    text-align: center;
+    padding-bottom: 14px;
+    text-align: left;
+    background: var(--canvas);
   }
   .brand {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 700;
-    color: var(--ocean-deep);
-    letter-spacing: 0.02em;
+    color: var(--primary);
   }
   .brand .dol {
-    width: 22px; height: 22px;
-    background: var(--basalt);
-    border-radius: 6px 6px 3px 3px;
-    box-shadow: inset 0 -4px 0 rgba(255,255,255,0.12);
-    position: relative;
-  }
-  .brand .dol::after {
-    content: "";
-    position: absolute;
-    left: 50%; top: -5px;
-    width: 8px; height: 8px;
-    margin-left: -4px;
-    background: var(--tangerine);
+    width: 12px; height: 12px;
+    background: var(--primary);
     border-radius: 50%;
   }
 
   /* 진행 바 */
-  .progress-wrap {
-    margin-top: 12px;
-  }
+  .progress-wrap { margin-top: 14px; }
   .progress-meta {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    font-size: 13px;
-    color: var(--basalt-soft);
-    margin-bottom: 6px;
-    font-weight: 600;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 500;
   }
   .progress-track {
-    height: 12px;
+    height: 4px;
     border-radius: 999px;
-    background: rgba(59,63,69,0.12);
+    background: var(--hairline-soft);
     overflow: hidden;
-    box-shadow: inset 0 1px 2px rgba(0,0,0,0.08);
   }
   .progress-fill {
     height: 100%;
     width: 0%;
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--ocean), var(--halla-green) 60%, var(--tangerine));
+    background: var(--ink);
     transition: width 0.45s cubic-bezier(.3,.7,.3,1);
   }
 
@@ -153,31 +97,18 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-top: 20px;
-    padding-bottom: 180px;
+    padding-top: 12px;
+    padding-bottom: 130px;
   }
 
   /* 문항 카드 */
   .card {
-    background: var(--card);
-    border-radius: 22px;
-    padding: 26px 20px 22px;
-    box-shadow:
-      0 1px 0 rgba(255,255,255,0.8) inset,
-      0 12px 28px -12px rgba(21,90,104,0.35),
-      0 0 0 1px var(--line);
+    background: var(--canvas);
+    border-radius: 14px;
+    padding: 24px 20px 22px;
+    box-shadow: var(--shadow);
     position: relative;
-    overflow: hidden;
     animation: rise 0.42s cubic-bezier(.2,.8,.2,1);
-  }
-  .card::before {
-    /* 감귤 포인트 */
-    content: "";
-    position: absolute;
-    top: -30px; right: -30px;
-    width: 96px; height: 96px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(242,140,40,0.22), rgba(242,140,40,0) 70%);
   }
 
   @keyframes rise {
@@ -189,29 +120,29 @@
     display: inline-block;
     font-size: 12px;
     font-weight: 700;
-    color: #fff;
-    background: var(--ocean);
+    color: var(--ink);
+    background: var(--surface-strong);
     padding: 4px 10px;
     border-radius: 999px;
     margin-bottom: 12px;
-    letter-spacing: 0.04em;
   }
   .q-section {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--halla-green);
-    margin-left: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-left: 8px;
   }
   .q-title {
-    font-size: 19px;
-    line-height: 1.45;
-    font-weight: 800;
-    color: var(--basalt);
+    font-size: 22px;
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: -0.44px;
+    color: var(--ink);
     margin-bottom: 6px;
     word-break: keep-all;
   }
   .q-hint {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--muted);
     margin-bottom: 16px;
   }
@@ -229,12 +160,12 @@
     align-items: center;
     gap: 12px;
     padding: 14px 16px;
-    min-height: 54px;
+    min-height: 56px;
     border-radius: 14px;
-    border: 1.5px solid var(--line);
-    background: #fff;
+    border: 1px solid var(--hairline);
+    background: var(--canvas);
     font-size: 16px;
-    color: var(--text);
+    color: var(--ink);
     cursor: pointer;
     transition: border-color .15s, background .15s, transform .08s;
     user-select: none;
@@ -249,8 +180,8 @@
   .mark {
     flex: 0 0 22px;
     width: 22px; height: 22px;
-    border: 2px solid #c4b89e;
-    background: #fff;
+    border: 1.5px solid var(--border-strong);
+    background: var(--canvas);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -261,12 +192,13 @@
   .option.radio .mark { border-radius: 50%; }
   .option.check .mark { border-radius: 6px; }
   .option.selected {
-    border-color: var(--ocean);
-    background: #eef8f8;
+    border: 2px solid var(--ink);
+    padding: 13px 15px;
+    background: var(--surface-soft);
   }
   .option.selected .mark {
-    background: var(--ocean);
-    border-color: var(--ocean);
+    background: var(--ink);
+    border-color: var(--ink);
     color: #fff;
   }
   .option.selected.radio .mark::after {
@@ -284,21 +216,21 @@
     width: 100%;
     min-height: 170px;
     margin-top: 12px;
-    padding: 14px;
-    border-radius: 14px;
-    border: 1.5px solid var(--line);
-    background: #fff;
+    padding: 14px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--hairline);
+    background: var(--canvas);
     font: inherit;
     font-size: 16px;
     line-height: 1.6;
-    color: var(--text);
+    color: var(--ink);
     resize: vertical;
     outline: none;
   }
-  textarea:focus { border-color: var(--ocean); box-shadow: 0 0 0 3px rgba(31,122,140,0.15); }
+  textarea:focus { border: 2px solid var(--ink); padding: 13px 11px; }
   .count {
     text-align: right;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--muted);
     margin-top: 6px;
   }
@@ -306,8 +238,8 @@
   .error {
     min-height: 20px;
     margin-top: 12px;
-    font-size: 13px;
-    color: #c2410c;
+    font-size: 14px;
+    color: var(--error);
     font-weight: 600;
   }
 
@@ -319,7 +251,8 @@
     max-width: 520px;
     margin: 0 auto;
     padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
-    background: linear-gradient(180deg, rgba(246,239,224,0), rgba(246,239,224,0.96) 30%);
+    background: var(--canvas);
+    border-top: 1px solid var(--hairline-soft);
   }
   .nav {
     display: flex;
@@ -327,32 +260,30 @@
   }
   .btn {
     flex: 1;
-    height: 54px;
-    border-radius: 16px;
+    height: 48px;
+    border-radius: 8px;
     border: none;
     font: inherit;
-    font-size: 17px;
-    font-weight: 800;
+    font-size: 16px;
+    font-weight: 500;
     cursor: pointer;
-    transition: transform .08s, opacity .2s, background .2s;
+    transition: transform .08s, background .2s;
   }
   .btn:active { transform: scale(0.98); }
-  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn:disabled { cursor: not-allowed; }
   .btn-prev {
     flex: 0 0 96px;
-    background: #fff;
-    color: var(--basalt-soft);
-    box-shadow: inset 0 0 0 1.5px var(--line);
+    background: var(--canvas);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
   }
+  .btn-prev:disabled { color: var(--muted-soft, #929292); box-shadow: inset 0 0 0 1px var(--border-strong); }
   .btn-next {
-    background: var(--ocean);
+    background: var(--primary);
     color: #fff;
-    box-shadow: 0 6px 14px -6px rgba(21,90,104,0.6);
   }
-  .btn-next.submit {
-    background: linear-gradient(135deg, var(--tangerine), var(--tangerine-deep));
-    box-shadow: 0 6px 14px -6px rgba(217,115,26,0.7);
-  }
+  .btn-next:active { background: var(--primary-active); }
+  .btn-next.submit { background: var(--primary); }
 
   /* 화면 전환 */
   .screen { display: none; }
@@ -367,41 +298,42 @@
   }
   .thanks-title {
     font-size: 22px;
-    font-weight: 900;
-    color: var(--basalt);
+    font-weight: 700;
+    color: var(--ink);
     margin-bottom: 10px;
   }
   .thanks-body {
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--basalt-soft);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--body);
   }
   .thanks-tag {
     margin-top: 18px;
     display: inline-block;
     font-size: 13px;
-    color: var(--ocean-deep);
-    background: #e3f2f3;
+    color: var(--ink);
+    background: var(--surface-strong);
     padding: 6px 14px;
     border-radius: 999px;
-    font-weight: 700;
+    font-weight: 600;
   }
   .restart {
     margin-top: 22px;
     width: 100%;
-    height: 50px;
-    border-radius: 14px;
-    border: 1.5px solid var(--ocean);
-    background: #fff;
-    color: var(--ocean-deep);
+    height: 48px;
+    border-radius: 8px;
+    border: none;
+    box-shadow: inset 0 0 0 1px var(--ink);
+    background: var(--canvas);
+    color: var(--ink);
     font: inherit;
-    font-weight: 800;
-    font-size: 15px;
+    font-weight: 500;
+    font-size: 16px;
     cursor: pointer;
   }
 
   @media (min-width: 600px) {
-    .q-title { font-size: 21px; }
+    .q-title { font-size: 24px; }
   }
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
@@ -410,11 +342,6 @@
 </head>
 <body>
 
-<div class="stone-wall" aria-hidden="true"></div>
-<svg class="hallasan" viewBox="0 0 800 150" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M0 150 L0 110 Q120 70 230 88 Q330 20 400 40 Q470 14 560 70 Q660 92 800 60 L800 150 Z" fill="#8fb9a0" opacity="0.55"/>
-  <path d="M0 150 L0 126 Q160 96 300 118 Q430 88 560 116 Q680 100 800 120 L800 150 Z" fill="#5a8f5b" opacity="0.7"/>
-</svg>
 
 <header>
   <div class="brand"><span class="dol" aria-hidden="true"></span>제주 여행자 불편 설문</div>
