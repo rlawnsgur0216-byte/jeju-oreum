@@ -114,8 +114,52 @@ $insights = @(
      action = '관광지 상세에 예약 필요 여부, 주차 가능 여부와 요금, 운영시간 확인 시각을 나란히 보여 주세요.' }
 )
 
+# ── 4. 응답자 그룹 나누기 ───────────────────────────
+# 설문에 동행·이동 수단 문항이 없어서, 이동 불편 응답으로 이동 수단을 추정합니다.
+$KAGE = '연령대는 어떻게 되십니까?'
+$KSTAY = '이번 제주 여행은 얼마나 머무셨나요?'
+$KMOVE = '이동할 때 가장 불편했던 점은 무엇입니까? (복수 선택 가능)'
+$KPAIN = @('이동할 때 가장 불편했던 점은 무엇입니까? (복수 선택 가능)', '관광지에서 불편했던 점은 무엇입니까? (복수 선택 가능)', '식당·카페를 이용할 때 불편했던 점은 무엇입니까? (복수 선택 가능)', '여행 정보를 찾을 때 가장 어려웠던 점은 무엇입니까? (복수 선택 가능)')
+$KFEAT = '제주 여행 앱에 있으면 좋겠다고 생각하는 기능은 무엇입니까? (복수 선택 가능)'
+
+function GroupOf($r) {
+  if ($r[$KSTAY] -match '2박|3박') { return 'G1' }
+  if ($r[$KMOVE] -match '렌터카|도로가') { return 'G2' }
+  if ($r[$KMOVE] -match '택시|버스|배차|대중교통') { return 'G3' }
+  return 'G4'
+}
+$GDEF = @(
+  @{ id = 'G1'; name = '장기 체류형'; desc = '2박 이상 머무는 여행자'; move = '확인 불가 (이동 질문 기준 판단 어려움)' },
+  @{ id = 'G2'; name = '렌터카 운전형'; desc = '당일·1박, 렌터카 주차나 도로·내비에 불편을 느낌'; move = '렌터카·자가 운전 (추정)' },
+  @{ id = 'G3'; name = '대중교통·택시형'; desc = '당일·1박, 택시 호출이나 버스·배차에 불편을 느낌'; move = '택시·대중교통 (추정)' },
+  @{ id = 'G4'; name = '단기 편안형'; desc = '당일·1박, 이동 불편을 거의 느끼지 않음'; move = '확인 불가 (이동 불편 없음)' }
+)
+$groups = @()
+foreach ($g in $GDEF) {
+  $mem = @($rows | Where-Object { (GroupOf $_) -eq $g.id })
+  $n = $mem.Count
+  if ($n -eq 0) { continue }
+  $ageTop = $mem | Group-Object { $_[$KAGE] } | Sort-Object Count -Descending | Select-Object -First 1
+  $stayTop = $mem | Group-Object { $_[$KSTAY] } | Sort-Object Count -Descending | Select-Object -First 1
+  $pain = @{}
+  foreach ($r in $mem) { foreach ($k in $KPAIN) { foreach ($p in (@($r[$k] -split ', ') | Where-Object { $_ -and $_ -notmatch '없었음' })) { $pain[$p] = 1 + [int]$pain[$p] } } }
+  $painTop = $pain.GetEnumerator() | Sort-Object Value -Descending | Select-Object -First 1
+  $feat = @{}
+  foreach ($r in $mem) { foreach ($p in (@($r[$KFEAT] -split ', ') | Where-Object { $_ })) { $feat[$p] = 1 + [int]$feat[$p] } }
+  $featTop = $feat.GetEnumerator() | Sort-Object Value -Descending | Select-Object -First 1
+  $groups += [ordered]@{
+    name = $g.name; desc = $g.desc; move = $g.move
+    count = $n; share = [math]::Round($n * 100 / $total)
+    age = ('{0} ({1}명, {2}%)' -f $ageTop.Name, $ageTop.Count, [math]::Round($ageTop.Count * 100 / $n))
+    stay = ('{0} ({1}명)' -f $stayTop.Name, $stayTop.Count)
+    pain = ('{0} ({1}명, 그룹의 {2}%)' -f $painTop.Key, $painTop.Value, [math]::Round($painTop.Value * 100 / $n))
+    feat = ('{0} ({1}명, 그룹의 {2}%)' -f $featTop.Key, $featTop.Value, [math]::Round($featTop.Value * 100 / $n))
+  }
+}
+
 $report = [ordered]@{
   total = $total
+  groups = $groups
   freeCount = $texts.Count
   note = '이 페이지는 docs/설문결과.xlsx의 응답으로 만들었습니다. 응답이 가상 응답이라면 실제 여행자 의견으로 해석하지 마세요.'
   questions = $questions
@@ -173,6 +217,17 @@ $template = @'
   .insight .ev { font-size: 13px; color: var(--muted); margin: 4px 0; line-height: 1.6; }
   .insight .act { font-size: 14px; color: var(--basalt); background: var(--sand); border-radius: 8px; padding: 8px 12px; margin-top: 6px; }
   .insight .act b { color: var(--ocean); }
+  .gridcards { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .gcard { border:1px solid #ece8df; border-radius:12px; padding:14px; }
+  .gtop { display:flex; gap:10px; align-items:flex-start; }
+  .gtop h3 { margin:0; font-size:16px; }
+  .gdesc { font-size:12px; color: var(--muted); margin-top:2px; }
+  .gshare { margin-left:auto; text-align:right; font-size:22px; font-weight:700; color: var(--ocean); }
+  .gshare small { display:block; font-size:12px; color: var(--muted); font-weight:400; }
+  .gcard dl { display:grid; grid-template-columns: 90px 1fr; gap:6px 10px; margin:12px 0 0; font-size:13px; }
+  .gcard dt { color: var(--muted); }
+  .gcard dd { margin:0; }
+  @media (max-width:560px) { .gridcards { grid-template-columns: 1fr; } }
   @media (max-width:560px) { .hrow { grid-template-columns: 110px 1fr 46px; font-size:12px; } }
 </style>
 </head>
@@ -184,6 +239,11 @@ $template = @'
 <div class="wrap">
   <div class="note" id="note"></div>
   <div id="charts"></div>
+  <div class="card">
+    <h2>응답자 그룹 4개</h2>
+    <p class="sub">체류 기간과 이동 불편 응답으로 나눈 그룹입니다. 동행 정보는 설문에 없어 포함하지 않았고, 이동 수단은 이동 불편 응답으로 추정했습니다.</p>
+    <div id="groups" class="gridcards"></div>
+  </div>
   <div class="card">
     <h2>인사이트 5가지</h2>
     <p class="sub">각 인사이트의 근거 숫자와, 앱에 반영하는 방법입니다.</p>
@@ -243,6 +303,21 @@ DATA.questions.forEach((q, i) => {
   charts.insertAdjacentHTML('beforeend',
     '<div class="card"><h2>' + (i + 1) + '. ' + esc(q.title) + '</h2><p class="sub">' + sub + '</p>' + body +
     '<div class="analysis"><b>분석</b> ' + esc(q.analysis) + '</div></div>');
+});
+
+const gr = document.getElementById('groups');
+DATA.groups.forEach((g, i) => {
+  gr.insertAdjacentHTML('beforeend',
+    '<div class="gcard"><div class="gtop"><span class="num">' + String.fromCharCode(65 + i) + '</span><div><h3>' + esc(g.name) + '</h3>' +
+    '<div class="gdesc">' + esc(g.desc) + '</div></div><div class="gshare">' + g.share + '%<small>' + g.count + '명</small></div></div>' +
+    '<dl>' +
+    '<dt>연령</dt><dd>' + esc(g.age) + '</dd>' +
+    '<dt>체류</dt><dd>' + esc(g.stay) + '</dd>' +
+    '<dt>동행</dt><dd>설문 문항 없음 (확인 불가)</dd>' +
+    '<dt>이동 수단</dt><dd>' + esc(g.move) + '</dd>' +
+    '<dt>가장 큰 불편</dt><dd>' + esc(g.pain) + '</dd>' +
+    '<dt>가장 원하는 기능</dt><dd>' + esc(g.feat) + '</dd>' +
+    '</dl></div>');
 });
 
 const ins = document.getElementById('insights');
