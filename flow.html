@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>제주 여행 도우미 앱 메뉴 구조도</title>
+<style>
+  :root { --basalt:#3b3f45; --ocean:#1f7a8c; --sand:#f6efe0; --tang:#f28c28; --muted:#7a7f86; --line:#c9c3b3; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; background:var(--sand); color:var(--basalt); }
+  header { background:var(--basalt); color:#fff; padding:26px 20px 20px; }
+  header h1 { margin:0 0 6px; font-size:24px; }
+  header p { margin:0; color:#d9dde2; font-size:14px; }
+  .wrap { max-width:1000px; margin:0 auto; padding:16px; }
+  .legend { display:flex; flex-wrap:wrap; gap:16px; font-size:13px; margin:12px 0 18px; align-items:center; }
+  .legend span { display:inline-flex; align-items:center; gap:8px; }
+  .sw { display:inline-block; width:34px; height:18px; border-radius:6px; }
+  .sw.solid { background:#fff; border:2px solid var(--ocean); }
+  .sw.dash { background:transparent; border:2px dashed var(--tang); }
+  .sw.band { background:var(--ocean); }
+  .diagram { background:#fff; border-radius:18px; padding:22px 18px 18px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+
+  .appbar { text-align:center; margin-bottom:6px; }
+  .appname { display:inline-block; background:var(--basalt); color:#fff; padding:8px 22px; border-radius:12px; font-weight:700; }
+  .stem { width:2px; height:18px; background:var(--line); margin:0 auto; }
+
+  .tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; background:var(--basalt); border-radius:16px; padding:10px; }
+  .tab { background:#4a4f56; color:#fff; border-radius:10px; padding:12px 6px; text-align:center; font-weight:700; font-size:16px; }
+  .tab small { display:block; font-weight:400; font-size:11px; color:#cfd3d8; margin-top:3px; }
+  .tab.main { background:var(--ocean); }
+
+  .cols { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:0; }
+  .col { display:flex; flex-direction:column; align-items:stretch; }
+  .col .stem { height:20px; }
+  .card { border-radius:12px; padding:10px 12px; font-size:13px; line-height:1.5; margin-bottom:12px; position:relative; }
+  .card b { display:block; font-size:14px; margin-bottom:2px; }
+  .card.solid { background:#fff; border:2px solid var(--ocean); }
+  .card.dashed { background:#fffaf0; border:2px dashed var(--tang); }
+  .tag { display:inline-block; font-size:11px; border-radius:999px; padding:1px 8px; margin:5px 4px 0 0; }
+  .tag.feat { background:#e3f1f4; color:var(--ocean); }
+  .tag.opt { background:#fde9d2; color:#b3610f; }
+  .tag.p { background:#ece8df; color:var(--basalt); }
+  .col .card:not(:last-child)::after { content:""; position:absolute; left:50%; bottom:-13px; width:2px; height:12px; background:var(--line); }
+
+  .common { margin-top:6px; background:var(--ocean); color:#fff; border-radius:12px; padding:12px 16px; text-align:center; font-size:14px; }
+  .common b { font-size:15px; }
+  .common small { display:block; margin-top:3px; opacity:.9; font-size:12px; }
+
+  .why { margin-top:18px; background:#fff; border-radius:14px; padding:18px 20px; box-shadow:0 1px 4px rgba(0,0,0,.08); font-size:14px; line-height:1.7; }
+  .why h2 { margin:0 0 6px; font-size:16px; color:var(--ocean); }
+  .why p { margin:4px 0; }
+  .note { font-size:12px; color:var(--muted); margin-top:12px; }
+  @media (max-width:720px) {
+    .tabs, .cols { grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:420px) {
+    .tabs, .cols { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>제주 여행 도우미 앱 메뉴 구조도</h1>
+  <p>기능목록의 '꼭 필요' 4개로 만든 구성 (서비스 이름은 가칭 '제주길잡이')</p>
+</header>
+<div class="wrap">
+  <div class="legend">
+    <span><i class="sw solid"></i>꼭 필요한 기능</span>
+    <span><i class="sw dash"></i>있으면 좋음 (점선)</span>
+    <span><i class="sw band"></i>모든 화면에 공통으로 붙는 요소</span>
+  </div>
+
+  <div class="diagram">
+    <div class="appbar"><span class="appname">제주길잡이 (하단 탭 4개)</span></div>
+    <div class="stem"></div>
+
+    <div class="tabs">
+      <div class="tab">홈<small>지금 필요한 것</small></div>
+      <div class="tab main">지도<small>오프라인 지도</small></div>
+      <div class="tab main">이동<small>버스·택시</small></div>
+      <div class="tab main">식당<small>영업 상태</small></div>
+    </div>
+
+    <div class="cols">
+      <!-- 홈 -->
+      <div class="col">
+        <div class="stem"></div>
+        <div class="card solid"><b>지금 필요한 것 한눈에</b>가까운 버스 도착, 지금 영업 중인 식당 몇 곳을 모아 보여 주고, 누르면 이동·식당 탭으로 이동합니다.
+          <div><span class="tag p">김도현</span><span class="tag p">한서윤</span></div></div>
+        <div class="card solid"><b>지도 내려받기 안내</b>첫 실행 때 한 번, 제주 지도를 미리 받도록 안내합니다.
+          <div><span class="tag feat">오프라인 지도</span><span class="tag p">김도현</span></div></div>
+        <div class="card dashed"><b>날씨 특보 배너</b>날씨가 나빠지면 홈 위쪽에 자동으로 나타납니다.
+          <div><span class="tag opt">날씨 기본 알림</span></div></div>
+      </div>
+
+      <!-- 지도 -->
+      <div class="col">
+        <div class="stem"></div>
+        <div class="card solid"><b>오프라인 지도 내려받기</b>지역별로 미리 받아 두고 용량을 보여 줍니다.
+          <div><span class="tag feat">오프라인 지도</span><span class="tag p">김도현</span></div></div>
+        <div class="card solid"><b>지도 보기</b>신호가 없어도 길과 장소를 봅니다. 장소를 누르면 상세로 이동합니다.
+          <div><span class="tag feat">오프라인 지도</span></div></div>
+        <div class="card dashed"><b>관광지 상세</b>예약 필요 여부, 주차 가능 여부와 요금, 운영시간을 보여 줍니다.
+          <div><span class="tag opt">관광지 상세</span></div></div>
+      </div>
+
+      <!-- 이동 -->
+      <div class="col">
+        <div class="stem"></div>
+        <div class="card solid"><b>버스 도착 정보</b>가까운 정류장 순으로, 몇 분 뒤 오는지 보여 줍니다.
+          <div><span class="tag feat">버스·택시 실시간</span><span class="tag p">한서윤</span></div></div>
+        <div class="card solid"><b>택시 호출 현황</b>지금 부를 수 있는지와 예상 대기 시간을 보여 줍니다.
+          <div><span class="tag feat">버스·택시 실시간</span><span class="tag p">한서윤</span></div></div>
+      </div>
+
+      <!-- 식당 -->
+      <div class="col">
+        <div class="stem"></div>
+        <div class="card solid"><b>근처 식당 목록</b>지금 영업 중인 곳을 먼저 보여 줍니다.
+          <div><span class="tag feat">식당 영업 상태</span></div></div>
+        <div class="card solid"><b>식당 상세</b>영업 상태와 마지막 확인 시각을 맨 위에 둡니다.
+          <div><span class="tag feat">식당 영업 상태</span><span class="tag p">김도현</span><span class="tag p">한서윤</span></div></div>
+        <div class="card dashed"><b>결제 수단 표시</b>카드, 간편결제, 현금만 받는지 상세에 함께 보여 줍니다.
+          <div><span class="tag opt">결제 수단 표시</span></div></div>
+      </div>
+    </div>
+
+    <div class="common"><b>정보 갱신 시각 표시</b> — 모든 화면의 모든 정보에 "몇 분 전 확인"을 붙입니다.<small>꼭 필요한 기능 4번. 화면이 아니라 공통 규칙이라서 탭 아래에 띠로 그렸습니다.</small></div>
+  </div>
+
+  <div class="why">
+    <h2>왜 이렇게 구성했나</h2>
+    <p>핵심 페르소나 두 명(김도현, 한서윤)이 가장 자주 여는 지도, 이동, 식당을 하단 탭에 하나씩 두었고, 홈은 이 세 탭을 요약해서 앱을 열자마자 "지금 필요한 것"만 보이게 했습니다.</p>
+    <p>점선(있으면 좋음)은 새 탭을 만들지 않고 이미 있는 화면 안에 붙여서, 나중에 추가해도 메뉴 구조가 바뀌지 않습니다.</p>
+    <p>그림은 탭에서 화면으로 내려가는 나무 모양으로 그렸습니다. 앱을 실제로 쓰는 흐름(탭을 누르고 화면으로 들어감)과 같아서 한눈에 읽힙니다.</p>
+    <p class="note">서비스 이름과 기능 단계는 제안입니다. 설문은 AI를 사용한 가상의 응답 50건에 근거합니다. 기능 단계는 <a href="docs/기능목록.md">docs/기능목록.md</a>를 보세요.</p>
+  </div>
+</div>
+</body>
+</html>
