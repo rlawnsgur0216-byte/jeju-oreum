@@ -183,7 +183,8 @@ const EXTRA = {
  6:{en:'Abu Oreum',x:196,y:100,walk:'About 40 min round trip',note:'The crater rim looks calmest in this season',story:"Said to be named because its shape holds the village like a father's embrace."}
 };
 const SEASON_EN={'봄':'Spring','여름':'Summer','가을':'Autumn','겨울':'Winter'};
-const ADDR={1:'제주특별자치도 서귀포시 성산읍 성산리',2:'제주특별자치도 제주시 애월읍',3:'제주특별자치도 제주시 구좌읍',4:'제주특별자치도 제주시 구좌읍',5:'제주특별자치도 서귀포시 표선면 가시리',6:'제주특별자치도 제주시 구좌읍'};
+const ADDR={1:'제주특별자치도 서귀포시 성산읍 일출로 284-12',2:'제주특별자치도 제주시 애월읍 봉성리 산 59-8',3:'제주특별자치도 제주시 구좌읍 세화리 산 6',4:'제주특별자치도 제주시 구좌읍 종달리 산 28',5:'제주특별자치도 서귀포시 표선면 가시리 산 62',6:'제주특별자치도 제주시 구좌읍 송당리 산 164-1'};
+const ADDR_UNSURE={6:true}; /* 공식 자료로 확인하지 못한 주소 */
 
 /* 아래는 화면 체험용 가상 예시 값 (실제 정보 아님) */
 const SAMPLE_FOOD=[
@@ -370,7 +371,7 @@ function driverOverlay(){
   const ko=d?d.ko:'';
   const addr=d&&d.kind==='oreum'?ADDR[d.raw.id]:'';
   return '<div class="show" role="dialog" aria-modal="true"><div class="small">'+L('이곳으로 가 주세요','Please take me here')+' / Please take me here</div>'
-   +(d?'<div class="big">'+esc(ko)+'</div>'+(addr?'<div class="small">'+esc(addr)+'</div>':'')
+   +(d?'<div class="big">'+esc(ko)+'</div>'+(addr?'<div class="small">'+esc(addr)+'</div><div class="small" style="font-size:14px;opacity:.7;margin-top:6px">'+(ADDR_UNSURE[d.raw.id]?L('이 주소는 공식 자료로 확인하지 못했어요. 출발 전에 내비로 확인해 주세요.','We couldn\'t confirm this address from official sources. Check it in your navigation app.'):L('주소는 공개 자료 기준이에요. 내비로 한 번 더 확인해 주세요.','Address is from public sources. Please double-check in your navigation app.'))+'</div>':'')
       :'<div class="big">'+L('목적지를 아직 안 골랐어요','No destination yet')+'</div><div class="small">'+L('지도에서 장소를 먼저 골라 주세요.','Pick a place on the map first.')+'</div>')
    +'<button class="btn" data-act="closeDriver">'+L('닫기','Close')+'</button></div>';
 }
