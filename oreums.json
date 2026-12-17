@@ -8,9 +8,27 @@
       "height_m": 182,
       "height_note": "해발 약",
       "walk_time": "분화구까지 왕복 약 40분 내외",
-      "recommended_season": ["봄", "가을"],
+      "recommended_season": [
+        "봄",
+        "가을"
+      ],
       "season_note": "해돋이 감상은 사계절 모두 좋음",
-      "story": "진시황이 불로초를 구하러 왔다가 이곳의 해돋이를 보고 돌아갔다는 설화가 전해진다."
+      "story": "진시황이 불로초를 구하러 왔다가 이곳의 해돋이를 보고 돌아갔다는 설화가 전해진다.",
+      "region": "동",
+      "climb_minutes": 25,
+      "difficulty": "보통",
+      "companions": [
+        "커플",
+        "가족",
+        "친구"
+      ],
+      "mood_tags": [
+        "일출",
+        "바다 전망",
+        "분화구"
+      ],
+      "rain_ok": false,
+      "summary": "바다에서 솟은 분화구 위로 떠오르는 해돋이를 보는 제주 대표 오름."
     },
     {
       "id": 2,
@@ -19,9 +37,26 @@
       "height_m": 519,
       "height_note": "해발 약",
       "walk_time": "정상까지 왕복 약 40분 내외",
-      "recommended_season": ["가을"],
+      "recommended_season": [
+        "가을"
+      ],
       "season_note": "10월~11월 억새가 가장 아름다움",
-      "story": "새벽에 샛별(금성)이 가장 먼저 보이는 오름이라 이름이 붙었다고 전해진다."
+      "story": "새벽에 샛별(금성)이 가장 먼저 보이는 오름이라 이름이 붙었다고 전해진다.",
+      "region": "서",
+      "climb_minutes": 20,
+      "difficulty": "보통",
+      "companions": [
+        "커플",
+        "친구",
+        "가족"
+      ],
+      "mood_tags": [
+        "억새",
+        "노을",
+        "탁 트인 전망"
+      ],
+      "rain_ok": false,
+      "summary": "가을 억새와 해 질 녘 하늘이 어우러지는 서쪽 중산간의 큰 오름."
     },
     {
       "id": 3,
@@ -30,9 +65,27 @@
       "height_m": 382,
       "height_note": "해발 약",
       "walk_time": "왕복 약 1시간 내외",
-      "recommended_season": ["가을", "겨울"],
+      "recommended_season": [
+        "가을",
+        "겨울"
+      ],
       "season_note": "억새 물결과 눈 덮인 능선이 아름다움",
-      "story": "4·3 사건 당시 마을 주민들이 피신했다가 희생된 다랑쉬굴이 이 오름 근처에 있어 아픈 역사를 함께 기억하게 되는 곳이다."
+      "story": "4·3 사건 당시 마을 주민들이 피신했다가 희생된 다랑쉬굴이 이 오름 근처에 있어 아픈 역사를 함께 기억하게 되는 곳이다.",
+      "region": "동",
+      "climb_minutes": 30,
+      "difficulty": "어려움",
+      "companions": [
+        "친구",
+        "혼자",
+        "커플"
+      ],
+      "mood_tags": [
+        "억새",
+        "일출",
+        "분화구"
+      ],
+      "rain_ok": false,
+      "summary": "깊은 분화구와 능선 전망이 인상적인, 동쪽 오름의 여왕 같은 곳."
     },
     {
       "id": 4,
@@ -41,9 +94,27 @@
       "height_m": 198,
       "height_note": "해발 약",
       "walk_time": "왕복 약 40분 내외",
-      "recommended_season": ["봄", "가을"],
+      "recommended_season": [
+        "봄",
+        "가을"
+      ],
       "season_note": "초록 능선과 가을 억새가 모두 아름다움",
-      "story": "용이 누워 있던 듯한 능선 모양에서 이름이 유래했다고 전해진다."
+      "story": "용이 누워 있던 듯한 능선 모양에서 이름이 유래했다고 전해진다.",
+      "region": "동",
+      "climb_minutes": 20,
+      "difficulty": "쉬움",
+      "companions": [
+        "가족",
+        "커플",
+        "혼자"
+      ],
+      "mood_tags": [
+        "억새",
+        "부드러운 능선",
+        "사진"
+      ],
+      "rain_ok": false,
+      "summary": "완만한 곡선 능선이 이어져 사진과 산책 모두 좋은 오름."
     },
     {
       "id": 5,
@@ -52,9 +123,26 @@
       "height_m": 342,
       "height_note": "해발 약",
       "walk_time": "왕복 약 1시간 내외",
-      "recommended_season": ["가을"],
+      "recommended_season": [
+        "가을"
+      ],
       "season_note": "가시리 억새밭이 특히 아름다움",
-      "story": "예전부터 가시리 마을 사람들이 이 오름의 억새를 베어 지붕을 잇고 생활에 쓰며 함께 가꿔 왔다고 전해진다."
+      "story": "예전부터 가시리 마을 사람들이 이 오름의 억새를 베어 지붕을 잇고 생활에 쓰며 함께 가꿔 왔다고 전해진다.",
+      "region": "동",
+      "climb_minutes": 30,
+      "difficulty": "보통",
+      "companions": [
+        "커플",
+        "친구",
+        "혼자"
+      ],
+      "mood_tags": [
+        "억새",
+        "능선",
+        "한적함"
+      ],
+      "rain_ok": false,
+      "summary": "세 개의 분화구가 이어진 능선에서 억새밭 전망을 즐기는 곳."
     },
     {
       "id": 6,
@@ -63,10 +151,469 @@
       "height_m": 218,
       "height_note": "해발 약",
       "walk_time": "왕복 약 40분 내외",
-      "recommended_season": ["가을", "겨울"],
+      "recommended_season": [
+        "가을",
+        "겨울"
+      ],
       "season_note": "분화구 둘레의 능선이 가장 차분하게 보이는 계절",
-      "story": "오름 모양이 마을을 감싸 안은 아버지의 품 같다고 해서 이름이 붙었다고 전해진다."
+      "story": "오름 모양이 마을을 감싸 안은 아버지의 품 같다고 해서 이름이 붙었다고 전해진다.",
+      "region": "동",
+      "climb_minutes": 15,
+      "difficulty": "쉬움",
+      "companions": [
+        "가족",
+        "혼자",
+        "커플"
+      ],
+      "mood_tags": [
+        "분화구",
+        "차분함",
+        "산책"
+      ],
+      "rain_ok": false,
+      "summary": "둥근 분화구 안에 소나무 한 그루가 서 있는 아늑한 오름."
+    },
+    {
+      "id": 7,
+      "name": "금오름",
+      "location": "제주특별자치도 제주시 한림읍 금악리 일대",
+      "height_m": 427,
+      "height_note": "해발 약",
+      "walk_time": "정상까지 왕복 약 40분 내외",
+      "recommended_season": [
+        "봄",
+        "여름",
+        "가을"
+      ],
+      "season_note": "분화구 호수와 노을이 특히 아름다움",
+      "story": "검은 개의 모습이 신령스러워 '금'을 붙였다는 설이 전해진다.",
+      "region": "서",
+      "climb_minutes": 20,
+      "difficulty": "쉬움",
+      "companions": [
+        "커플",
+        "가족",
+        "친구"
+      ],
+      "mood_tags": [
+        "노을",
+        "호수",
+        "탁 트인 전망"
+      ],
+      "rain_ok": false,
+      "summary": "분화구 호수와 서쪽 바다 노을을 짧은 걸음으로 만나는 오름."
+    },
+    {
+      "id": 8,
+      "name": "송악산",
+      "location": "제주특별자치도 서귀포시 대정읍 상모리 일대",
+      "height_m": 104,
+      "height_note": "해발 약",
+      "walk_time": "둘레길 한 바퀴 약 1시간 내외",
+      "recommended_season": [
+        "봄",
+        "가을"
+      ],
+      "season_note": "바람이 센 날이 많아 겉옷을 챙기면 좋음",
+      "story": "바다 쪽 절벽과 이중 분화구가 어우러진 해안 오름이다.",
+      "region": "남",
+      "climb_minutes": 15,
+      "difficulty": "쉬움",
+      "companions": [
+        "가족",
+        "커플",
+        "혼자"
+      ],
+      "mood_tags": [
+        "바다 전망",
+        "해안 절벽",
+        "산책"
+      ],
+      "rain_ok": false,
+      "summary": "형제섬과 산방산이 보이는 바다 전망 산책 오름."
+    },
+    {
+      "id": 9,
+      "name": "군산오름",
+      "location": "제주특별자치도 서귀포시 안덕면 창천리 일대",
+      "height_m": 334,
+      "height_note": "해발 약",
+      "walk_time": "정상까지 왕복 약 40분 내외",
+      "recommended_season": [
+        "봄",
+        "가을",
+        "겨울"
+      ],
+      "season_note": "맑은 날 일출과 산방산 전망이 좋음",
+      "story": "산이 군막처럼 솟았다 하여 군산이라 불렸다고 전해진다.",
+      "region": "남",
+      "climb_minutes": 20,
+      "difficulty": "쉬움",
+      "companions": [
+        "커플",
+        "가족",
+        "혼자"
+      ],
+      "mood_tags": [
+        "일출",
+        "산방산 전망",
+        "바다 전망"
+      ],
+      "rain_ok": false,
+      "summary": "짧게 올라 산방산과 남서쪽 바다를 한눈에 보는 전망 오름."
+    },
+    {
+      "id": 10,
+      "name": "지미봉",
+      "location": "제주특별자치도 제주시 구좌읍 종달리 일대",
+      "height_m": 165,
+      "height_note": "해발 약",
+      "walk_time": "정상까지 왕복 약 40분 내외",
+      "recommended_season": [
+        "봄",
+        "가을"
+      ],
+      "season_note": "맑은 날 우도와 성산 방면 전망이 선명함",
+      "story": "종달리 마을 위에 솟아 바다를 지켜보는 오름이다.",
+      "region": "동",
+      "climb_minutes": 25,
+      "difficulty": "보통",
+      "companions": [
+        "커플",
+        "친구",
+        "혼자"
+      ],
+      "mood_tags": [
+        "바다 전망",
+        "우도 전망",
+        "일출"
+      ],
+      "rain_ok": false,
+      "summary": "우도와 성산 일대가 한눈에 보이는 동쪽 끝 바다 전망 오름."
+    },
+    {
+      "id": 11,
+      "name": "백약이오름",
+      "location": "제주특별자치도 서귀포시 표선면 성읍리 일대",
+      "height_m": 357,
+      "height_note": "해발 약",
+      "walk_time": "정상까지 왕복 약 40분 내외",
+      "recommended_season": [
+        "가을"
+      ],
+      "season_note": "억새와 능선이 가을에 가장 아름다움",
+      "story": "약초가 많이 자라 백 가지 약이 난다고 하여 이름이 붙었다고 전해진다.",
+      "region": "중산간",
+      "climb_minutes": 20,
+      "difficulty": "쉬움",
+      "companions": [
+        "가족",
+        "커플",
+        "친구"
+      ],
+      "mood_tags": [
+        "억새",
+        "능선",
+        "분화구"
+      ],
+      "rain_ok": false,
+      "summary": "완만한 경사로 분화구 능선을 한 바퀴 도는 억새 명소."
+    },
+    {
+      "id": 12,
+      "name": "거문오름",
+      "location": "제주특별자치도 제주시 조천읍 선흘리 일대",
+      "height_m": 456,
+      "height_note": "해발 약",
+      "walk_time": "탐방 코스에 따라 약 1시간 40분~3시간",
+      "recommended_season": [
+        "봄",
+        "여름",
+        "가을"
+      ],
+      "season_note": "숲이 우거져 여름에도 시원함, 탐방 예약 필요",
+      "story": "용암이 흘러내린 곳이 검게 보여 거문이라 불렸다고 전해지며, 세계자연유산에 포함된 곳이다.",
+      "region": "북",
+      "climb_minutes": 60,
+      "difficulty": "보통",
+      "companions": [
+        "친구",
+        "혼자",
+        "가족"
+      ],
+      "mood_tags": [
+        "숲길",
+        "용암 지형",
+        "생태 탐방"
+      ],
+      "rain_ok": true,
+      "summary": "해설과 함께 숲과 용암 지형을 걷는 세계자연유산 탐방 오름."
+    },
+    {
+      "id": 13,
+      "name": "도두봉",
+      "location": "제주특별자치도 제주시 도두동 일대",
+      "height_m": 65,
+      "height_note": "해발 약",
+      "walk_time": "정상까지 왕복 약 30분 내외",
+      "recommended_season": [
+        "봄",
+        "가을",
+        "겨울"
+      ],
+      "season_note": "해 질 녘과 야경이 좋음",
+      "story": "섬 안의 작은 봉우리여서 도두라는 이름이 붙었다고 전해진다.",
+      "region": "북",
+      "climb_minutes": 10,
+      "difficulty": "쉬움",
+      "companions": [
+        "가족",
+        "커플",
+        "혼자"
+      ],
+      "mood_tags": [
+        "노을",
+        "바다 전망",
+        "야경"
+      ],
+      "rain_ok": true,
+      "summary": "비행기가 오르내리는 바다 앞에서 노을을 보는 아주 가벼운 오름."
+    },
+    {
+      "id": 14,
+      "name": "사라봉",
+      "location": "제주특별자치도 제주시 건입동 일대",
+      "height_m": 148,
+      "height_note": "해발 약",
+      "walk_time": "정상까지 왕복 약 40분 내외",
+      "recommended_season": [
+        "봄",
+        "가을"
+      ],
+      "season_note": "저녁 노을과 항구 전망이 좋음",
+      "story": "사라봉에서 바라보는 저녁 해가 아름다워 '사봉낙조'로 꼽힌다.",
+      "region": "북",
+      "climb_minutes": 15,
+      "difficulty": "쉬움",
+      "companions": [
+        "가족",
+        "커플",
+        "혼자"
+      ],
+      "mood_tags": [
+        "노을",
+        "도심 전망",
+        "산책"
+      ],
+      "rain_ok": true,
+      "summary": "시내에서 가까워 퇴근길에도 오를 수 있는 노을 산책 오름."
+    },
+    {
+      "id": 15,
+      "name": "물영아리오름",
+      "location": "제주특별자치도 서귀포시 남원읍 수망리 일대",
+      "height_m": 508,
+      "height_note": "해발 약",
+      "walk_time": "정상 분화구까지 왕복 약 1시간 내외",
+      "recommended_season": [
+        "봄",
+        "여름",
+        "가을"
+      ],
+      "season_note": "비 온 뒤 분화구 습지에 물이 차올라 운치 있음",
+      "story": "분화구에 물이 고여 있어 물이 신령스럽다는 뜻의 이름이 붙었다고 전해진다.",
+      "region": "중산간",
+      "climb_minutes": 30,
+      "difficulty": "보통",
+      "companions": [
+        "혼자",
+        "친구",
+        "커플"
+      ],
+      "mood_tags": [
+        "숲길",
+        "습지",
+        "새소리"
+      ],
+      "rain_ok": true,
+      "summary": "계단을 올라 분화구 습지를 내려다보는 람사르 습지 오름."
+    },
+    {
+      "id": 16,
+      "name": "어승생악",
+      "location": "제주특별자치도 제주시 해안동 일대",
+      "height_m": 1169,
+      "height_note": "해발 약",
+      "walk_time": "정상까지 왕복 약 1시간 내외",
+      "recommended_season": [
+        "봄",
+        "여름",
+        "가을"
+      ],
+      "season_note": "날씨에 따라 구름이 많아 맑은 날 전망이 좋음",
+      "story": "임금이 타는 말인 어승마가 이곳에서 났다고 하여 이름이 붙었다고 전해진다.",
+      "region": "중산간",
+      "climb_minutes": 35,
+      "difficulty": "보통",
+      "companions": [
+        "가족",
+        "친구",
+        "혼자"
+      ],
+      "mood_tags": [
+        "숲길",
+        "한라산 전망",
+        "탁 트인 전망"
+      ],
+      "rain_ok": true,
+      "summary": "숲길과 계단을 지나 제주 시내와 바다를 내려다보는 한라산 자락의 오름."
+    },
+    {
+      "id": 17,
+      "name": "큰노꼬메오름",
+      "location": "제주특별자치도 제주시 애월읍 유수암리 일대",
+      "height_m": 834,
+      "height_note": "해발 약",
+      "walk_time": "정상까지 왕복 약 1시간 40분 내외",
+      "recommended_season": [
+        "봄",
+        "가을"
+      ],
+      "season_note": "능선 전망이 선명한 맑은 날을 추천",
+      "story": "노꼬메는 높은 산이라는 뜻의 옛말에서 왔다고 전해진다.",
+      "region": "서",
+      "climb_minutes": 50,
+      "difficulty": "어려움",
+      "companions": [
+        "친구",
+        "혼자",
+        "커플"
+      ],
+      "mood_tags": [
+        "능선",
+        "숲길",
+        "탁 트인 전망"
+      ],
+      "rain_ok": false,
+      "summary": "경사가 꽤 있어 오른 만큼 서쪽 평원과 바다가 시원하게 열리는 오름."
+    },
+    {
+      "id": 18,
+      "name": "높은오름",
+      "location": "제주특별자치도 제주시 구좌읍 송당리 일대",
+      "height_m": 405,
+      "height_note": "해발 약",
+      "walk_time": "정상까지 왕복 약 1시간 내외",
+      "recommended_season": [
+        "가을",
+        "겨울"
+      ],
+      "season_note": "억새가 피는 가을 능선이 아름다움",
+      "story": "이름처럼 주변에서 높이 솟아 보이는 오름이라 전해진다.",
+      "region": "동",
+      "climb_minutes": 30,
+      "difficulty": "보통",
+      "companions": [
+        "친구",
+        "커플",
+        "혼자"
+      ],
+      "mood_tags": [
+        "억새",
+        "한적함",
+        "능선"
+      ],
+      "rain_ok": false,
+      "summary": "관광객이 비교적 적어 조용히 능선 억새를 즐길 수 있는 동쪽 오름."
+    },
+    {
+      "id": 19,
+      "name": "영주산",
+      "location": "제주특별자치도 서귀포시 성산읍 신풍리 일대",
+      "height_m": 326,
+      "height_note": "해발 약",
+      "walk_time": "정상까지 왕복 약 50분 내외",
+      "recommended_season": [
+        "봄",
+        "가을"
+      ],
+      "season_note": "맑은 날 정상에서 성산과 바다가 잘 보임",
+      "story": "신선이 사는 영주산(한라산)을 닮았다 하여 붙은 이름이라 전해진다.",
+      "region": "동",
+      "climb_minutes": 25,
+      "difficulty": "보통",
+      "companions": [
+        "가족",
+        "친구",
+        "혼자"
+      ],
+      "mood_tags": [
+        "계단 오르기",
+        "바다 전망",
+        "한적함"
+      ],
+      "rain_ok": false,
+      "summary": "긴 계단 끝에서 분화구와 동쪽 바다를 함께 보는 오름."
+    },
+    {
+      "id": 20,
+      "name": "윗세오름",
+      "location": "제주특별자치도 서귀포시 영실 탐방로 일대",
+      "height_m": 1700,
+      "height_note": "해발 약",
+      "walk_time": "영실 탐방로 왕복 약 4시간 내외",
+      "recommended_season": [
+        "봄",
+        "여름",
+        "가을"
+      ],
+      "season_note": "철쭉과 단풍 철에 특히 아름다움, 탐방로 통제 여부 확인 필요",
+      "story": "한라산 높은 곳에 있는 세 개의 오름(붉은·누운·족은오름)을 가리켜 부르는 이름이다.",
+      "region": "중산간",
+      "climb_minutes": 120,
+      "difficulty": "어려움",
+      "companions": [
+        "친구",
+        "혼자"
+      ],
+      "mood_tags": [
+        "철쭉",
+        "한라산 풍경",
+        "고산 초원"
+      ],
+      "rain_ok": false,
+      "summary": "한라산 고원 초원을 걷는 체력 있는 사람을 위한 도전 코스."
+    },
+    {
+      "id": 21,
+      "name": "돌문오름",
+      "location": "제주특별자치도 제주시 조천읍 교래리 일대",
+      "height_m": 538,
+      "height_note": "해발 약",
+      "walk_time": "탐방 코스에 따라 약 1시간 내외",
+      "recommended_season": [
+        "봄",
+        "여름",
+        "가을"
+      ],
+      "season_note": "숲 그늘이 많아 여름에도 걷기 좋음",
+      "story": "돌문 신화가 전해지는 곳으로, 제주 설화를 따라 걷는 오름이다.",
+      "region": "중산간",
+      "climb_minutes": 25,
+      "difficulty": "쉬움",
+      "companions": [
+        "가족",
+        "커플",
+        "혼자"
+      ],
+      "mood_tags": [
+        "숲길",
+        "설화",
+        "산책"
+      ],
+      "rain_ok": true,
+      "summary": "제주 신화를 따라 숲길을 걷는 완만한 산책형 오름."
     }
   ],
-  "footnote": "높이와 걷는 시간은 일반적으로 알려진 수치이며, 방문 전 공식 안내를 확인하는 것을 권장합니다."
+  "footnote": "높이와 걷는 시간은 일반적으로 알려진 수치이며, 방문 전 공식 안내를 확인하는 것을 권장합니다. 오르는 시간(climb_minutes)은 편도 기준 대략의 분입니다."
 }
