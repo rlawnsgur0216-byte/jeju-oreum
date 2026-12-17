@@ -30,7 +30,7 @@
 | 파일 | 역할 | GitHub |
 |---|---|---|
 | [oreums.json](../oreums.json) | 오름 21곳의 데이터. 규칙 추천과 AI 요청에 같이 쓰는 유일한 데이터 | 올림 |
-| [prompts/system-prompt.md](../prompts/system-prompt.md) | AI에게 매번 똑같이 보내는 고정 지시(역할, 고르는 범위와 확인 필요 값 다루기, 오름 추천만 하기, 말투, 답의 형식) | 올림 |
+| [prompts/system-prompt.md](../prompts/system-prompt.md) | AI에게 매번 똑같이 보내는 고정 지시(역할, 고르는 범위와 확인 필요 값 다루기, 오름 추천만 하기, 비 오는 날과 안전, 말투, 답의 형식) | 올림 |
 | [config.js](../config.js) | 내 컴퓨터의 AI 연결 설정. 지금은 `mode: 'off'` | **안 올림** (`.gitignore`) |
 | [config.example.js](../config.example.js) | `config.js`의 견본. 진짜 값은 적지 않음 | 올림 |
 | [index.html](../index.html) | 질문 화면, 규칙 추천(`recommend`), AI 요청(`askAI`), 결과 화면 | 올림 |
