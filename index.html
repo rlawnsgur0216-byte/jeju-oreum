@@ -1229,21 +1229,46 @@ async function askAI(){
 /*AI-END*/
 
 
+function resultItems(){
+  const ans=S.taste.ans;
+  if(AI.state==='done'&&AI.res)return AI.res.recommendations.map(r=>({o:DATA.oreums.find(o=>o.id===r.id),why:r.reason,title:r.title||'',tip:r.tip||''}));
+  return recommend(ans).map(r=>({o:r.o,why:whyLine(r,ans)[0],title:'',tip:''}));
+}
+/* 친구에게 보내는 글: 카톡에 붙여 넣어도 깨지지 않게 글자만 쓴다 */
+function shareText(){
+  const en=S.lang==='en',url=(window.JEJU_CONFIG&&window.JEJU_CONFIG.share&&window.JEJU_CONFIG.share.url)||'';
+  const first=t=>{const m=String(t).match(/^.*?[.!?。]( |$)/);return (m?m[0]:t).trim()};
+  const lines=[L('오늘의 오름 3곳','Today\'s 3 oreums'),''];
+  resultItems().forEach((x,i)=>{
+    lines.push((i+1)+'. '+(en?EXTRA[x.o.id].en:x.o.name));
+    lines.push(first(x.why));
+    lines.push(L('오르는 시간 약 '+x.o.climb_minutes+'분','About '+x.o.climb_minutes+' min up'));
+    lines.push('');
+  });
+  lines.push(L('제주길잡이','Jeju Gilzabi')+(url?' · '+url:''));
+  return lines.join('\n');
+}
+/* 복사: 보안 주소(https, localhost)에서는 clipboard, 파일로 열었을 때는 대체 방법 */
+async function copyText(t){
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true}}catch(x){}
+  try{const e=document.createElement('textarea');e.value=t;e.style.cssText='position:fixed;opacity:0';document.body.appendChild(e);e.select();const ok=document.execCommand('copy');e.remove();return ok}catch(x){return false}
+}
 function vResult(){
   const ans=S.taste.ans,t=S.taste;
   const labels=ans.map((v,i)=>L(TASTE[i].o[v][0],TASTE[i].o[v][1])).join(' · ');
   const useAi=AI.state==='done'&&AI.res;
-  const items=useAi?AI.res.recommendations.map(r=>({o:DATA.oreums.find(o=>o.id===r.id),why:r.reason})):recommend(ans).map(r=>({o:r.o,why:whyLine(r,ans)[0]}));
+  const items=resultItems();
   const en=S.lang==='en';
   let note='';
-  if(AI.state==='loading')note='<div class="banner sea"><b>'+L('AI가 고르는 중이에요.','The AI is choosing.')+'</b></div>';
+  if(AI.state==='loading')note='<div class="banner sea"><b>'+L('추천을 고르는 중…','Choosing your picks…')+'</b></div>';
   else if(AI.state==='failed')note='<div class="banner"><b>'+L('AI가 답하지 못했어요.','The AI couldn\'t answer.')+'</b> '+L('규칙으로 고른 결과를 대신 보여 드려요.','Showing the rule-based picks instead.')+'</div>';
   const ask=aiOn()?(AI.state==='loading'?'':'<button class="btn s" data-act="askai" style="margin-bottom:12px">'+L('AI에게 물어보기','Ask the AI')+'</button>'):'<p class="sub" style="margin-bottom:12px">'+L('AI는 연결되어 있지 않아요. 규칙으로 고른 결과를 보여 드려요.','The AI isn\'t connected. Showing rule-based picks.')+'</p>';
   return '<div class="pad">'+topbar()+'<button class="back" data-act="back">← '+L('홈','Home')+'</button><h1>'+L('이런 오름은 어때요?','How about these oreums?')+'</h1>'
   +'<p class="sub">'+esc(labels)+'</p>'+note+ask
   +'<div class="sub" style="margin-bottom:8px"><span class="tag sea">'+(useAi?L('AI 추천','AI picks'):L('규칙 추천','Rule-based picks'))+'</span></div>'
-  +items.map((x,i)=>{const o=x.o;return '<button class="card rcard" data-go="detail" data-p="o'+o.id+'"><div class="head"><span class="rk">'+(i+1)+'</span><div><div class="t">'+(en?EXTRA[o.id].en:o.name)+'</div><div class="s">'+L(o.region+' · '+o.difficulty+' · 오르는 시간 약 '+o.climb_minutes+'분','About '+o.climb_minutes+' min up')+'</div></div></div><div class="why">'+esc(x.why)+'</div></button>'}).join('')
-  +(useAi?'<h2>'+L('코스 설명','The course')+'</h2><div class="course">'+esc(AI.res.course)+'</div>':'')
+  +items.map((x,i)=>{const o=x.o;return '<button class="card rcard" data-go="detail" data-p="o'+o.id+'"><div class="head"><span class="rk">'+(i+1)+'</span><div><div class="t">'+esc(x.title||(en?EXTRA[o.id].en:o.name))+'</div><div class="s">'+L(o.region+' · '+o.difficulty+' · 오르는 시간 약 '+o.climb_minutes+'분','About '+o.climb_minutes+' min up')+'</div></div></div><div class="why">'+esc(x.why)+'</div>'+(x.tip?'<div class="s" style="margin-top:6px">'+L('꿀팁 · ','Tip · ')+esc(x.tip)+'</div>':'')+'</button>'}).join('')
+  +(useAi?'<h2>'+L('코스 설명','The course')+'</h2><div class="course" style="white-space:pre-line">'+esc(AI.res.course)+'</div>':'')
+  +'<button class="btn p" data-act="copyres" style="margin-top:8px">'+L('결과 복사하기','Copy results')+'</button>'
   +'<button class="btn t" data-act="retaste">'+L('취향 다시 고르기','Change my answers')+'</button>'
   +'<p class="foot">'+L('오르는 시간과 난이도는 대략의 값이에요. 가기 전에 공식 안내를 확인해 주세요.','Times and difficulty are approximate. Please check official guidance before you go.')+'</p></div>';
 }
@@ -1411,6 +1436,7 @@ document.addEventListener('click',e=>{
   else if(a==='topt'){const t=S.taste;t.ans[t.step]=+v;if(t.step<TASTE.length-1){t.step++;render();view.scrollTop=0}else render(true)}
   else if(a==='trec'){AI.state='idle';AI.res=null;S.stack=[['home',null]];S.cur='result';S.param=null;render();view.scrollTop=0}
   else if(a==='askai')askAI();
+  else if(a==='copyres'){copyText(shareText()).then(ok=>toast(ok?L('복사했어요. 카톡에 붙여 넣어 보세요.','Copied. Paste it into your chat.'):L('복사하지 못했어요.','Couldn\'t copy.')))}
   else if(a==='retaste'){S.taste.step=0;S.stack=[['home',null]];S.cur='taste';render();view.scrollTop=0}
   else if(a==='back')back();
   else if(a==='indoor'){S.filter='indoor';S.sel=null;go('map')}
