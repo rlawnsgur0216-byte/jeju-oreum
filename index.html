@@ -1184,9 +1184,10 @@ function whyLine(r,ans){
   const COND={쉬움:[['가볍게 걸을 수 있고','가볍게 걸을 수 있어요','an easy walk']],보통:[['무리 없이 오를 수 있고','무리 없이 오를 수 있어요','a moderate climb']],어려움:[['제대로 걷는 맛이 있고','제대로 걷는 맛이 있어요','a proper hike']]}[o.difficulty][0];
   const TIME=['2시간 안쪽','반나절','하루'][ans[2]], TIME_EN=['within 2 hours','for half a day','for a full day'][ans[2]];
   if(r.m.comp)p.push(COMP);
-  if(r.m.cond)p.push(COND);
-  if(r.m.time)p.push(['왕복 약 '+r.rt+'분이라 '+TIME+' 일정에 맞고','왕복 약 '+r.rt+'분이라 '+TIME+' 일정에 맞아요','about '+r.rt+' min round trip, fits '+TIME_EN]);
   if(r.m.view)p.push(['보고 싶은 풍경('+r.m.view+')과 맞고','보고 싶은 풍경('+r.m.view+')과 맞아요','matches the view you want ('+r.m.view+')']);
+  if(r.m.time)p.push(['왕복 약 '+r.rt+'분이라 '+TIME+' 일정에 맞고','왕복 약 '+r.rt+'분이라 '+TIME+' 일정에 맞아요','about '+r.rt+' min round trip, fits '+TIME_EN]);
+  if(r.m.cond)p.push(COND);
+  p.splice(2); /* 길어지지 않게 가장 중요한 2개만: 동행 > 풍경 > 시간 > 컨디션 */
   if(!p.length)return [L('딱 맞는 답은 적지만 점수가 가장 높았어요.','Few answers match, but it scored highest.')];
   const ko=p.map((x,i)=>i<p.length-1?x[0]:x[1]).join(' ');
   const en=p.map(x=>x[2]).join('; ');
