@@ -28,7 +28,17 @@
         "분화구"
       ],
       "rain_ok": false,
-      "summary": "바다에서 솟은 분화구 위로 떠오르는 해돋이를 보는 제주 대표 오름."
+      "summary": "바다에서 솟은 분화구 위로 떠오르는 해돋이를 보는 제주 대표 오름.",
+      "needs_check": [
+        {
+          "field": "climb_minutes",
+          "reason": "오르는 시간은 대략 추정치"
+        },
+        {
+          "field": "rain_ok",
+          "reason": "비 오는 날 가능 여부는 추정치"
+        }
+      ]
     },
     {
       "id": 2,
@@ -56,7 +66,17 @@
         "탁 트인 전망"
       ],
       "rain_ok": false,
-      "summary": "가을 억새와 해 질 녘 하늘이 어우러지는 서쪽 중산간의 큰 오름."
+      "summary": "가을 억새와 해 질 녘 하늘이 어우러지는 서쪽 중산간의 큰 오름.",
+      "needs_check": [
+        {
+          "field": "climb_minutes",
+          "reason": "오르는 시간은 대략 추정치"
+        },
+        {
+          "field": "rain_ok",
+          "reason": "비 오는 날 가능 여부는 추정치"
+        }
+      ]
     },
     {
       "id": 3,
@@ -85,7 +105,17 @@
         "분화구"
       ],
       "rain_ok": false,
-      "summary": "깊은 분화구와 능선 전망이 인상적인, 동쪽 오름의 여왕 같은 곳."
+      "summary": "깊은 분화구와 능선 전망이 인상적인, 동쪽 오름의 여왕 같은 곳.",
+      "needs_check": [
+        {
+          "field": "climb_minutes",
+          "reason": "오르는 시간은 대략 추정치"
+        },
+        {
+          "field": "rain_ok",
+          "reason": "비 오는 날 가능 여부는 추정치"
+        }
+      ]
     },
     {
       "id": 4,
@@ -114,7 +144,21 @@
         "사진"
       ],
       "rain_ok": false,
-      "summary": "완만한 곡선 능선이 이어져 사진과 산책 모두 좋은 오름."
+      "summary": "완만한 곡선 능선이 이어져 사진과 산책 모두 좋은 오름.",
+      "needs_check": [
+        {
+          "field": "height_m",
+          "reason": "용눈이오름 해발은 자료마다 약 248m로 나와 198과 다를 수 있음"
+        },
+        {
+          "field": "climb_minutes",
+          "reason": "오르는 시간은 대략 추정치"
+        },
+        {
+          "field": "rain_ok",
+          "reason": "비 오는 날 가능 여부는 추정치"
+        }
+      ]
     },
     {
       "id": 5,
@@ -142,7 +186,17 @@
         "한적함"
       ],
       "rain_ok": false,
-      "summary": "세 개의 분화구가 이어진 능선에서 억새밭 전망을 즐기는 곳."
+      "summary": "세 개의 분화구가 이어진 능선에서 억새밭 전망을 즐기는 곳.",
+      "needs_check": [
+        {
+          "field": "climb_minutes",
+          "reason": "오르는 시간은 대략 추정치"
+        },
+        {
+          "field": "rain_ok",
+          "reason": "비 오는 날 가능 여부는 추정치"
+        }
+      ]
     },
     {
       "id": 6,
@@ -171,7 +225,25 @@
         "산책"
       ],
       "rain_ok": false,
-      "summary": "둥근 분화구 안에 소나무 한 그루가 서 있는 아늑한 오름."
+      "summary": "둥근 분화구 안에 소나무 한 그루가 서 있는 아늑한 오름.",
+      "needs_check": [
+        {
+          "field": "height_m",
+          "reason": "아부오름 해발은 약 301m로 알려져 있어 218과 다를 수 있음"
+        },
+        {
+          "field": "story",
+          "reason": "이름 유래는 해석이 여럿임"
+        },
+        {
+          "field": "climb_minutes",
+          "reason": "오르는 시간은 대략 추정치"
+        },
+        {
+          "field": "rain_ok",
+          "reason": "비 오는 날 가능 여부는 추정치"
+        }
+      ]
     },
     {
       "id": 7,
@@ -201,7 +273,21 @@
         "탁 트인 전망"
       ],
       "rain_ok": false,
-      "summary": "분화구 호수와 서쪽 바다 노을을 짧은 걸음으로 만나는 오름."
+      "summary": "분화구 호수와 서쪽 바다 노을을 짧은 걸음으로 만나는 오름.",
+      "needs_check": [
+        {
+          "field": "story",
+          "reason": "이름 유래 설은 출처 확인 필요"
+        },
+        {
+          "field": "climb_minutes",
+          "reason": "오르는 시간은 대략 추정치"
+        },
+        {
+          "field": "rain_ok",
+          "reason": "비 오는 날 가능 여부는 추정치"
+        }
+      ]
     },
     {
       "id": 8,
@@ -230,7 +316,17 @@
         "산책"
       ],
       "rain_ok": false,
-      "summary": "형제섬과 산방산이 보이는 바다 전망 산책 오름."
+      "summary": "형제섬과 산방산이 보이는 바다 전망 산책 오름.",
+      "needs_check": [
+        {
+          "field": "climb_minutes",
+          "reason": "오르는 시간은 대략 추정치"
+        },
+        {
+          "field": "rain_ok",
+          "reason": "비 오는 날 가능 여부는 추정치"
+        }
+      ]
     },
     {
       "id": 9,
@@ -260,7 +356,21 @@
         "바다 전망"
       ],
       "rain_ok": false,
-      "summary": "짧게 올라 산방산과 남서쪽 바다를 한눈에 보는 전망 오름."
+      "summary": "짧게 올라 산방산과 남서쪽 바다를 한눈에 보는 전망 오름.",
+      "needs_check": [
+        {
+          "field": "story",
+          "reason": "이름 유래 설은 출처 확인 필요"
+        },
+        {
+          "field": "climb_minutes",
+          "reason": "오르는 시간은 대략 추정치"
+        },
+        {
+          "field": "rain_ok",
+          "reason": "비 오는 날 가능 여부는 추정치"
+        }
+      ]
     },
     {
       "id": 10,
@@ -289,7 +399,21 @@
         "일출"
       ],
       "rain_ok": false,
-      "summary": "우도와 성산 일대가 한눈에 보이는 동쪽 끝 바다 전망 오름."
+      "summary": "우도와 성산 일대가 한눈에 보이는 동쪽 끝 바다 전망 오름.",
+      "needs_check": [
+        {
+          "field": "story",
+          "reason": "이름 유래 설은 출처 확인 필요"
+        },
+        {
+          "field": "climb_minutes",
+          "reason": "오르는 시간은 대략 추정치"
+        },
+        {
+          "field": "rain_ok",
+          "reason": "비 오는 날 가능 여부는 추정치"
+        }
+      ]
     },
     {
       "id": 11,
@@ -317,7 +441,21 @@
         "분화구"
       ],
       "rain_ok": false,
-      "summary": "완만한 경사로 분화구 능선을 한 바퀴 도는 억새 명소."
+      "summary": "완만한 경사로 분화구 능선을 한 바퀴 도는 억새 명소.",
+      "needs_check": [
+        {
+          "field": "story",
+          "reason": "이름 유래 설은 출처 확인 필요"
+        },
+        {
+          "field": "climb_minutes",
+          "reason": "오르는 시간은 대략 추정치"
+        },
+        {
+          "field": "rain_ok",
+          "reason": "비 오는 날 가능 여부는 추정치"
+        }
+      ]
     },
     {
       "id": 12,
@@ -347,7 +485,25 @@
         "생태 탐방"
       ],
       "rain_ok": true,
-      "summary": "해설과 함께 숲과 용암 지형을 걷는 세계자연유산 탐방 오름."
+      "summary": "해설과 함께 숲과 용암 지형을 걷는 세계자연유산 탐방 오름.",
+      "needs_check": [
+        {
+          "field": "story",
+          "reason": "이름 유래 설은 출처 확인 필요"
+        },
+        {
+          "field": "walk_time",
+          "reason": "탐방 코스·예약 조건은 수시로 바뀜"
+        },
+        {
+          "field": "climb_minutes",
+          "reason": "오르는 시간은 대략 추정치"
+        },
+        {
+          "field": "rain_ok",
+          "reason": "비 오는 날 가능 여부는 추정치"
+        }
+      ]
     },
     {
       "id": 13,
@@ -377,7 +533,17 @@
         "야경"
       ],
       "rain_ok": true,
-      "summary": "비행기가 오르내리는 바다 앞에서 노을을 보는 아주 가벼운 오름."
+      "summary": "비행기가 오르내리는 바다 앞에서 노을을 보는 아주 가벼운 오름.",
+      "needs_check": [
+        {
+          "field": "climb_minutes",
+          "reason": "오르는 시간은 대략 추정치"
+        },
+        {
+          "field": "rain_ok",
+          "reason": "비 오는 날 가능 여부는 추정치"
+        }
+      ]
     },
     {
       "id": 14,
@@ -406,7 +572,21 @@
         "산책"
       ],
       "rain_ok": true,
-      "summary": "시내에서 가까워 퇴근길에도 오를 수 있는 노을 산책 오름."
+      "summary": "시내에서 가까워 퇴근길에도 오를 수 있는 노을 산책 오름.",
+      "needs_check": [
+        {
+          "field": "story",
+          "reason": "사봉낙조는 영주십경 중 하나로 알려진 표현이나 출처 확인 필요"
+        },
+        {
+          "field": "climb_minutes",
+          "reason": "오르는 시간은 대략 추정치"
+        },
+        {
+          "field": "rain_ok",
+          "reason": "비 오는 날 가능 여부는 추정치"
+        }
+      ]
     },
     {
       "id": 15,
@@ -436,7 +616,21 @@
         "새소리"
       ],
       "rain_ok": true,
-      "summary": "계단을 올라 분화구 습지를 내려다보는 람사르 습지 오름."
+      "summary": "계단을 올라 분화구 습지를 내려다보는 람사르 습지 오름.",
+      "needs_check": [
+        {
+          "field": "story",
+          "reason": "이름 유래 설은 출처 확인 필요"
+        },
+        {
+          "field": "climb_minutes",
+          "reason": "오르는 시간은 대략 추정치"
+        },
+        {
+          "field": "rain_ok",
+          "reason": "비 오는 날 가능 여부는 추정치"
+        }
+      ]
     },
     {
       "id": 16,
@@ -466,7 +660,25 @@
         "탁 트인 전망"
       ],
       "rain_ok": true,
-      "summary": "숲길과 계단을 지나 제주 시내와 바다를 내려다보는 한라산 자락의 오름."
+      "summary": "숲길과 계단을 지나 제주 시내와 바다를 내려다보는 한라산 자락의 오름.",
+      "needs_check": [
+        {
+          "field": "story",
+          "reason": "이름 유래 설은 출처 확인 필요"
+        },
+        {
+          "field": "walk_time",
+          "reason": "시간 확인 필요"
+        },
+        {
+          "field": "climb_minutes",
+          "reason": "오르는 시간은 대략 추정치"
+        },
+        {
+          "field": "rain_ok",
+          "reason": "비 오는 날 가능 여부는 추정치"
+        }
+      ]
     },
     {
       "id": 17,
@@ -495,7 +707,25 @@
         "탁 트인 전망"
       ],
       "rain_ok": false,
-      "summary": "경사가 꽤 있어 오른 만큼 서쪽 평원과 바다가 시원하게 열리는 오름."
+      "summary": "경사가 꽤 있어 오른 만큼 서쪽 평원과 바다가 시원하게 열리는 오름.",
+      "needs_check": [
+        {
+          "field": "story",
+          "reason": "이름 유래 설은 출처 확인 필요"
+        },
+        {
+          "field": "height_m",
+          "reason": "큰노꼬메 해발 약 834m 표기 확인 필요"
+        },
+        {
+          "field": "climb_minutes",
+          "reason": "오르는 시간은 대략 추정치"
+        },
+        {
+          "field": "rain_ok",
+          "reason": "비 오는 날 가능 여부는 추정치"
+        }
+      ]
     },
     {
       "id": 18,
@@ -524,7 +754,21 @@
         "능선"
       ],
       "rain_ok": false,
-      "summary": "관광객이 비교적 적어 조용히 능선 억새를 즐길 수 있는 동쪽 오름."
+      "summary": "관광객이 비교적 적어 조용히 능선 억새를 즐길 수 있는 동쪽 오름.",
+      "needs_check": [
+        {
+          "field": "story",
+          "reason": "이름 유래 설은 출처 확인 필요"
+        },
+        {
+          "field": "climb_minutes",
+          "reason": "오르는 시간은 대략 추정치"
+        },
+        {
+          "field": "rain_ok",
+          "reason": "비 오는 날 가능 여부는 추정치"
+        }
+      ]
     },
     {
       "id": 19,
@@ -553,7 +797,21 @@
         "한적함"
       ],
       "rain_ok": false,
-      "summary": "긴 계단 끝에서 분화구와 동쪽 바다를 함께 보는 오름."
+      "summary": "긴 계단 끝에서 분화구와 동쪽 바다를 함께 보는 오름.",
+      "needs_check": [
+        {
+          "field": "story",
+          "reason": "이름 유래 설은 출처 확인 필요"
+        },
+        {
+          "field": "climb_minutes",
+          "reason": "오르는 시간은 대략 추정치"
+        },
+        {
+          "field": "rain_ok",
+          "reason": "비 오는 날 가능 여부는 추정치"
+        }
+      ]
     },
     {
       "id": 20,
@@ -582,7 +840,29 @@
         "고산 초원"
       ],
       "rain_ok": false,
-      "summary": "한라산 고원 초원을 걷는 체력 있는 사람을 위한 도전 코스."
+      "summary": "한라산 고원 초원을 걷는 체력 있는 사람을 위한 도전 코스.",
+      "needs_check": [
+        {
+          "field": "height_m",
+          "reason": "윗세오름은 오름 세 곳의 이름이며 1700m는 대피소 부근 값"
+        },
+        {
+          "field": "climb_minutes",
+          "reason": "코스에 따라 크게 다름"
+        },
+        {
+          "field": "story",
+          "reason": "세 오름 이름 설명 확인 필요"
+        },
+        {
+          "field": "climb_minutes",
+          "reason": "오르는 시간은 대략 추정치"
+        },
+        {
+          "field": "rain_ok",
+          "reason": "비 오는 날 가능 여부는 추정치"
+        }
+      ]
     },
     {
       "id": 21,
@@ -612,8 +892,22 @@
         "산책"
       ],
       "rain_ok": true,
-      "summary": "제주 신화를 따라 숲길을 걷는 완만한 산책형 오름."
+      "summary": "제주 신화를 따라 숲길을 걷는 완만한 산책형 오름.",
+      "needs_check": [
+        {
+          "field": "story",
+          "reason": "돌문 신화 설명 출처 확인 필요"
+        },
+        {
+          "field": "climb_minutes",
+          "reason": "오르는 시간은 대략 추정치"
+        },
+        {
+          "field": "rain_ok",
+          "reason": "비 오는 날 가능 여부는 추정치"
+        }
+      ]
     }
   ],
-  "footnote": "높이와 걷는 시간은 일반적으로 알려진 수치이며, 방문 전 공식 안내를 확인하는 것을 권장합니다. 오르는 시간(climb_minutes)은 편도 기준 대략의 분입니다."
+  "footnote": "높이와 걷는 시간은 일반적으로 알려진 수치이며, 방문 전 공식 안내를 확인하는 것을 권장합니다. 오르는 시간(climb_minutes)은 편도 기준 대략의 분입니다. needs_check에 적힌 항목은 사실과 다를 수 있어 확인이 필요합니다."
 }
