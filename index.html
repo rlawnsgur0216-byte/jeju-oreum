@@ -90,6 +90,10 @@ button.card{min-height:72px}
 .show .btn{background:#fff;color:var(--ink);margin-top:28px;max-width:280px}
 .err{margin-bottom:12px}
 .toast{position:absolute;left:16px;right:16px;bottom:72px;background:rgba(29,29,31,.94);color:#fff;border-radius:18px;padding:14px 20px;font-size:14px;z-index:30}
+.opt{border:1px solid var(--line);min-height:60px;font-size:17px;font-weight:600}
+.opt.on{border:2px solid var(--sea);padding:15px 19px;color:var(--sea)}
+.step{display:flex;justify-content:space-between;align-items:center}
+.step b{font-size:14px;font-weight:600;color:var(--sub)}
 .foot{font-size:12px;color:var(--sub);margin-top:20px;line-height:1.5}
 </style>
 </head>
@@ -201,7 +205,7 @@ const SAMPLE_INDOOR=[
 ];
 
 /* ───── 상태 ───── */
-const S={lang:null,mapDl:false,dlPct:0,offline:false,saved:new Set(),dest:null,stack:[],cur:'onboard',param:null,filter:'all',sel:null,taxi:'slow',mode:'public',toast:null,showDriver:false};
+const S={taste:{step:0,ans:[]},lang:null,mapDl:false,dlPct:0,offline:false,saved:new Set(),dest:null,stack:[],cur:'onboard',param:null,filter:'all',sel:null,taxi:'slow',mode:'public',toast:null,showDriver:false};
 const L=(ko,en)=>S.lang==='en'?en:ko;
 const $=s=>document.querySelector(s);
 const view=$('#view');
@@ -258,9 +262,26 @@ function vHome(){
   +(!S.mapDl?'<div class="banner sea"><b>'+L('지도를 아직 받지 않았어요.','You haven\'t downloaded the map yet.')+'</b><br>'+L('지금 받아 둘까요?','Get it now?')+'<button class="btn p" data-go="onboard">'+L('제주 지도 받기','Download map')+'</button></div>':'')
   +'<button class="card" data-go="move"><div><div class="t">'+L('가까운 정류장 · 6분 뒤 도착','Nearest stop · arrives in 6 min')+'</div><div class="s">101 · '+ago(1)+'</div></div><div class="bus">6'+L('분','m')+'</div></button>'
   +'<button class="card" data-go="food"><div><div class="t">'+L('지금 열린 식당 '+open+'곳','Open now: '+open+' places')+'</div><div class="s">'+ago(7)+'</div></div><span class="tag open">'+L('보기','See')+'</span></button>'
+  +'<button class="card" data-act="taste"><div><div class="t">'+L('내게 맞는 오름 찾기','Find an oreum for you')+'</div><div class="s">'+L('질문 4개에 답해 주세요.','Answer 4 quick questions.')+'</div></div><span class="tag sea">'+L('시작','Start')+'</span></button>'
   +'<h2>'+L('맑은 날 가면 좋은 오름 ('+ss+')','Oreums for a clear day ('+(SEASON_EN[ss])+')')+'</h2>'
   +rec.map(o=>'<button class="card" data-go="detail" data-p="o'+o.id+'"><div><div class="t">'+(S.lang==='en'?EXTRA[o.id].en:o.name)+'</div><div class="s">'+(S.lang==='en'?EXTRA[o.id].walk:o.walk_time)+'</div></div><span class="tag sea">'+o.height_m+'m</span></button>').join('')
   +'<p class="sub">'+L('정보는 몇 분 전에 확인한 거예요.','This info was checked a few minutes ago.')+'</p></div>';
+}
+
+const TASTE=[
+ {q:["누구와 가나요?","Who are you going with?"],o:[["혼자","Solo"],["연인과","With a partner"],["가족과","With family"],["친구와","With friends"]]},
+ {q:["얼마나 걸을 수 있나요?","How far can you walk?"],o:[["20분 이하","Up to 20 min"],["30분~1시간","30 min to 1 hour"],["1시간 넘게","Over 1 hour"]]},
+ {q:["시간은 얼마나 있나요?","How much time do you have?"],o:[["2시간 안쪽","About 2 hours"],["반나절","Half a day"],["하루 종일","A full day"]]},
+ {q:["어떤 풍경을 보고 싶나요?","What view do you want to see?"],o:[["바다","The sea"],["억새","Silver grass"],["숲","Forest"],["일출·노을","Sunrise or sunset"]]}
+];
+function vTaste(){
+  const t=S.taste,i=t.step,q=TASTE[i],last=i===TASTE.length-1,none=t.ans[i]===undefined;
+  return '<div class="pad">'+topbar()+'<div class="step"><button class="back" data-act="tback">← '+L('이전','Back')+'</button><b aria-label="'+L('질문 '+(i+1)+'번, 모두 4개','Question '+(i+1)+' of 4')+'">'+(i+1)+'/4</b></div>'
+  +'<div class="bar" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="'+(i+1)+'"><i style="width:'+((i+1)*25)+'%"></i></div>'
+  +'<h1>'+L(q.q[0],q.q[1])+'</h1><p class="sub">'+L('하나만 골라 주세요.','Pick one.')+'</p><div style="height:8px"></div>'
+  +q.o.map((o,k)=>'<button class="card opt'+(t.ans[i]===k?' on':'')+'" data-act="topt" data-v="'+k+'" aria-pressed="'+(t.ans[i]===k)+'">'+L(o[0],o[1])+'</button>').join('')
+  +(last?'<button class="btn p" style="margin-top:8px'+(none?';opacity:.4':'')+'" data-act="trec"'+(none?' disabled':'')+'>'+L('추천 받기','Get recommendations')+'</button>':'')
+  +'</div>';
 }
 
 function pinsHtml(){
@@ -379,7 +400,7 @@ function driverOverlay(){
 }
 
 function render(keep){
-  const v={onboard:vOnboard,home:vHome,map:vMap,move:vMove,food:vFood,detail:vDetail,fdetail:vFdetail}[S.cur];
+  const v={onboard:vOnboard,home:vHome,map:vMap,move:vMove,food:vFood,detail:vDetail,fdetail:vFdetail,taste:vTaste}[S.cur];
   const sc=view.scrollTop;
   view.innerHTML=v()+(S.showDriver?driverOverlay():'')+(S.toast?'<div class="toast" role="status">'+esc(S.toast)+'</div>':'');
   if(keep)view.scrollTop=sc;
@@ -391,7 +412,7 @@ function render(keep){
   const tabs=$('#tabs');
   if(S.cur==='onboard'){tabs.style.display='none'}else{
     tabs.style.display='flex';
-    const cur={detail:'map',fdetail:'food'}[S.cur]||S.cur;
+    const cur={detail:'map',fdetail:'food',taste:'home'}[S.cur]||S.cur;
     const IC={home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',map:'<svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',move:'<svg viewBox="0 0 24 24"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>',food:'<svg viewBox="0 0 24 24"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10"/><path d="M17 3c-2 2-3 5-3 8h3v10"/></svg>'};
     const T=[['home',IC.home,L('홈','Home')],['map',IC.map,L('지도','Map')],['move',IC.move,L('이동','Transport')],['food',IC.food,L('식당','Food')]];
     tabs.innerHTML=T.map(t=>'<button data-tab="'+t[0]+'" class="'+(cur===t[0]?'on':'')+'"'+(cur===t[0]?' aria-current="page"':'')+'>'+t[1]+'<span>'+t[2]+'</span></button>').join('');
@@ -421,6 +442,10 @@ document.addEventListener('click',e=>{
   else if(a==='download')startDl();
   else if(a==='download2')startDl();
   else if(a==='skip')go('home');
+  else if(a==='taste'){S.taste={step:0,ans:[]};go('taste')}
+  else if(a==='tback'){if(S.taste.step>0){S.taste.step--;render();view.scrollTop=0}else back()}
+  else if(a==='topt'){const t=S.taste;t.ans[t.step]=+v;if(t.step<TASTE.length-1){t.step++;render();view.scrollTop=0}else render(true)}
+  else if(a==='trec'){S.stack=[];S.cur='home';render();view.scrollTop=0;toast(L('취향을 받았어요. 추천 결과 화면은 아직 준비 중이에요.',"Got your answers. The results screen isn't ready yet."))}
   else if(a==='back')back();
   else if(a==='indoor'){S.filter='indoor';S.sel=null;go('map')}
   else if(a==='filter'){S.filter=v;S.sel=null;render(true)}
