@@ -1,10 +1,10 @@
 /* 로컬 테스트 서버 (의존 패키지 없음, 내 컴퓨터에서만 열림)
    - 화면 파일을 http://localhost:8787 로 보여 줍니다.
-   - POST /recommend 요청을 queue 폴더의 inbox 에 파일로 넣고, outbox 에 답 파일이 생기길 기다렸다가 돌려줍니다.
+   - POST /recommend, POST /chat(오름 도우미 챗봇, body 에 kind:'chat') 요청을 queue 폴더의 inbox 에 파일로 넣고, outbox 에 답 파일이 생기길 기다렸다가 돌려줍니다.
    - 답 파일은 'AI 역할을 맡은 하위 에이전트'가 씁니다. (docs/AI연결구조.md)
    실행: node tools/test-server.js <queue 폴더>  */
 const http=require('http'),fs=require('fs'),path=require('path');
-const ROOT=path.resolve(__dirname,'..'),PORT=8787,WAIT_MS=150000;
+const ROOT=path.resolve(__dirname,'..'),PORT=+process.env.PORT||8787,WAIT_MS=150000;
 const QUEUE=path.resolve(process.argv[2]||path.join(ROOT,'.queue'));
 const IN=path.join(QUEUE,'inbox'),OUT=path.join(QUEUE,'outbox');
 fs.mkdirSync(IN,{recursive:true});fs.mkdirSync(OUT,{recursive:true});
@@ -13,7 +13,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let n=0;
 http.createServer(async(req,res)=>{
   const url=decodeURIComponent(req.url.split('?')[0]);
-  if(req.method==='POST'&&url==='/recommend'){
+  if(req.method==='POST'&&(url==='/recommend'||url==='/chat')){
     let body='';for await(const c of req)body+=c;
     const id=Date.now()+'-'+(++n),f=id+'.json';
     try{JSON.parse(body)}catch(e){res.writeHead(400);return res.end('bad json')}
